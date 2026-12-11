@@ -7,8 +7,10 @@ My personal portfolio site: a one-page, bilingual (English / Arabic) showcase of
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole site: layout, styles, English/Arabic switching, project modals and the contact form |
-| `DA.Ibrahim_2.pdf` | My CV (the same file also sits in [Data-Analytics-CV](https://github.com/almdawyabrahym0-pixel/Data-Analytics-CV)) |
-| `3182fc42.jpeg.png`, `Gemini_Generated_Image_gt0cnvgt0cnvgt0c.jpg`, `WhatsApp Image 2026-09-24 at 10.56.12 PM.jpeg` | Images used on the page |
+| `Ibrahim_Al-Maadawi_CV.pdf` | My CV (the same file also sits in [Data-Analytics-CV](https://github.com/almdawyabrahym0-pixel/Data-Analytics-CV)) |
+| `hero-banner.png` | The banner image on the home section |
+| `logo-da-hema.png` | The DA.HEMA logo |
+| `profile-photo.jpeg` | My photo |
 
 ## Sections
 
