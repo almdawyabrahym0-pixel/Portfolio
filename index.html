@@ -11,8 +11,14 @@
 <meta property="og:title" content="Ibrahim Al-Maadawi — Data Analyst">
 <meta property="og:description" content="End-to-end data analytics with Python, SQL Server, Power BI and Excel. Seven public projects, from raw data to dashboard.">
 <meta property="og:url" content="https://almdawyabrahym0-pixel.github.io/Portfolio/">
+<meta property="og:image" content="https://almdawyabrahym0-pixel.github.io/Portfolio/assets/logo-dahema-banner.jpg">
+<meta property="og:image:width" content="762">
+<meta property="og:image:height" content="668">
+<meta property="og:image:alt" content="DA.HEMA - IT IS ONLY THE BEGINNING.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d48'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EIA%3C/text%3E%3C/svg%3E">
+<meta name="twitter:image" content="https://almdawyabrahym0-pixel.github.io/Portfolio/assets/logo-dahema-banner.jpg">
+<meta name="twitter:image:alt" content="DA.HEMA - IT IS ONLY THE BEGINNING.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d48'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -284,7 +290,76 @@ textarea{resize:vertical; min-height:104px}
 .footer-inner{display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; justify-content:space-between}
 .footer-links{display:flex; flex-wrap:wrap; gap:16px}
 .footer-links a:hover{color:var(--text)}
+.footer-left{display:grid; gap:7px}
+.footer-tagline{font-size:.74rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); opacity:.92}
+html[dir="rtl"] .footer-tagline{letter-spacing:0}
 section{scroll-margin-top:84px}
+/* project thumb as lightbox trigger */
+.thumb.thumb-btn{
+  display:block; width:100%; padding:0; margin:0; border:0; border-bottom:1px solid var(--border);
+  font:inherit; color:inherit; text-align:start; cursor:zoom-in; appearance:none; -webkit-appearance:none;
+}
+.thumb.thumb-btn:focus-visible{outline:2px solid var(--accent); outline-offset:-3px}
+
+/* header logo: one image per theme, swapped with CSS only */
+.brand-logo{display:block; height:30px; width:auto; max-width:100%; object-fit:contain}
+.brand-logo-light{display:none}
+html[data-theme="light"] .brand-logo-light{display:block}
+html[data-theme="light"] .brand-logo-dark{display:none}
+@media (max-width:640px){.brand-logo{height:24px}}
+
+/* lightbox */
+html.lb-open{overflow:hidden}
+.lb{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:clamp(10px,3vw,40px)}
+.lb[hidden]{display:none}
+.lb:focus{outline:none}
+.lb-backdrop{position:absolute; inset:0; background:#060810; opacity:0; transition:opacity .2s ease}
+.lb-panel{
+  position:relative; width:100%; max-width:1120px; display:flex; align-items:center; justify-content:center;
+  gap:clamp(6px,1.4vw,18px); opacity:0; transform:scale(.96); transition:opacity .2s ease, transform .2s ease;
+}
+.lb.is-open .lb-backdrop{opacity:1}
+.lb.is-open .lb-panel{opacity:1; transform:scale(1)}
+.lb-figure{margin:0; flex:1 1 auto; min-width:0; display:flex; flex-direction:column; align-items:center; gap:14px}
+.lb-stage{
+  display:flex; align-items:center; justify-content:center; max-width:100%;
+  border-radius:14px; overflow:hidden; background:rgba(255,255,255,.04); box-shadow:0 30px 80px -24px rgba(0,0,0,.75);
+}
+.lb-stage img{display:block; max-width:100%; max-height:min(72vh,760px); width:auto; height:auto}
+.lb-caption{display:flex; align-items:baseline; justify-content:center; gap:12px; flex-wrap:wrap; color:#fff; font-size:.94rem; font-weight:600; text-align:center}
+.lb-count{font-size:.74rem; font-weight:600; letter-spacing:.08em; color:rgba(255,255,255,.62)}
+.lb-btn{
+  display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:50%;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); color:#fff; cursor:pointer;
+  transition:background .18s, border-color .18s;
+}
+.lb-btn:hover{background:rgba(255,255,255,.2); border-color:rgba(255,255,255,.5)}
+.lb-btn:focus-visible{outline:2px solid #fff; outline-offset:2px}
+.lb-btn svg{width:18px; height:18px}
+.lb-btn[hidden]{display:none}
+.lb-close{position:fixed; top:14px; inset-inline-end:14px; z-index:2; width:44px; height:44px; background:rgba(6,8,13,.72); border-color:rgba(255,255,255,.22)}
+.lb-close:hover{background:rgba(6,8,13,.9); border-color:rgba(255,255,255,.45)}
+.lb-tile{position:relative; width:min(760px,88vw); aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:var(--surface)}
+.lb-tile .thumb-tile{padding:clamp(16px,3vw,32px); gap:clamp(6px,1.2vw,14px)}
+.lb-tile .tt-top{font-size:clamp(.66rem,1.3vw,.82rem)}
+.lb-tile .tt-metric{font-size:clamp(1.7rem,4.4vw,2.8rem)}
+.lb-tile .tt-sub{font-size:clamp(.72rem,1.5vw,1rem)}
+.lb-fallback{
+  width:min(720px,88vw); aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; padding:24px; text-align:center; color:#fff;
+}
+.lb-fallback strong{font-size:1.02rem; font-weight:600}
+.lb-fallback span{font-size:.74rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.6)}
+@media (max-width:640px){
+  .lb{padding:14px 12px 20px}
+  .lb-panel{flex-wrap:wrap; justify-content:center; gap:14px}
+  .lb-figure{flex:1 1 100%; order:1}
+  .lb-prev{order:2}
+  .lb-next{order:3}
+  .lb-btn.lb-nav{width:44px; height:44px; background:rgba(255,255,255,.12)}
+  .lb-stage img{max-height:56vh}
+  .lb-caption{font-size:.88rem}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
 </style>
 </head>
@@ -293,8 +368,8 @@ section{scroll-margin-top:84px}
 <header class="site-header">
   <div class="wrap nav">
     <a href="#top" class="brand" aria-label="Ibrahim Al-Maadawi, home">
-      <span class="brand-dot">IA</span>
-      <span class="brand-text">AL-MAADAWI</span>
+      <img class="brand-logo brand-logo-dark" src="assets/logo-dahema-white.png" alt="DA.HEMA" width="336" height="84">
+      <img class="brand-logo brand-logo-light" src="assets/logo-dahema-ink.png" alt="DA.HEMA" aria-hidden="true" width="336" height="84">
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Sections">
       <a href="#work" data-en="Work" data-ar="أعمالي">Work</a>
@@ -372,10 +447,7 @@ section{scroll-margin-top:84px}
     <div class="work-grid" id="workGrid">
 
       <article class="card" data-cat="python sql excel">
-        <div class="thumb"><div class="thumb-tile">
-          <div class="tt-top"><span>Python · SQL · Excel</span><span>2026</span></div>
-          <div><div class="tt-metric">3,072 rows</div><div class="tt-sub" data-en="2018 – 2025 sales records" data-ar="سجلات مبيعات 2018 – 2025">2018 – 2025 sales records</div></div>
-        </div></div>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models"><img src="assets/projects/bmw.jpg" alt="BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models" loading="lazy"></button>
         <div class="card-body">
           <h3 data-en="Global BMW Sales Analysis" data-ar="تحليل مبيعات BMW العالمية">Global BMW Sales Analysis</h3>
           <p data-en="3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment." data-ar="3,072 سجل مبيعات تم تنظيفهم بـPandas، والمؤشرات اتبنت في SQL Server، وبعدها لوحة تحكم تفاعلية في Excel بفلاتر للسنة والموديل والفئة. الإيرادات من 176.8 مليار يورو في 2018 إلى 215.6 مليار في 2025، وSUV أكبر فئة.">3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment.</p>
@@ -387,10 +459,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card" data-cat="python sql excel">
-        <div class="thumb"><div class="thumb-tile">
-          <div class="tt-top"><span>Python · SQL · Excel</span><span>2026</span></div>
-          <div><div class="tt-metric">150 tracks</div><div class="tt-sub" data-en="All-time top 100 + 2025 Wrapped" data-ar="أفضل 100 على الإطلاق + Wrapped 2025">All-time top 100 + 2025 Wrapped</div></div>
-        </div></div>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100"><img src="assets/projects/spotify.jpg" alt="Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100" loading="lazy"></button>
         <div class="card-body">
           <h3 data-en="Spotify App Data Analysis" data-ar="تحليل بيانات تطبيق Spotify">Spotify App Data Analysis</h3>
           <p data-en="Spotify's all-time top 100 songs plus the 2025 Wrapped top 50 artists and songs: cleaned in Pandas, modelled into SQL views for streams per year, loyalty ratio and chart performance, and reported in an Excel dashboard." data-ar="أفضل 100 أغنية على الإطلاق في Spotify مع أفضل 50 فنان وأغنية في Wrapped 2025: تنظيف بـPandas، ونمذجة في SQL لحساب البث السنوي ونسبة الولاء وأداء الأغنية على القوائم، وتقرير في لوحة Excel.">Spotify's all-time top 100 songs plus the 2025 Wrapped top 50 artists and songs: cleaned in Pandas, modelled into SQL views for streams per year, loyalty ratio and chart performance, and reported in an Excel dashboard.</p>
@@ -402,10 +471,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card" data-cat="python sql">
-        <div class="thumb"><div class="thumb-tile">
-          <div class="tt-top"><span>Python · SQL Server</span><span>2026</span></div>
-          <div><div class="tt-metric">13,485</div><div class="tt-sub" data-en="assessment records, 1,800 students" data-ar="سجل تقييم، 1,800 طالب">assessment records, 1,800 students</div></div>
-        </div></div>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline"><img src="assets/projects/school.jpg" alt="School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline" loading="lazy"></button>
         <div class="card-body">
           <h3 data-en="International School Performance Dashboard" data-ar="لوحة أداء مدرسة دولية">International School Performance Dashboard</h3>
           <p data-en="A star-schema school dataset turned into one reporting view: 13,485 assessments across 1,800 students, 145 teachers and several campuses, cleaned in Pandas, joined in SQL Server, and mapped to an Excel KPI framework by campus, department and term." data-ar="بيانات مدرسة بنموذج نجمي اتحولت لعرض تقارير واحد: 13,485 تقييم لـ1,800 طالب و145 مدرس على عدة فروع، تنظيف بـPandas، وربط في SQL Server، وبناء إطار مؤشرات في Excel حسب الفرع والقسم والترم.">A star-schema school dataset turned into one reporting view: 13,485 assessments across 1,800 students, 145 teachers and several campuses, cleaned in Pandas, joined in SQL Server, and mapped to an Excel KPI framework by campus, department and term.</p>
@@ -417,7 +483,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card" data-cat="powerbi excel">
-        <div class="thumb"><img src="assets/projects/chocolate.jpg" alt="Chocolate sales dashboard in Power BI" loading="lazy"></div>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Chocolate sales dashboard in Power BI"><img src="assets/projects/chocolate.jpg" alt="Chocolate sales dashboard in Power BI" loading="lazy"></button>
         <div class="card-body">
           <div class="card-top"><span class="chip">Power BI · Excel</span><span class="card-year">2026</span></div>
           <h3 data-en="Chocolate Sales Analysis" data-ar="تحليل مبيعات الشوكولاتة">Chocolate Sales Analysis</h3>
@@ -430,10 +496,10 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card" data-cat="python sql excel">
-        <div class="thumb"><div class="thumb-tile">
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: AI Tools Market Analysis"><div class="thumb-tile">
           <div class="tt-top"><span>Python · SQL · Excel</span><span>2026</span></div>
           <div><div class="tt-metric">100 tools</div><div class="tt-sub" data-en="pricing, traffic, ratings" data-ar="الأسعار والزيارات والتقييمات">pricing, traffic, ratings</div></div>
-        </div></div>
+        </div></button>
         <div class="card-body">
           <h3 data-en="AI Tools Market Analysis" data-ar="تحليل سوق أدوات الذكاء الاصطناعي">AI Tools Market Analysis</h3>
           <p data-en="A market study of the 100 most-used AI tools in 2026: pricing model, starting price, traffic, rating and API availability, queried in SQL Server to compare categories and summarised in an Excel dashboard." data-ar="دراسة سوق لأكثر 100 أداة ذكاء اصطناعي استخدامًا في 2026: نموذج التسعير وسعر البداية والزيارات والتقييم وتوفر الـAPI، باستعلامات SQL Server لمقارنة الفئات ولوحة Excel للملخص.">A market study of the 100 most-used AI tools in 2026: pricing model, starting price, traffic, rating and API availability, queried in SQL Server to compare categories and summarised in an Excel dashboard.</p>
@@ -445,7 +511,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card" data-cat="powerbi python sql">
-        <div class="thumb"><img src="assets/projects/world-cup.jpg" alt="World Cup 2026 Power BI report overview page" loading="lazy"></div>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: World Cup 2026 Power BI report overview page"><img src="assets/projects/world-cup.jpg" alt="World Cup 2026 Power BI report overview page" loading="lazy"></button>
         <div class="card-body">
           <div class="card-top"><span class="chip">Power BI · Python</span><span class="card-year">2026</span></div>
           <h3 data-en="World Cup 2026 Data Analysis" data-ar="تحليل بيانات كأس العالم 2026">World Cup 2026 Data Analysis</h3>
@@ -458,7 +524,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card" data-cat="powerbi python sql">
-        <div class="thumb"><img src="assets/projects/social-pulse.jpg" alt="Social Pulse teen mental health dashboard overview" loading="lazy"></div>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Social Pulse teen mental health dashboard overview"><img src="assets/projects/social-pulse.jpg" alt="Social Pulse teen mental health dashboard overview" loading="lazy"></button>
         <div class="card-body">
           <div class="card-top"><span class="chip">Power BI · Python · SQL</span><span class="card-year">2026</span></div>
           <h3 data-en="Social Pulse: Teen Mental Health Analytics" data-ar="Social Pulse: تحليل صحة المراهقين النفسية">Social Pulse: Teen Mental Health Analytics</h3>
@@ -633,9 +699,9 @@ section{scroll-margin-top:84px}
             <span>almdawyabrahym0@gmail.com<small data-en="Click to copy" data-ar="اضغط للنسخ">Click to copy</small></span>
             <span class="copy-hint" id="copyHint" data-en="Copied" data-ar="تم النسخ">Copied</span>
           </button>
-          <a class="contact-row" href="tel:+201016187009">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3z"/></svg>
-            <span>+20 101 618 7009<small data-en="Phone" data-ar="هاتف">Phone</small></span>
+          <a class="contact-row" href="https://wa.me/201016187009" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            <span>+20 101 618 7009<small data-en="WhatsApp" data-ar="واتساب">WhatsApp</small></span>
           </a>
           <a class="contact-row" href="https://www.linkedin.com/in/ibrahim-al-maadawi-400825404" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.02-3.06-1.9-3.06-1.9 0-2.2 1.46-2.2 2.96V21h-4z"/></svg>
@@ -677,7 +743,10 @@ section{scroll-margin-top:84px}
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>© 2026 Ibrahim Al-Maadawi · <span data-en="Tanta, Egypt" data-ar="طنطا، مصر">Tanta, Egypt</span></span>
+    <div class="footer-left">
+      <span>© 2026 Ibrahim Al-Maadawi · <span data-en="Tanta, Egypt" data-ar="طنطا، مصر">Tanta, Egypt</span></span>
+      <span class="footer-tagline" data-en="IT IS ONLY THE BEGINNING." data-ar="دي بس البداية.">IT IS ONLY THE BEGINNING.</span>
+    </div>
     <div class="footer-links">
       <a href="Ibrahim_Al-Maadawi_CV.pdf" target="_blank" rel="noopener" data-en="CV" data-ar="السيرة الذاتية">CV</a>
       <a href="https://www.linkedin.com/in/ibrahim-al-maadawi-400825404" target="_blank" rel="noopener">LinkedIn</a>
@@ -811,6 +880,209 @@ section{scroll-margin-top:84px}
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     for (var s = 0; s < sections.length; s++) io.observe(sections[s]);
+  }
+})();
+</script>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project image" tabindex="-1" hidden>
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-panel">
+    <button class="lb-btn lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous project">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <figure class="lb-figure">
+      <div class="lb-stage" id="lbStage"></div>
+      <figcaption class="lb-caption"><span id="lbTitle"></span><span class="lb-count" id="lbCount"></span></figcaption>
+    </figure>
+    <button class="lb-btn lb-nav lb-next" id="lbNext" type="button" aria-label="Next project">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+<script>
+(function () {
+  var grid = document.getElementById('workGrid');
+  var lb = document.getElementById('lightbox');
+  if (!grid || !lb) return;
+  var stage = document.getElementById('lbStage');
+  var titleEl = document.getElementById('lbTitle');
+  var countEl = document.getElementById('lbCount');
+  var btnClose = document.getElementById('lbClose');
+  var btnPrev = document.getElementById('lbPrev');
+  var btnNext = document.getElementById('lbNext');
+  var backdrop = lb.querySelector('.lb-backdrop');
+  var list = [], cur = 0, lastFocus = null, isOpen = false;
+
+  function lang() { return document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en'; }
+
+  function collect() {
+    var out = [], cards = grid.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (c.classList.contains('is-hidden')) continue;
+      var h = c.querySelector('h3');
+      var im = c.querySelector('.thumb img');
+      var tile = c.querySelector('.thumb-tile');
+      out.push({
+        title: h ? h.textContent.trim() : '',
+        src: im ? im.getAttribute('src') : null,
+        alt: im ? im.getAttribute('alt') : '',
+        tile: tile ? tile.cloneNode(true) : null
+      });
+    }
+    return out;
+  }
+
+  function showFallback(s) {
+    stage.innerHTML = '';
+    var box = document.createElement('div');
+    box.className = 'lb-fallback';
+    var t = document.createElement('strong');
+    t.textContent = s.title;
+    var m = document.createElement('span');
+    m.textContent = lang() === 'ar' ? 'الصورة مش متاحة' : 'Preview unavailable';
+    box.appendChild(t); box.appendChild(m);
+    stage.appendChild(box);
+  }
+
+  function paint() {
+    var s = list[cur];
+    stage.innerHTML = '';
+    if (s.src) {
+      var im = document.createElement('img');
+      im.alt = s.alt;
+      im.decoding = 'async';
+      im.addEventListener('error', function () { showFallback(s); });
+      im.src = s.src;
+      stage.appendChild(im);
+    } else if (s.tile) {
+      var w = document.createElement('div');
+      w.className = 'lb-tile';
+      w.appendChild(s.tile);
+      stage.appendChild(w);
+    } else {
+      showFallback(s);
+    }
+    titleEl.textContent = s.title;
+    countEl.textContent = (cur + 1) + ' / ' + list.length;
+    var many = list.length > 1;
+    btnPrev.hidden = !many;
+    btnNext.hidden = !many;
+  }
+
+  function go(i) {
+    if (!list.length) return;
+    cur = (i + list.length) % list.length;
+    paint();
+  }
+
+  function lock(on) {
+    var de = document.documentElement;
+    if (on) {
+      var sbw = window.innerWidth - de.clientWidth;
+      de.classList.add('lb-open');
+      document.body.style.paddingRight = sbw > 0 ? sbw + 'px' : '';
+    } else {
+      de.classList.remove('lb-open');
+      document.body.style.paddingRight = '';
+    }
+  }
+
+  function openAt(i, trigger) {
+    list = collect();
+    if (!list.length) return;
+    cur = Math.max(0, Math.min(i, list.length - 1));
+    lastFocus = trigger || document.activeElement;
+    lb.hidden = false;
+    lock(true);
+    paint();
+    void lb.offsetWidth;
+    lb.classList.add('is-open');
+    isOpen = true;
+    try { lb.focus({ preventScroll: true }); } catch (e) { lb.focus(); }
+  }
+
+  function close() {
+    if (!isOpen) return;
+    isOpen = false;
+    lb.classList.remove('is-open');
+    lock(false);
+    window.setTimeout(function () {
+      if (isOpen) return;
+      lb.hidden = true;
+      stage.innerHTML = '';
+    }, 200);
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  var thumbs = grid.querySelectorAll('[data-lb], .thumb-btn');
+  for (var t = 0; t < thumbs.length; t++) {
+    thumbs[t].addEventListener('click', function (e) {
+      e.preventDefault();
+      var card = this.closest('.card');
+      var all = grid.querySelectorAll('.card');
+      var idx = 0, n = 0;
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].classList.contains('is-hidden')) continue;
+        if (all[i] === card) { idx = n; break; }
+        n++;
+      }
+      openAt(idx, this);
+    });
+  }
+
+  btnClose.addEventListener('click', close);
+  backdrop.addEventListener('click', close);
+  btnPrev.addEventListener('click', function () { go(cur - 1); });
+  btnNext.addEventListener('click', function () { go(cur + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  });
+
+  lb.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || !isOpen) return;
+    var f = lb.querySelectorAll('.lb-btn:not([hidden])');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* card image fallback, same look as the tile cards */
+  function cardFallback(img) {
+    var thumb = img.closest('.thumb');
+    if (!thumb || thumb.querySelector('.thumb-tile')) return;
+    var tile = document.createElement('div');
+    tile.className = 'thumb-tile';
+    var top = document.createElement('div');
+    top.className = 'tt-top';
+    var topSpan = document.createElement('span');
+    topSpan.textContent = 'Preview';
+    top.appendChild(topSpan);
+    var body = document.createElement('div');
+    var metric = document.createElement('div');
+    metric.className = 'tt-metric';
+    metric.setAttribute('data-en', 'Image unavailable');
+    metric.setAttribute('data-ar', 'الصورة مش متاحة');
+    metric.textContent = lang() === 'ar' ? 'الصورة مش متاحة' : 'Image unavailable';
+    body.appendChild(metric);
+    tile.appendChild(top); tile.appendChild(body);
+    img.remove();
+    thumb.appendChild(tile);
+  }
+  var imgs = grid.querySelectorAll('.thumb img');
+  for (var g = 0; g < imgs.length; g++) {
+    imgs[g].addEventListener('error', function () { cardFallback(this); });
+    if (imgs[g].complete && imgs[g].naturalWidth === 0) cardFallback(imgs[g]);
   }
 })();
 </script>
