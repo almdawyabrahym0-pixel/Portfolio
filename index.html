@@ -18,7 +18,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://almdawyabrahym0-pixel.github.io/Portfolio/assets/logo-dahema-banner.jpg">
 <meta name="twitter:image:alt" content="DA.HEMA - IT IS ONLY THE BEGINNING.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d48'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -243,10 +245,17 @@ html[dir="rtl"] .card:hover .card-link svg{transform:translateX(-3px)}
 .skill-more{margin-top:20px; font-size:.85rem; color:var(--muted)}
 
 /* certificates */
-.cert-list{display:grid; gap:12px; margin-top:26px}
+.cert-group{margin-top:26px}
+.cert-group + .cert-group{margin-top:32px}
+.cert-group-title{
+  display:flex; align-items:center; gap:10px;
+  font-size:.8rem; font-weight:700; letter-spacing:.01em; color:var(--text); margin-bottom:12px;
+}
+.cert-group-title::before{content:""; width:18px; height:1px; background:var(--accent); opacity:.9}
+.cert-list{display:grid; gap:9px; margin-top:0}
 .cert{
-  display:grid; grid-template-columns:1fr auto; gap:4px 18px; align-items:center;
-  border:1px solid var(--border); border-radius:14px; padding:16px 18px; background:var(--surface);
+  display:grid; grid-template-columns:1fr auto; gap:3px 18px; align-items:center;
+  border:1px solid var(--border); border-radius:12px; padding:12px 16px; background:var(--surface);
   transition:border-color .18s;
 }
 .cert:hover{border-color:var(--border-strong)}
@@ -496,13 +505,10 @@ html.lb-open{overflow:hidden}
       </article>
 
       <article class="card" data-cat="python sql excel">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: AI Tools Market Analysis"><div class="thumb-tile">
-          <div class="tt-top"><span>Python · SQL · Excel</span><span>2026</span></div>
-          <div><div class="tt-metric">100 tools</div><div class="tt-sub" data-en="pricing, traffic, ratings" data-ar="الأسعار والزيارات والتقييمات">pricing, traffic, ratings</div></div>
-        </div></button>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: AI tools market charts"><img src="assets/projects/ai-tools.jpg" alt="AI tools market charts: tools per primary category, highest monthly traffic, pricing model mix, and average starting price with and without an API" loading="lazy"></button>
         <div class="card-body">
           <h3 data-en="AI Tools Market Analysis" data-ar="تحليل سوق أدوات الذكاء الاصطناعي">AI Tools Market Analysis</h3>
-          <p data-en="A market study of the 100 most-used AI tools in 2026: pricing model, starting price, traffic, rating and API availability, queried in SQL Server to compare categories and summarised in an Excel dashboard." data-ar="دراسة سوق لأكثر 100 أداة ذكاء اصطناعي استخدامًا في 2026: نموذج التسعير وسعر البداية والزيارات والتقييم وتوفر الـAPI، باستعلامات SQL Server لمقارنة الفئات ولوحة Excel للملخص.">A market study of the 100 most-used AI tools in 2026: pricing model, starting price, traffic, rating and API availability, queried in SQL Server to compare categories and summarised in an Excel dashboard.</p>
+          <p data-en="A market study of the 500 AI tools tracked in 2026: pricing model, starting price, traffic, rating and API availability, queried in SQL Server to compare categories and summarised in an Excel dashboard." data-ar="دراسة سوقية لـ500 أداة ذكاء اصطناعي في 2026: نموذج التسعير، سعر البداية، الترافيك، التقييم، وتوفر الـAPI، متجمعة بـSQL Server لمقارنة الفئات وملخصة في داشبورد Excel.">A market study of the 500 AI tools tracked in 2026: pricing model, starting price, traffic, rating and API availability, queried in SQL Server to compare categories and summarised in an Excel dashboard.</p>
           <a class="card-link" href="https://github.com/almdawyabrahym0-pixel/AI-tools-market-analysis" target="_blank" rel="noopener">
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -645,7 +651,9 @@ html.lb-open{overflow:hidden}
   <div class="wrap">
     <span class="eyebrow" data-en="Certificates" data-ar="الشهادات">Certificates</span>
     <h2 data-en="Tracks and certificates" data-ar="المسارات والشهادات">Tracks and certificates</h2>
-    <div class="cert-list">
+    <div class="cert-group">
+      <h3 class="cert-group-title" data-en="Data &amp; Business Intelligence" data-ar="تحليل البيانات وذكاء الأعمال">Data &amp; Business Intelligence</h3>
+      <div class="cert-list">
       <div class="cert">
         <div>
           <b data-en="Business Intelligence Professional Track" data-ar="مسار ذكاء الأعمال الاحترافي">Business Intelligence Professional Track</b>
@@ -655,17 +663,37 @@ html.lb-open{overflow:hidden}
       </div>
       <div class="cert">
         <div>
-          <b data-en="Business English Track, Round 4" data-ar="مسار الإنجليزية للأعمال، الدفعة الرابعة">Business English Track, Round 4</b>
-          <span data-en="DEPI, delivered by Berlitz" data-ar="DEPI، بتقديم Berlitz">DEPI, delivered by Berlitz</span>
+          <b data-en="Agile Project Management" data-ar="إدارة المشاريع الرشيقة">Agile Project Management</b>
+          <span>HP LIFE</span>
         </div>
-        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/DEPI/Business-English-Track-Round-4_2026-07.jpg" target="_blank" rel="noopener" data-en="07/2026 · view" data-ar="07/2026 · عرض">07/2026 · view</a>
+        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Soft%20skills/HP-LIFE/Agile-Project-Management_2024-11.pdf" target="_blank" rel="noopener" data-en="11/2024 · view" data-ar="11/2024 · عرض">11/2024 · view</a>
       </div>
       <div class="cert">
         <div>
-          <b data-en="Data Analysis Professional Certification" data-ar="شهادة تحليل البيانات الاحترافية">Data Analysis Professional Certification</b>
-          <span>Coursera</span>
+          <b data-en="Problem-Solving and Decision-Making" data-ar="حل المشكلات واتخاذ القرار">Problem-Solving and Decision-Making</b>
+          <span data-en="Edraak" data-ar="إدراك">Edraak</span>
         </div>
+        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Soft%20skills/Edraak/Problem-Solving-and-Decision-Making_EN_2025-09.pdf" target="_blank" rel="noopener" data-en="09/2025 · view" data-ar="09/2025 · عرض">09/2025 · view</a>
       </div>
+      <div class="cert">
+        <div>
+          <b data-en="Time Management and Stress Control" data-ar="إدارة الوقت والتحكم في الضغط">Time Management and Stress Control</b>
+          <span data-en="Edraak" data-ar="إدراك">Edraak</span>
+        </div>
+        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Soft%20skills/Edraak/Time-Management-and-Stress-Control_2025-09.pdf" target="_blank" rel="noopener" data-en="09/2025 · view" data-ar="09/2025 · عرض">09/2025 · view</a>
+      </div>
+      <div class="cert">
+        <div>
+          <b data-en="Presentation and Presentation Skills" data-ar="العرض ومهارات التقديم">Presentation and Presentation Skills</b>
+          <span data-en="Maaref" data-ar="معارف">Maaref</span>
+        </div>
+        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Soft%20skills/Maaref/Presentation-and-Presentation-Skills_EN_2025-01.pdf" target="_blank" rel="noopener" data-en="01/2025 · view" data-ar="01/2025 · عرض">01/2025 · view</a>
+      </div>
+      </div>
+    </div>
+    <div class="cert-group">
+      <h3 class="cert-group-title" data-en="Marketing &amp; Professional Skills" data-ar="التسويق والمهارات المهنية">Marketing &amp; Professional Skills</h3>
+      <div class="cert-list">
       <div class="cert">
         <div>
           <b data-en="LinkedIn Content and Creative Design Certification" data-ar="شهادة لينكد إن للمحتوى والتصميم الإبداعي">LinkedIn Content and Creative Design Certification</b>
@@ -679,6 +707,56 @@ html.lb-open{overflow:hidden}
           <span data-en="7D Summit, with the Ministry of Communications" data-ar="قمة 7D، بالتعاون مع وزارة الاتصالات">7D Summit, with the Ministry of Communications</span>
         </div>
         <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Events/7D_Summit_2026_Certificate_of_Participation.jpg" target="_blank" rel="noopener" data-en="11/2026 · view" data-ar="11/2026 · عرض">11/2026 · view</a>
+      </div>
+      <div class="cert">
+        <div>
+          <b data-en="Communication Skills" data-ar="مهارات التواصل">Communication Skills</b>
+          <span data-en="Edraak" data-ar="إدراك">Edraak</span>
+        </div>
+        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Soft%20skills/Edraak/Communication-Skills_EN_2025-09.pdf" target="_blank" rel="noopener" data-en="09/2025 · view" data-ar="09/2025 · عرض">09/2025 · view</a>
+      </div>
+      <div class="cert">
+        <div>
+          <b data-en="Mastering the Art of Negotiation" data-ar="إتقان فن التفاوض">Mastering the Art of Negotiation</b>
+          <span data-en="Edraak" data-ar="إدراك">Edraak</span>
+        </div>
+        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Soft%20skills/Edraak/Mastering-the-Art-of-Negotiation_EN_2025-09.pdf" target="_blank" rel="noopener" data-en="09/2025 · view" data-ar="09/2025 · عرض">09/2025 · view</a>
+      </div>
+      <div class="cert">
+        <div>
+          <b data-en="Emotional Intelligence and the Community" data-ar="الذكاء العاطفي والمجتمع">Emotional Intelligence and the Community</b>
+          <span data-en="Edraak" data-ar="إدراك">Edraak</span>
+        </div>
+        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Soft%20skills/Edraak/Emotional-Intelligence-and-the-Community_EN_2025-07.pdf" target="_blank" rel="noopener" data-en="07/2025 · view" data-ar="07/2025 · عرض">07/2025 · view</a>
+      </div>
+      <div class="cert">
+        <div>
+          <b data-en="Leadership Skills" data-ar="مهارات القيادة">Leadership Skills</b>
+          <span data-en="Edraak" data-ar="إدراك">Edraak</span>
+        </div>
+        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Soft%20skills/Edraak/Leadership-Skills_EN_2025-09.pdf" target="_blank" rel="noopener" data-en="09/2025 · view" data-ar="09/2025 · عرض">09/2025 · view</a>
+      </div>
+      <div class="cert">
+        <div>
+          <b data-en="Leadership, Problem Analysis and Decision-Making" data-ar="القيادة وتحليل المشكلات واتخاذ القرار">Leadership, Problem Analysis and Decision-Making</b>
+          <span data-en="Edlal" data-ar="إدلال">Edlal</span>
+        </div>
+        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Soft%20skills/Edlal/Leadership-Problem-Analysis-and-Decision-Making_2025-01.pdf" target="_blank" rel="noopener" data-en="01/2025 · view" data-ar="01/2025 · عرض">01/2025 · view</a>
+      </div>
+      <div class="cert">
+        <div>
+          <b data-en="CV Writing and Job Interviews" data-ar="كتابة السيرة الذاتية ومقابلات العمل">CV Writing and Job Interviews</b>
+          <span>HP LIFE</span>
+        </div>
+        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Soft%20skills/HP-LIFE/CV-Writing-and-Job-Interviews_2024-11.pdf" target="_blank" rel="noopener" data-en="11/2024 · view" data-ar="11/2024 · عرض">11/2024 · view</a>
+      </div>
+      <div class="cert">
+        <div>
+          <b data-en="Business English Track, Round 4" data-ar="مسار الإنجليزية للأعمال، الدفعة الرابعة">Business English Track, Round 4</b>
+          <span data-en="DEPI, delivered by Berlitz" data-ar="DEPI، بتقديم Berlitz">DEPI, delivered by Berlitz</span>
+        </div>
+        <a class="date" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/DEPI/Business-English-Track-Round-4_2026-07.jpg" target="_blank" rel="noopener" data-en="07/2026 · view" data-ar="07/2026 · عرض">07/2026 · view</a>
+      </div>
       </div>
     </div>
     <p class="skill-more"><a href="https://github.com/almdawyabrahym0-pixel/My-Certificates" target="_blank" rel="noopener" style="color:var(--accent-ink);font-weight:600" data-en="All certificates on GitHub →" data-ar="كل الشهادات على GitHub ←">All certificates on GitHub →</a></p>
