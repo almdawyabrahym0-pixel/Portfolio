@@ -373,6 +373,29 @@ html.lb-open{overflow:hidden}
 
   .card-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto;padding-top:6px}
   .card-links .card-link{margin-top:0;padding-top:0}
+/* case study toggle inside each project card */
+.card{position:relative}
+.case{position:absolute; top:12px; inset-inline-end:12px; z-index:3; margin:0}
+.case > summary{
+  list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:5px;
+  padding:4px 11px; border-radius:999px; line-height:1.3;
+  border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background:color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  font-size:.71rem; font-weight:700; letter-spacing:.03em; color:var(--accent-ink);
+  transition:border-color .18s, background .18s;
+}
+.case > summary::-webkit-details-marker{display:none}
+.case > summary::marker{content:""}
+.case > summary:hover{border-color:color-mix(in srgb, var(--accent) 60%, transparent); background:var(--surface)}
+.case > summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.case > summary svg{width:11px; height:11px; transition:transform .18s}
+.case[open] > summary svg{transform:rotate(180deg)}
+.case[open]{position:static; margin:12px -18px -20px; padding:14px 18px 18px; border-top:1px dashed var(--border); background:var(--surface-2)}
+.case[open] > summary{padding:0; border:0; background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none}
+.case-body{display:grid; gap:7px; margin-top:8px}
+.case-body p{font-size:.83rem; line-height:1.55; color:var(--muted); margin:0}
+.case-body b{color:var(--text); font-weight:700}
 </style>
 </head>
 <body>
@@ -467,6 +490,15 @@ html.lb-open{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> Did BMW's revenue growth since 2018 come from selling more cars, or from charging more for each one?</p>
+            <p><b>The data.</b> 3,072 monthly rows: 8 years by 12 months by 4 regions by 8 models. Revenue is exactly units times price in every row, so this is a modelled dataset, not BMW's reported financials.</p>
+            <p><b>What I found.</b> Revenue runs from EUR 176.8bn in 2018 to EUR 215.6bn in 2025, with 2019 the only down year at EUR 176.6bn. SUVs are 57.9% of revenue, the X7 earns most of any model at EUR 286.4bn, and the iX sells most units at 3,136,912.</p>
+            <p><b>What it means.</b> Average selling price stays inside 1% of about EUR 64,000 every year, so the growth is volume, not price.</p>
+          </div>
+        </details>
         </div>
       </article>
 
@@ -479,6 +511,15 @@ html.lb-open{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Spotify-application-data-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> What does the all-time top 100 say about the chart, and does the 2025 Wrapped top 50 look the same?</p>
+            <p><b>The data.</b> Three files: the all-time top 100, the Wrapped top 50 songs and the top 50 artists, cleaned in Pandas into three SQL views with streams per year and a loyalty ratio.</p>
+            <p><b>What I found.</b> Pop holds 17 of the 100 and Indie Pop 12, and US artists hold 52 tracks against the UK's 18. Ed Sheeran's five entries total 15.62bn of the 252.46bn streams, and The Weeknd leads the 2025 artists at 110.4m monthly listeners.</p>
+            <p><b>What it means.</b> Chart presence concentrates by genre and country, and since the all-time list counts career streams while Wrapped counts 2025 only, I compare them side by side instead of adding them.</p>
+          </div>
+        </details>
         </div>
       </article>
 
@@ -491,6 +532,15 @@ html.lb-open{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/School-Performance-KPI-Analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> Which campus, department and assessment type scores highest, and is the gap big enough to act on?</p>
+            <p><b>The data.</b> 13,485 assessments from a nine-table workbook: 1,800 students, 145 teachers, five campuses, twelve departments, exams sat in 2024 and 2025. The workbook's own README calls it a practice dataset, so these are the file's numbers.</p>
+            <p><b>What I found.</b> The overall average is 69.83%. Alex West leads the campuses at 70.35% and Sheikh Zayed trails at 69.43%; Arts leads departments at 70.86% against Social Studies at 69.00%, and midterms are the lowest assessment type at 69.15%.</p>
+            <p><b>What it means.</b> All five campuses sit within one point of each other, so the dashboard catches a department slipping rather than ranking schools.</p>
+          </div>
+        </details>
         </div>
       </article>
 
@@ -504,6 +554,15 @@ html.lb-open{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> Which markets, products and channels carry the revenue, and what had to be fixed before any total could be trusted?</p>
+            <p><b>The data.</b> 200,000 orders from January 2022 to December 2023 across five countries, three channels, twelve products and 25 salespeople. Missing money fields were filled with medians and 437 unreadable dates dropped, leaving 199,563 orders.</p>
+            <p><b>What I found.</b> Australia (41.4%) and Brazil (35.7%) together make 77% of the $102.3M revenue, and 70% Dark Bar alone is 25.7% of it. Retail is the largest channel at 116,241 of those orders.</p>
+            <p><b>What it means.</b> Two markets and one product carry most of the money, and the figures are the recorded Amount, not net of discount or marketing spend.</p>
+          </div>
+        </details>
         </div>
       </article>
 
@@ -516,6 +575,15 @@ html.lb-open{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/AI-tools-market-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> Where is the competition thinnest, what does the market charge, and does offering an API change the price?</p>
+            <p><b>The data.</b> 500 tools from a 2026 snapshot: category, pricing model, starting price, estimated monthly traffic, rating and API availability, queried in SQL Server.</p>
+            <p><b>What I found.</b> Developer Tools is the largest category at 58 of the 500, ahead of Marketing at 35; paid plans outnumber freemium 252 to 207, and the median starting price is $24. 397 tools ship an API, with a $65 mean starting price against $48 without.</p>
+            <p><b>What it means.</b> Traffic is an estimate column and the top ten tools hold 65% of it, so the file shows how the market is spread, not which tool is best.</p>
+          </div>
+        </details>
         </div>
       </article>
 
@@ -542,6 +610,15 @@ html.lb-open{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> Does more social media use go with less sleep, more stress and lower grades across 1,200 teenagers?</p>
+            <p><b>The data.</b> 1,200 self-reported records, ages 13-19: daily hours, platform (Instagram 411, TikTok 398, both 391), sleep, stress and grades, loaded into SQL Server with SQLAlchemy.</p>
+            <p><b>What I found.</b> Use averages 4.54 hours a day against 6.45 hours of sleep. Usage correlates with sleep at r = -0.01, with stress at 0.03 and with grades at 0.01, and platform averages sit within a few hundredths of each other.</p>
+            <p><b>What it means.</b> The data shows no relationship, so the report gives the comparison rather than a cause, and one snapshot with no time ordering cannot settle it either way.</p>
+          </div>
+        </details>
         </div>
       </article>
 
