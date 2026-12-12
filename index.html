@@ -497,6 +497,7 @@ html.lb-open{overflow:hidden}
             <p><b>The data.</b> 3,072 monthly rows: 8 years by 12 months by 4 regions by 8 models. Revenue is exactly units times price in every row, so this is a modelled dataset, not BMW's reported financials.</p>
             <p><b>What I found.</b> Revenue runs from EUR 176.8bn in 2018 to EUR 215.6bn in 2025, with 2019 the only down year at EUR 176.6bn. SUVs are 57.9% of revenue, the X7 earns most of any model at EUR 286.4bn, and the iX sells most units at 3,136,912.</p>
             <p><b>What it means.</b> Average selling price stays inside 1% of about EUR 64,000 every year, so the growth is volume, not price.</p>
+            <p><b>The decision.</b> Hold the price line and put the next unit of volume behind the X7 rather than the MINI: the estimated margin is 15.0% on every model, so only the price per car moves profit. On 2025's 3,362,777 units, EUR 1,000 on the average selling price is EUR 3.36bn of revenue and about EUR 504m of estimated profit, and one unit moved from the MINI (EUR 6,307 estimated profit) to the X7 (EUR 13,806) is worth EUR 7,499.</p>
           </div>
         </details>
         </div>
@@ -518,6 +519,7 @@ html.lb-open{overflow:hidden}
             <p><b>The data.</b> Three files: the all-time top 100, the Wrapped top 50 songs and the top 50 artists, cleaned in Pandas into three SQL views with streams per year and a loyalty ratio.</p>
             <p><b>What I found.</b> Pop holds 17 of the 100 and Indie Pop 12, and US artists hold 52 tracks against the UK's 18. Ed Sheeran's five entries total 15.62bn of the 252.46bn streams, and The Weeknd leads the 2025 artists at 110.4m monthly listeners.</p>
             <p><b>What it means.</b> Chart presence concentrates by genre and country, and since the all-time list counts career streams while Wrapped counts 2025 only, I compare them side by side instead of adding them.</p>
+            <p><b>The decision.</b> Build the playlists on the eight genre labels that hold three or more tracks and fold the rest into them: those eight carry 61.0% of the 252.46bn streams, while the 24 labels with a single track carry 25.3% between them. The number that moves is pages per genre, from 39 down to 8.</p>
           </div>
         </details>
         </div>
@@ -539,6 +541,7 @@ html.lb-open{overflow:hidden}
             <p><b>The data.</b> 13,485 assessments from a nine-table workbook: 1,800 students, 145 teachers, five campuses, twelve departments, exams sat in 2024 and 2025. The workbook's own README calls it a practice dataset, so these are the file's numbers.</p>
             <p><b>What I found.</b> The overall average is 69.83%. Alex West leads the campuses at 70.35% and Sheikh Zayed trails at 69.43%; Arts leads departments at 70.86% against Social Studies at 69.00%, and midterms are the lowest assessment type at 69.15%.</p>
             <p><b>What it means.</b> All five campuses sit within one point of each other, so the dashboard catches a department slipping rather than ranking schools.</p>
+            <p><b>The decision.</b> Set the target per department and stop using the school-wide average as the KPI: Social Studies is 1.86 points under Arts on 635 scored records, 4.7% of the 13,485, so a full catch-up lifts the school average from 69.83% to 69.92%. Do not fund an attendance drive on this file either: the 1,064 absent records average 70.32, above the 69.89 of the records marked present.</p>
           </div>
         </details>
         </div>
@@ -561,6 +564,7 @@ html.lb-open{overflow:hidden}
             <p><b>The data.</b> 200,000 orders from January 2022 to December 2023 across five countries, three channels, twelve products and 25 salespeople. Missing money fields were filled with medians and 437 unreadable dates dropped, leaving 199,563 orders.</p>
             <p><b>What I found.</b> Australia (41.4%) and Brazil (35.7%) together make 77% of the $102.3M revenue, and 70% Dark Bar alone is 25.7% of it. Retail is the largest channel at 116,241 of those orders.</p>
             <p><b>What it means.</b> Two markets and one product carry most of the money, and the figures are the recorded Amount, not net of discount or marketing spend.</p>
+            <p><b>The decision.</b> Move the India budget behind Brazil: India holds $1.67M of the $19.0M marketing spend, 8.8% of it, and returns $3.9 of revenue per dollar against Brazil's $7.2 on $5.05M. On the same spend at Brazil's return, India would be $12.0M of revenue instead of $6.5M.</p>
           </div>
         </details>
         </div>
@@ -582,6 +586,7 @@ html.lb-open{overflow:hidden}
             <p><b>The data.</b> 500 tools from a 2026 snapshot: category, pricing model, starting price, estimated monthly traffic, rating and API availability, queried in SQL Server.</p>
             <p><b>What I found.</b> Developer Tools is the largest category at 58 of the 500, ahead of Marketing at 35; paid plans outnumber freemium 252 to 207, and the median starting price is $24. 397 tools ship an API, with a $65 mean starting price against $48 without.</p>
             <p><b>What it means.</b> Traffic is an estimate column and the top ten tools hold 65% of it, so the file shows how the market is spread, not which tool is best.</p>
+            <p><b>The decision.</b> Launch in Legal AI or Finance AI rather than Developer Tools: those two hold 43 of the 500 tools at a median starting price of $160 and $173, against $24 for the market and $0 for the 58 Developer Tools. The number that moves is the price you can charge on day one.</p>
           </div>
         </details>
         </div>
@@ -617,6 +622,7 @@ html.lb-open{overflow:hidden}
             <p><b>The data.</b> 1,200 self-reported records, ages 13-19: daily hours, platform (Instagram 411, TikTok 398, both 391), sleep, stress and grades, loaded into SQL Server with SQLAlchemy.</p>
             <p><b>What I found.</b> Use averages 4.54 hours a day against 6.45 hours of sleep. Usage correlates with sleep at r = -0.01, with stress at 0.03 and with grades at 0.01, and platform averages sit within a few hundredths of each other.</p>
             <p><b>What it means.</b> The data shows no relationship, so the report gives the comparison rather than a cause, and one snapshot with no time ordering cannot settle it either way.</p>
+            <p><b>The decision.</b> Do not buy a screen-time cap on this evidence: across the 1,200 records an hour less daily use predicts 0.007 hours more sleep, about 25 seconds, and 0.04 of a point on the 10-point stress scale. Put the programme behind the 31 teens carrying the depression flag, 2.6% of the sample, and measure them twice.</p>
           </div>
         </details>
         </div>
