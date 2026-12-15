@@ -8,6 +8,7 @@ My personal portfolio site: a one-page, bilingual (English / Arabic) showcase of
 | --- | --- |
 | `index.html` | The whole site: layout, styles, English/Arabic switching, project modals and the contact form |
 | `Ibrahim_Al-Maadawi_CV.pdf` | My CV (the same file also sits in [Data-Analytics-CV](https://github.com/almdawyabrahym0-pixel/Data-Analytics-CV)) |
+| `cv/build_cv.py` | The CV's source: edit this and rerun it to regenerate the PDF |
 | `hero-banner.png` | The banner image on the home section |
 | `logo-da-hema.png` | The DA.HEMA logo |
 | `profile-photo.jpeg` | My photo |
@@ -45,6 +46,16 @@ The page loads Tailwind, Font Awesome, Google Fonts and AOS from CDNs, so it nee
 ## Publishing it
 
 Enable GitHub Pages for this repository on the `main` branch, root folder.
+
+## The CV
+
+The CV is generated, not hand-edited. `cv/build_cv.py` holds its content and layout and writes `Ibrahim_Al-Maadawi_CV.pdf` at the repository root:
+
+```
+python -m pip install reportlab
+python cv/build_cv.py                      # writes Ibrahim_Al-Maadawi_CV.pdf
+python cv/build_cv.py --out /tmp/cv.pdf    # or somewhere else, to review first
+```
 
 ## Contact
 
