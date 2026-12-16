@@ -53,7 +53,7 @@ SUMMARY = (
     "record in transforming complex datasets into actionable insights using Python, SQL, and "
     "Power BI. Experienced in delivering end-to-end analytics solutions, from data cleaning to "
     "building interactive dashboards, for 10+ freelance clients and collaborative projects. "
-    "Eight projects are listed below, seven of them with live dashboards."
+    "Eight projects are listed below, each one with a live dashboard."
 )
 
 PORTFOLIO_LINE = "Portfolio: almdawyabrahym0-pixel.github.io/Portfolio"
@@ -179,12 +179,12 @@ PROJECTS = [
     },
     {
         "title": "LinkedIn Job Market Analysis",
-        "tech": "Python, SQL Server, Streamlit",
+        "tech": "Python, SQL Server, Streamlit, Dashboard",
         "bullet": "Audited 123,849 LinkedIn postings in Pandas, modelled them in SQL Server across "
-                  "raw, staging and core layers, and served the KPIs in a Streamlit portal: 247,005 "
-                  "applications on 1,785,765 views, 13.83%.",
+                  "raw, staging and core layers, and shipped a filterable dashboard on GitHub Pages: "
+                  "247,005 applications on 1,785,765 views, 13.83%.",
         "link": "github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis",
-        "live": False,
+        "live": True,
     },
 ]
 
