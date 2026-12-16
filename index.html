@@ -640,11 +640,21 @@ html.lb-open{overflow:hidden}
         <div class="card-body">
           <div class="card-top"><span class="chip">Power BI · Python</span><span class="card-year">2026</span></div>
           <h3 data-en="World Cup 2026 Data Analysis" data-ar="تحليل بيانات كأس العالم 2026">World Cup 2026 Data Analysis</h3>
-          <p data-en="A four-page Power BI report on the 2026 tournament: goals, xG against actual goals, defensive activity, discipline and player value. The Netherlands top the scoring chart with 24 goals, Jamaica next on 16." data-ar="تقرير Power BI من أربع صفحات لكأس العالم 2026: الأهداف، وxG مقابل الأهداف الفعلية، والنشاط الدفاعي، والإنذارات، وقيمة اللاعب. هولندا في صدارة الهدافين بـ24 هدف وجامايكا بعدها بـ16.">A four-page Power BI report on the 2026 tournament: goals, xG against actual goals, defensive activity, discipline and player value. The Netherlands top the scoring chart with 24 goals, Jamaica next on 16.</p>
-          <a class="card-link" href="https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis" target="_blank" rel="noopener">
+          <p data-en="A four-page Power BI report on the 2026 tournament, and a live dashboard built from the same data: 3,024 goals in 1,050 matches, 48 teams and 1,248 players. Qatar lead the team scoring with 95 goals, and Memphis Zerrouki of the Netherlands is top scorer on 24." data-ar="تقرير Power BI من أربع صفحات لكأس العالم 2026، وداشبورد حي مبني على نفس البيانات: 3,024 هدف في 1,050 مباراة، 48 منتخب و1,248 لاعب. قطر في صدارة المنتخبات بـ95 هدف، وممفيس زروقي من هولندا هدّاف البطولة بـ24 هدف.">A four-page Power BI report on the 2026 tournament, and a live dashboard built from the same data: 3,024 goals in 1,050 matches, 48 teams and 1,248 players. Qatar lead the team scoring with 95 goals, and Memphis Zerrouki of the Netherlands is top scorer on 24.</p>
+          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis" target="_blank" rel="noopener">
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/world-cup-2026-data-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> Who scores, where do the goals come from by team and position, and does what a player is worth show up in how he plays?</p>
+            <p><b>The data.</b> 54,600 player-match rows across 1,050 matches, 48 teams and 1,248 players, 11 June to 31 July 2026, in 75 columns with no missing values and no duplicate rows. It is the public FIFA World Cup 2026 player performance dataset, a simulated tournament rather than FIFA's official records.</p>
+            <p><b>What I found.</b> 3,024 goals in 1,050 matches, 2.88 a match, with 2,859 assists. Forwards score 1,805 of them (59.7%), midfielders 866 and defenders 353, goalkeepers none. Qatar lead the team table on 95 goals, ahead of the Netherlands on 94 and Panama on 90, and Memphis Zerrouki of the Netherlands is top scorer with 24 goals and 9 assists. The file carries 5,346 yellow and 306 red cards, and Tunisia convert 16.8% of their shots against a tournament rate of 12.4%.</p>
+            <p><b>What it means.</b> Goals concentrate by position and by team, and market value tracks performance only loosely: across the 1,248 players the correlation between valuation and tournament rating is 0.30, so price explains about a tenth of it.</p>
+            <p><b>The decision.</b> Build the shortlist on rating per euro rather than on price. The cheapest quartile by market value averages a 3.34 rating against 4.02 in the dearest, so the top of the market is not where the best performance sits; Fabian Ndoye of Switzerland rates 4.49 on a &euro;2.2m valuation. Two columns are checked before either is quoted: expected goals runs 3.4 times below actual goals, and the file records more goals than shots on target, so both need fixing before any finishing analysis.</p>
+          </div>
+        </details>
         </div>
       </article>
 

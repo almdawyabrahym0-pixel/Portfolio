@@ -53,7 +53,7 @@ SUMMARY = (
     "record in transforming complex datasets into actionable insights using Python, SQL, and "
     "Power BI. Experienced in delivering end-to-end analytics solutions, from data cleaning to "
     "building interactive dashboards, for 10+ freelance clients and collaborative projects. "
-    "Eight projects are listed below, six of them with live dashboards."
+    "Eight projects are listed below, seven of them with live dashboards."
 )
 
 PORTFOLIO_LINE = "Portfolio: almdawyabrahym0-pixel.github.io/Portfolio"
@@ -161,12 +161,12 @@ PROJECTS = [
     },
     {
         "title": "World Cup 2026 Data Analysis",
-        "tech": "Statistical Analysis, Data Interpretation",
-        "bullet": "Performed statistical analysis on World Cup match datasets, extracting vital "
-                  "performance indicators for teams and players to summarize competitive outcomes "
-                  "analytically.",
+        "tech": "Python, SQL Server, Dashboard",
+        "bullet": "Analysed 54,600 player-match rows across 1,050 matches and 48 teams in Pandas and "
+                  "SQL Server, then shipped a filterable dashboard on GitHub Pages: 3,024 goals "
+                  "at 2.88 a match.",
         "link": "github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis",
-        "live": False,
+        "live": True,
     },
     {
         "title": "Social Pulse: Teen Mental Health Analytics",
