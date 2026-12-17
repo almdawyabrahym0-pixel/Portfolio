@@ -53,7 +53,7 @@ SUMMARY = (
     "record in transforming complex datasets into actionable insights using Python, SQL, and "
     "Power BI. Experienced in delivering end-to-end analytics solutions, from data cleaning to "
     "building interactive dashboards, for 10+ freelance clients and collaborative projects. "
-    "Eight projects are listed below, each one with a live dashboard."
+    "Nine projects are listed below, each one with a live dashboard."
 )
 
 PORTFOLIO_LINE = "Portfolio: almdawyabrahym0-pixel.github.io/Portfolio"
@@ -186,6 +186,16 @@ PROJECTS = [
         "link": "github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis",
         "live": True,
     },
+    {
+        "title": "B.Laban Business Intelligence",
+        "tech": "Python ETL, SQL Server, Power BI PBIP, Streamlit, Plotly dashboard",
+        "bullet": "Modelled a full year of dessert-retail sales in Pandas and SQL Server and "
+                  "reported them through a six-page Power BI project with 80 DAX measures and a "
+                  "static Plotly dashboard: EGP 9.4m net sales on 36,937 completed orders across "
+                  "30 branches at a 55.7% gross margin.",
+        "link": "github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis",
+        "live": True,
+    },
 ]
 
 LANGUAGES = [("Arabic", "Primary language"),
@@ -243,7 +253,7 @@ def styles():
                                 alignment=TA_CENTER, textColor=INK, spaceAfter=4),
         "section": ParagraphStyle("section", fontName="Helvetica-Bold", fontSize=12.5,
                                   leading=14, alignment=TA_LEFT, textColor=INK,
-                                  spaceBefore=7, spaceAfter=1),
+                                  spaceBefore=4, spaceAfter=1),
         "body": ParagraphStyle("body", alignment=TA_JUSTIFY, **base),
         "title": ParagraphStyle("title", fontName="Times-Bold", fontSize=10.5, leading=12,
                                 textColor=INK),
@@ -253,7 +263,9 @@ def styles():
                               textColor=INK, spaceBefore=1),
         "bullet": ParagraphStyle("bullet", leftIndent=13, bulletIndent=2, spaceBefore=1,
                                  alignment=TA_LEFT, **base),
-        "repo": ParagraphStyle("repo", fontName="Times-Roman", fontSize=9.5, leading=11,
+        "proj": ParagraphStyle("proj", leftIndent=13, bulletIndent=2, spaceBefore=1,
+                               alignment=TA_LEFT, **dict(base, leading=11)),
+        "repo": ParagraphStyle("repo", fontName="Times-Roman", fontSize=9.5, leading=10,
                                textColor=SOFT),
     }
 
@@ -262,7 +274,7 @@ def section(name, st):
     """A section heading with the rule under it."""
     return [
         Paragraph(name, st["section"]),
-        HRFlowable(width="100%", thickness=1, color=INK, spaceBefore=0, spaceAfter=6),
+        HRFlowable(width="100%", thickness=1, color=INK, spaceBefore=0, spaceAfter=4),
     ]
 
 
@@ -345,11 +357,11 @@ def build(path):
         block = [
             Paragraph(p["title"], st["title"]),
             Paragraph(p["tech"], st["org"]),
-            Paragraph(p["bullet"], st["bullet"], bulletText="\u2022"),
+            Paragraph(p["bullet"], st["proj"], bulletText="\u2022"),
             Paragraph(tail, st["repo"]),
         ]
         story.append(KeepTogether(block))
-        story.append(Spacer(1, 2.5))
+        story.append(Spacer(1, 0))
 
     story += section("LANGUAGES", st)
     lang = Table(
@@ -369,7 +381,7 @@ def build(path):
     story.append(lang)
 
     story += section("CERTIFICATIONS", st)
-    story += entries(CERTIFICATIONS, st, gap=2)
+    story += entries(CERTIFICATIONS, st, gap=0)
 
     doc.build(story)
     return path
