@@ -53,7 +53,7 @@ SUMMARY = (
     "record in transforming complex datasets into actionable insights using Python, SQL, and "
     "Power BI. Experienced in delivering end-to-end analytics solutions, from data cleaning to "
     "building interactive dashboards, for 10+ freelance clients and collaborative projects. "
-    "Nine projects are listed below, each one with a live dashboard."
+    "Ten projects are listed below, each one with a live dashboard."
 )
 
 PORTFOLIO_LINE = "Portfolio: almdawyabrahym0-pixel.github.io/Portfolio"
@@ -187,6 +187,17 @@ PROJECTS = [
         "live": True,
     },
     {
+        "title": "Olist Marketplace Analytics",
+        "tech": "Python, DuckDB, dbt, SQL, Streamlit, Plotly dashboard",
+        "bullet": "Modelled 99,441 marketplace orders in DuckDB and dbt across staging, "
+                  "intermediate and mart layers with tests on every key, analysed them in five "
+                  "notebooks, and shipped a six-page Streamlit app plus a static Plotly dashboard: "
+                  "R$13.22m of product revenue on 96,478 delivered orders at a 4.09 average review "
+                  "score.",
+        "link": "github.com/almdawyabrahym0-pixel/olist-advanced-analytics",
+        "live": True,
+    },
+    {
         "title": "B.Laban Business Intelligence",
         "tech": "Python ETL, SQL Server, Power BI PBIP, Streamlit, Plotly dashboard",
         "bullet": "Modelled a full year of dessert-retail sales in Pandas and SQL Server and "
@@ -253,18 +264,18 @@ def styles():
                                 alignment=TA_CENTER, textColor=INK, spaceAfter=4),
         "section": ParagraphStyle("section", fontName="Helvetica-Bold", fontSize=12.5,
                                   leading=14, alignment=TA_LEFT, textColor=INK,
-                                  spaceBefore=4, spaceAfter=1),
+                                  spaceBefore=2, spaceAfter=1),
         "body": ParagraphStyle("body", alignment=TA_JUSTIFY, **base),
         "title": ParagraphStyle("title", fontName="Times-Bold", fontSize=10.5, leading=12,
                                 textColor=INK),
         "dates": ParagraphStyle("dates", fontName="Times-Bold", fontSize=10.5, leading=12,
                                 alignment=2, textColor=INK),
-        "org": ParagraphStyle("org", fontName="Times-Italic", fontSize=10, leading=12,
-                              textColor=INK, spaceBefore=1),
-        "bullet": ParagraphStyle("bullet", leftIndent=13, bulletIndent=2, spaceBefore=1,
+        "org": ParagraphStyle("org", fontName="Times-Italic", fontSize=10, leading=11.5,
+                              textColor=INK, spaceBefore=0),
+        "bullet": ParagraphStyle("bullet", leftIndent=13, bulletIndent=2, spaceBefore=0,
                                  alignment=TA_LEFT, **base),
-        "proj": ParagraphStyle("proj", leftIndent=13, bulletIndent=2, spaceBefore=1,
-                               alignment=TA_LEFT, **dict(base, leading=11)),
+        "proj": ParagraphStyle("proj", leftIndent=13, bulletIndent=2, spaceBefore=0,
+                               alignment=TA_LEFT, **dict(base, leading=10.5)),
         "repo": ParagraphStyle("repo", fontName="Times-Roman", fontSize=9.5, leading=10,
                                textColor=SOFT),
     }
@@ -294,14 +305,18 @@ def head_row(title, dates, st):
     return table
 
 
-def entries(items, st, gap=4):
+def entries(items, st, gap=3, inline_org=False):
     """Experience / education / certification blocks."""
     flow = []
     for item in items:
         block = [head_row(item["title"], item["dates"], st)]
+        bullets = list(item["bullets"])
         if item.get("org"):
-            block.append(Paragraph(item["org"], st["org"]))
-        for b in item["bullets"]:
+            if inline_org and bullets:
+                bullets[0] = '<i>%s.</i> %s' % (item["org"], bullets[0])
+            elif not inline_org:
+                block.append(Paragraph(item["org"], st["org"]))
+        for b in bullets:
             block.append(Paragraph(b, st["bullet"], bulletText="\u2022"))
         flow.append(KeepTogether(block))
         flow.append(Spacer(1, gap))
@@ -331,7 +346,7 @@ def build(path):
         Paragraph(ROLE, st["role"]),
         Paragraph(CONTACT, st["contact"]),
         Paragraph(LINKS, st["links"]),
-        Spacer(1, 6),
+        Spacer(1, 4),
     ]
 
     story += section("SUMMARY", st)
@@ -364,24 +379,12 @@ def build(path):
         story.append(Spacer(1, 0))
 
     story += section("LANGUAGES", st)
-    lang = Table(
-        [[Paragraph("<b>%s</b>" % LANGUAGES[0][0], st["title"]),
-          Paragraph("<b>%s</b>" % LANGUAGES[1][0], st["title"])],
-         [Paragraph(LANGUAGES[0][1], st["body"]),
-          Paragraph(LANGUAGES[1][1], st["body"])]],
-        colWidths=[CONTENT_WIDTH * 0.5, CONTENT_WIDTH * 0.5],
-    )
-    lang.setStyle(TableStyle([
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 0),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-        ("TOPPADDING", (0, 0), (-1, -1), 0),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
-    ]))
-    story.append(lang)
+    story.append(Paragraph(
+        "  \u00b7  ".join("<b>%s</b> \u2014 %s" % (name, level) for name, level in LANGUAGES),
+        st["body"]))
 
     story += section("CERTIFICATIONS", st)
-    story += entries(CERTIFICATIONS, st, gap=0)
+    story += entries(CERTIFICATIONS, st, gap=0, inline_org=True)
 
     doc.build(story)
     return path
