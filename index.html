@@ -539,8 +539,8 @@ html.lb-open{overflow:hidden}
     <div class="work-head">
       <div>
         <span class="eyebrow" data-en="Selected work" data-ar="أعمال مختارة">Selected work</span>
-        <h2 data-en="Seven selected projects, end to end" data-ar="سبعة مشاريع مختارة من البداية للنهاية">Seven projects, end to end</h2>
-        <p class="section-intro" data-en="Seven case studies across retail, marketplace, sales, job-market and performance analytics. Each shows the business question, data workflow, key finding, tools and a direct link to the work." data-ar="سبع دراسات حالة مختارة في التجزئة والأسواق الإلكترونية والمبيعات وسوق العمل وتحليل الأداء. كل مشروع يوضح سؤال العمل، وتجهيز البيانات، وأهم النتائج، والأدوات، وروابط التنفيذ.">Every project below runs the same way: raw dataset, cleaning in Python, the questions answered in SQL, then a dashboard. Each card links to its live dashboard and its repository.</p>
+        <h2 data-en="Ten selected projects, end to end" data-ar="عشرة مشاريع مختارة من البداية للنهاية">Ten projects, end to end</h2>
+        <p class="section-intro" data-en="Ten case studies across retail, marketplace, sales, job-market, sport, health and technology analytics. Each shows the business question, data workflow, key finding, tools and a direct link to the work." data-ar="عشر دراسات حالة مختارة في التجزئة والأسواق الإلكترونية والمبيعات وسوق العمل والرياضة والصحة وتحليل التقنية. كل مشروع يوضح سؤال العمل، وتجهيز البيانات، وأهم النتائج، والأدوات، وروابط التنفيذ.">Every project below runs the same way: raw dataset, cleaning in Python, the questions answered in SQL, then a dashboard. Each card links to its live dashboard and its repository.</p>
       </div>
     </div>
 
@@ -706,6 +706,75 @@ html.lb-open{overflow:hidden}
             <p><b>What I found.</b> Pop holds 17 of the 100 and Indie Pop 12, and US artists hold 52 tracks against the UK's 18. Ed Sheeran's five entries total 15.62bn of the 252.46bn streams, and The Weeknd leads the 2025 artists at 110.4m monthly listeners.</p>
             <p><b>What it means.</b> Chart presence concentrates by genre and country, and since the all-time list counts career streams while Wrapped counts 2025 only, I compare them side by side instead of adding them.</p>
             <p><b>The decision.</b> Build the playlists on the eight genre labels that hold three or more tracks and fold the rest into them: those eight carry 61.0% of the 252.46bn streams, while the 24 labels with a single track carry 25.3% between them. The number that moves is pages per genre, from 39 down to 8.</p>
+          </div>
+        </details>
+        </div>
+      </article>
+
+<article class="card" data-cat="python sql excel">
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: AI tools market dashboard with tools per category and visits per category"><img src="assets/projects/ai-tools.jpg" alt="AI tools market dashboard with tools per category and visits per category" loading="lazy"></button>
+        <div class="card-body">
+          <div class="card-top"><span class="chip">Python · SQL Server · Excel</span><span class="card-year">2026</span></div>
+          <h3 data-en="AI Tools Market Analysis" data-ar="تحليل سوق أدوات الذكاء الاصطناعي">AI Tools Market Analysis</h3>
+          <p data-en="Pricing, ratings, API access and estimated traffic for the top 500 AI tools of 2026, cleaned in pandas, modelled in SQL Server and reported in an Excel dashboard with a live web page. Developer Tools is the most crowded category at 58 of the 500 tools, the median starting price is $24 a month, 397 tools ship an API, and five Conversational AI tools take 2.82 billion of the 5.95 billion estimated monthly visits." data-ar="الأسعار والتقييمات والـAPI والزيارات التقديرية لأكبر 500 أداة ذكاء اصطناعي في 2026، اتنضفوا في pandas واتنمذجوا في SQL Server واتعرضوا في داشبورد Excel مع صفحة ويب حية. Developer Tools أكتر فئة مزحومة بـ58 أداة من الـ500، ووسيط سعر البداية 24 دولار في الشهر، و397 أداة فيها API، وخمس أدوات محادثة بتاخد 2.82 مليار من 5.95 مليار زيارة شهريًا.">Pricing, ratings, API access and estimated traffic for the top 500 AI tools of 2026, cleaned in pandas, modelled in SQL Server and reported in an Excel dashboard with a live web page. Developer Tools is the most crowded category at 58 of the 500 tools, the median starting price is $24 a month, 397 tools ship an API, and five Conversational AI tools take 2.82 billion of the 5.95 billion estimated monthly visits.</p>
+          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/AI-tools-market-analysis" target="_blank" rel="noopener">
+            <span data-en="Repository" data-ar="المستودع">Repository</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/AI-tools-market-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> Where is the AI tool market actually crowded, what does it charge, and does shipping an API show up in the price a buyer pays?</p>
+            <p><b>The data.</b> A 500-tool dataset of the top AI tools of 2026: category, pricing model, starting price, rating, API availability and estimated monthly traffic.</p>
+            <p><b>What I found.</b> Developer Tools leads with 58 of the 500 tools, ahead of Marketing (35) and Image Generation (33). The median starting price is $24 a month, and the market splits into 252 paid plans, 207 freemium and the rest free or pay-per-use. 397 of the 500 ship an API. Estimated traffic totals 5.95 billion visits a month, and five Conversational AI tools hold 2.82 billion of it, so attention is more concentrated than the product list suggests.</p>
+            <p><b>What it means.</b> The category a tool sits in predicts its price better than its feature list, and API access is close to table stakes rather than a premium: four tools in five have one. Traffic is a winner-takes-most measure, which is why the top five matter more than the next hundred.</p>
+            <p><b>The decision.</b> Benchmark a new tool against its own category median, not the market average, and treat API access as a requirement rather than an upsell. The traffic numbers are estimates, so they rank attention, not revenue.</p>
+          </div>
+        </details>
+        </div>
+      </article>
+
+<article class="card" data-cat="powerbi python sql">
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Social Pulse dashboard: usage, sleep, stress and academic performance by platform"><img src="assets/projects/social-pulse.jpg" alt="Social Pulse dashboard: usage, sleep, stress and academic performance by platform" loading="lazy"></button>
+        <div class="card-body">
+          <div class="card-top"><span class="chip">Power BI · SQL Server · Python</span><span class="card-year">2026</span></div>
+          <h3 data-en="Social Pulse: Teen Mental Health Analytics" data-ar="Social Pulse: صحة المراهقين النفسية">Social Pulse: Teen Mental Health Analytics</h3>
+          <p data-en="Social media use, sleep, stress and grades for 1,200 teenagers, cleaned in pandas, modelled in SQL Server and reported in a four-page Power BI report with a live dashboard. Daily use averages 4.54 hours against 6.45 hours of sleep, Instagram (411) and TikTok (398) split the base almost evenly, and the correlation between usage and sleep, stress or grades is about zero." data-ar="استخدام السوشيال ميديا والنوم والتوتر والدرجات لـ1,200 مراهق، اتنضفوا في pandas واتنمذجوا في SQL Server واتعرضوا في تقرير Power BI من أربع صفحات مع داشبورد حي. متوسط الاستخدام اليومي 4.54 ساعة مقابل 6.45 ساعة نوم، وInstagram (411) وTikTok (398) بيقتسموا القاعدة تقريبًا بالتساوي، والارتباط بين الاستخدام والنوم أو التوتر أو الدرجات يقرب من الصفر.">Social media use, sleep, stress and grades for 1,200 teenagers, cleaned in pandas, modelled in SQL Server and reported in a four-page Power BI report with a live dashboard. Daily use averages 4.54 hours against 6.45 hours of sleep, Instagram (411) and TikTok (398) split the base almost evenly, and the correlation between usage and sleep, stress or grades is about zero.</p>
+          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Social-Pulse-Teen-Mental-Health-Analytics" target="_blank" rel="noopener">
+            <span data-en="Repository" data-ar="المستودع">Repository</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> Does the amount of time teenagers spend on social media show up in their sleep, their stress and their grades, and does the platform matter?</p>
+            <p><b>The data.</b> 1,200 records covering daily social media hours, sleep hours, stress and anxiety levels, platform and academic performance, cleaned in Python and loaded into SQL Server through a per-platform view.</p>
+            <p><b>What I found.</b> Daily use averages 4.54 hours and sleep 6.45 hours. Instagram is the most common single platform (411 teens), TikTok close behind (398), and 391 use both. The correlations are effectively zero: -0.01 with sleep, 0.03 with stress, 0.01 with academic performance.</p>
+            <p><b>What it means.</b> In this dataset the amount of time does not explain the outcomes, so the honest deliverable is the comparison, not a causal claim. Reporting a near-zero correlation as a finding is more useful than dressing it up as a relationship.</p>
+            <p><b>The decision.</b> Show sleep, stress and anxiety broken out by platform and by social interaction level, and label the report as correlational. Anyone reading it can see the differences that do exist without being told a story the data cannot support.</p>
+          </div>
+        </details>
+        </div>
+      </article>
+
+<article class="card" data-cat="powerbi python">
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: World Cup 2026 dashboard with tournament totals, goals by team, discipline and player value"><img src="assets/projects/world-cup.jpg" alt="World Cup 2026 dashboard with tournament totals, goals by team, discipline and player value" loading="lazy"></button>
+        <div class="card-body">
+          <div class="card-top"><span class="chip">Power BI · Python</span><span class="card-year">2026</span></div>
+          <h3 data-en="FIFA World Cup 2026 Data Analysis" data-ar="تحليل كأس العالم 2026">FIFA World Cup 2026 Data Analysis</h3>
+          <p data-en="A four-page Power BI report and a live dashboard on the 2026 FIFA World Cup: 1,050 matches, 48 teams and 1,248 players from 11 June to 31 July 2026. Tournament totals, team and match analysis, defensive activity, discipline and player performance against expected goals, with 3,024 goals at 2.88 a match." data-ar="تقرير Power BI من أربع صفحات وداشبورد حي لكأس العالم 2026: 1,050 ماتش و48 منتخب و1,248 لاعب من 11 يونيو لـ31 يوليو 2026. إجماليات البطولة، وتحليل المنتخبات والماتشات، والعمل الدفاعي، والانضباط، وأداء اللاعبين مقابل الأهداف المتوقعة، بـ3,024 هدف بمعدل 2.88 في الماتش.">A four-page Power BI report and a live dashboard on the 2026 FIFA World Cup: 1,050 matches, 48 teams and 1,248 players from 11 June to 31 July 2026. Tournament totals, team and match analysis, defensive activity, discipline and player performance against expected goals, with 3,024 goals at 2.88 a match.</p>
+          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis" target="_blank" rel="noopener">
+            <span data-en="Repository" data-ar="المستودع">Repository</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/world-cup-2026-data-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> Beyond the scoreline, which teams create and concede the most, how does discipline change as the tournament progresses, and which players convert the chances they get?</p>
+            <p><b>The data.</b> 1,050 matches and 54,600 player-match rows across 48 teams and 1,248 players, covering goals, assists, shots, cards, defensive actions, market value and expected goals.</p>
+            <p><b>What I found.</b> 3,024 goals at 2.88 a match, 2,859 assists and 24,409 shots, with 5,346 yellow and 306 red cards across the tournament. The report breaks goals and shot conversion out by team, goals by position and by stage, and puts market value against tournament rating.</p>
+            <p><b>What it means.</b> Shot volume and conversion separate teams that create from teams that finish, and the discipline numbers climb through the knockout rounds, so card risk is a stage effect as much as a team trait.</p>
+            <p><b>The decision.</b> Read the player cards as value against output rather than output alone, and treat the stage splits as the honest comparison: a group-stage goal and a semi-final goal are not the same event.</p>
           </div>
         </details>
         </div>
