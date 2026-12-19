@@ -403,6 +403,16 @@ html.lb-open{overflow:hidden}
 .case-body{display:grid; gap:7px; margin-top:8px}
 .case-body p{font-size:.83rem; line-height:1.55; color:var(--muted); margin:0}
 .case-body b{color:var(--text); font-weight:700}
+
+/* recruiter-first proof strip */
+.proof-strip{padding:0 0 56px}
+.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.proof-item{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:18px 20px;min-width:0}
+.proof-value{font-family:var(--font-display);font-size:clamp(1.45rem,3vw,2rem);font-weight:800;letter-spacing:-.04em;color:var(--text);line-height:1.15}
+.proof-label{font-size:.8rem;color:var(--muted);margin-top:7px}
+.proof-note{font-size:.72rem;color:var(--muted);margin-top:12px}
+@media(max-width:640px){.proof-grid{grid-template-columns:1fr}.proof-strip{padding-bottom:40px}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -504,13 +514,33 @@ html.lb-open{overflow:hidden}
   </div>
 </section>
 
+<section class="proof-strip">
+  <div class="wrap">
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="proof-value">EGP 9.4M</div>
+        <div class="proof-label" data-en="Net sales · B.Laban case study" data-ar="صافي المبيعات · دراسة حالة B.Laban">Net sales · B.Laban case study</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-value">55.68%</div>
+        <div class="proof-label" data-en="Gross margin · B.Laban case study" data-ar="هامش الربح الإجمالي · دراسة حالة B.Laban">Gross margin · B.Laban case study</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-value">123,849</div>
+        <div class="proof-label" data-en="Job postings analyzed · LinkedIn project" data-ar="إعلان وظيفة تم تحليلها · مشروع LinkedIn">Job postings analyzed · LinkedIn project</div>
+      </div>
+    </div>
+    <p class="proof-note" data-en="Figures are analytical results from the project datasets; they are not claims of client revenue or operational impact." data-ar="الأرقام نتائج تحليل مجموعات البيانات المستخدمة في المشاريع، وليست ادعاءات بإيرادات عملاء أو تأثير تشغيلي فعلي.">Figures are analytical results from the project datasets; they are not claims of client revenue or operational impact.</p>
+  </div>
+</section>
+
 <section class="section" id="work">
   <div class="wrap">
     <div class="work-head">
       <div>
         <span class="eyebrow" data-en="Selected work" data-ar="أعمال مختارة">Selected work</span>
-        <h2 data-en="Nine projects, end to end" data-ar="تسعة مشاريع من البداية للنهاية">Nine projects, end to end</h2>
-        <p class="section-intro" data-en="Every project below runs the same way: raw dataset, cleaning in Python, the questions answered in SQL, then a dashboard. All nine are public on GitHub." data-ar="كل مشروع هنا بنفس الطريقة: بيانات خام، تنظيف بـPython، الإجابات في SQL، وبعدين لوحة تحكم. التسعة متاحين على GitHub.">Every project below runs the same way: raw dataset, cleaning in Python, the questions answered in SQL, then a dashboard. All nine are public on GitHub.</p>
+        <h2 data-en="Six selected projects, end to end" data-ar="ستة مشاريع مختارة من البداية للنهاية">Nine projects, end to end</h2>
+        <p class="section-intro" data-en="Six selected case studies across retail, sales, job-market and performance analytics. Each shows the business question, data workflow, key finding, tools and a direct link to the work." data-ar="ست دراسات حالة مختارة في المبيعات والتجزئة وسوق العمل وتحليل الأداء. كل مشروع يوضح سؤال العمل، وتجهيز البيانات، وأهم النتائج، والأدوات، وروابط التنفيذ.">Every project below runs the same way: raw dataset, cleaning in Python, the questions answered in SQL, then a dashboard. All nine are public on GitHub.</p>
       </div>
     </div>
 
@@ -524,164 +554,29 @@ html.lb-open{overflow:hidden}
 
     <div class="work-grid" id="workGrid">
 
-      <article class="card" data-cat="python sql excel">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models"><img src="assets/projects/bmw.jpg" alt="BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models" loading="lazy"></button>
+<article class="card" data-cat="powerbi python sql">
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard"><img src="assets/projects/blaban.jpg" alt="B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard" loading="lazy"></button>
         <div class="card-body">
-          <h3 data-en="Global BMW Sales Analysis" data-ar="تحليل مبيعات BMW العالمية">Global BMW Sales Analysis</h3>
-          <p data-en="3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment." data-ar="3,072 سجل مبيعات تم تنظيفهم بـPandas، والمؤشرات اتبنت في SQL Server، وبعدها لوحة تحكم تفاعلية في Excel بفلاتر للسنة والموديل والفئة. الإيرادات من 176.8 مليار يورو في 2018 إلى 215.6 مليار في 2025، وSUV أكبر فئة.">3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment.</p>
-          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand" target="_blank" rel="noopener">
+          <h3 data-en="B.Laban Business Intelligence" data-ar="ذكاء أعمال B.Laban">B.Laban Business Intelligence</h3>
+          <p data-en="A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on GitHub Pages. EGP 9.4m net sales on 36,937 completed orders across 30 branches, at a 55.7% gross margin." data-ar="سنة كاملة من مبيعات سلسلة حلويات: 80,830 سطر اتنضفوا بـPandas، ونموذج نجمي في SQL Server، ومشروع Power BI من ست صفحات فيه 80 مقياس DAX، ولوحة تحكم Plotly ثابتة على GitHub Pages. صافي مبيعات 9.4 مليون جنيه من 36,937 أوردر مكتمل في 30 فرع، بهامش ربح 55.7%.">A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on GitHub Pages. EGP 9.4m net sales on 36,937 completed orders across 30 branches, at a 55.7% gross margin.</p>
+          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis" target="_blank" rel="noopener">
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         <details class="case" dir="ltr">
           <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="case-body">
-            <p><b>The question.</b> Did BMW's revenue growth since 2018 come from selling more cars, or from charging more for each one?</p>
-            <p><b>The data.</b> 3,072 monthly rows: 8 years by 12 months by 4 regions by 8 models. Revenue is exactly units times price in every row, so this is a modelled dataset, not BMW's reported financials.</p>
-            <p><b>What I found.</b> Revenue runs from EUR 176.8bn in 2018 to EUR 215.6bn in 2025, with 2019 the only down year at EUR 176.6bn. SUVs are 57.9% of revenue, the X7 earns most of any model at EUR 286.4bn, and the iX sells most units at 3,136,912.</p>
-            <p><b>What it means.</b> Average selling price stays inside 1% of about EUR 64,000 every year, so the growth is volume, not price.</p>
-            <p><b>The decision.</b> Hold the price line and put the next unit of volume behind the X7 rather than the MINI: the estimated margin is 15.0% on every model, so only the price per car moves profit. On 2025's 3,362,777 units, EUR 1,000 on the average selling price is EUR 3.36bn of revenue and about EUR 504m of estimated profit, and one unit moved from the MINI (EUR 6,307 estimated profit) to the X7 (EUR 13,806) is worth EUR 7,499.</p>
+            <p><b>The question.</b> Which product and which branch actually earn the margin, and how much of the year's sales never became revenue?</p>
+            <p><b>The data.</b> 131,742 rows in a 15-sheet workbook, exported to 14 model-ready tables: 80,830 sales lines on 40,000 orders across 30 branches, 7 regions and 5 channels. The dataset is synthetic; the product names and categories follow B.Laban's public menu.</p>
+            <p><b>What I found.</b> Net sales EGP 9,395,719 on 36,937 completed orders, gross profit EGP 5,231,685 at 55.68%, average order value EGP 254.37. A further EGP 992,428 (9.6%) of line value sits on cancelled and refunded orders and is held out of revenue by rule. Qashtota is 36.5% of net sales, and Rice Pudding earns the highest margin at 61.71% on 8.26% of revenue.</p>
+            <p><b>What it means.</b> Margin barely moves: 55.64% to 55.72% across the seven regions and 0.3 points across the branches, so location is not the lever, product mix is. Delivery is the weak link: 91.4% on time by status but only 39.2% inside a 45-minute target, with transit at 72% of the elapsed time.</p>
+            <p><b>The decision.</b> Report the 9.6% cancelled and refunded value separately instead of letting it flatter the sales line, and put the margin work behind Rice Pudding and Qashtota in the channels where the on-time rate costs repeat orders, not behind a branch plan that would move margin by three tenths of a point.</p>
           </div>
         </details>
         </div>
       </article>
 
-      <article class="card" data-cat="python sql excel">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100"><img src="assets/projects/spotify.jpg" alt="Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100" loading="lazy"></button>
-        <div class="card-body">
-          <h3 data-en="Spotify App Data Analysis" data-ar="تحليل بيانات تطبيق Spotify">Spotify App Data Analysis</h3>
-          <p data-en="Spotify's all-time top 100 plus the 2025 Wrapped top 50 artists and songs, cleaned in Pandas and modelled into SQL views for streams per year, loyalty ratio and chart performance. Pop holds 17 of the 100 and US artists 52, against the UK's 18." data-ar="أفضل 100 أغنية على الإطلاق في Spotify مع أفضل 50 فنان وأغنية في Wrapped 2025، تنظيف بـPandas ونمذجة في SQL لحساب البث السنوي ونسبة الولاء وأداء الأغنية على القوائم. البوب 17 أغنية من الـ100، والفنانون الأمريكيون 52 مقابل 18 لبريطانيا.">Spotify's all-time top 100 plus the 2025 Wrapped top 50 artists and songs, cleaned in Pandas and modelled into SQL views for streams per year, loyalty ratio and chart performance. Pop holds 17 of the 100 and US artists 52, against the UK's 18.</p>
-          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Spotify-application-data-analysis" target="_blank" rel="noopener">
-            <span data-en="Repository" data-ar="المستودع">Repository</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Spotify-application-data-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> What does the all-time top 100 say about the chart, and does the 2025 Wrapped top 50 look the same?</p>
-            <p><b>The data.</b> Three files: the all-time top 100, the Wrapped top 50 songs and the top 50 artists, cleaned in Pandas into three SQL views with streams per year and a loyalty ratio.</p>
-            <p><b>What I found.</b> Pop holds 17 of the 100 and Indie Pop 12, and US artists hold 52 tracks against the UK's 18. Ed Sheeran's five entries total 15.62bn of the 252.46bn streams, and The Weeknd leads the 2025 artists at 110.4m monthly listeners.</p>
-            <p><b>What it means.</b> Chart presence concentrates by genre and country, and since the all-time list counts career streams while Wrapped counts 2025 only, I compare them side by side instead of adding them.</p>
-            <p><b>The decision.</b> Build the playlists on the eight genre labels that hold three or more tracks and fold the rest into them: those eight carry 61.0% of the 252.46bn streams, while the 24 labels with a single track carry 25.3% between them. The number that moves is pages per genre, from 39 down to 8.</p>
-          </div>
-        </details>
-        </div>
-      </article>
-
-      <article class="card" data-cat="python sql">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline"><img src="assets/projects/school.jpg" alt="School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline" loading="lazy"></button>
-        <div class="card-body">
-          <h3 data-en="International School Performance Dashboard" data-ar="لوحة أداء مدرسة دولية">International School Performance Dashboard</h3>
-          <p data-en="13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a single point: Alex West leads at 70.35%, Sheikh Zayed trails at 69.43%." data-ar="13,485 تقييم لـ1,800 طالب و145 مدرس، تنظيف بـPandas وربط في عرض واحد على SQL Server، وإطار مؤشرات في Excel. متوسطات الفروع كلها في حدود نقطة واحدة: Alex West في المقدمة بـ70.35% وSheikh Zayed في الآخر بـ69.43%.">13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a single point: Alex West leads at 70.35%, Sheikh Zayed trails at 69.43%.</p>
-          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/School-Performance-KPI-Analysis" target="_blank" rel="noopener">
-            <span data-en="Repository" data-ar="المستودع">Repository</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/School-Performance-KPI-Analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Which campus, department and assessment type scores highest, and is the gap big enough to act on?</p>
-            <p><b>The data.</b> 13,485 assessments from a nine-table workbook: 1,800 students, 145 teachers, five campuses, twelve departments, exams sat in 2024 and 2025. The workbook's own README calls it a practice dataset, so these are the file's numbers.</p>
-            <p><b>What I found.</b> The overall average is 69.83%. Alex West leads the campuses at 70.35% and Sheikh Zayed trails at 69.43%; Arts leads departments at 70.86% against Social Studies at 69.00%, and midterms are the lowest assessment type at 69.15%.</p>
-            <p><b>What it means.</b> All five campuses sit within one point of each other, so the dashboard catches a department slipping rather than ranking schools.</p>
-            <p><b>The decision.</b> Set the target per department and stop using the school-wide average as the KPI: Social Studies is 1.86 points under Arts on 635 scored records, 4.7% of the 13,485, so a full catch-up lifts the school average from 69.83% to 69.92%. Do not fund an attendance drive on this file either: the 1,064 absent records average 70.32, above the 69.89 of the records marked present.</p>
-          </div>
-        </details>
-        </div>
-      </article>
-
-      <article class="card" data-cat="powerbi excel">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Chocolate sales dashboard in Power BI"><img src="assets/projects/chocolate.jpg" alt="Chocolate sales dashboard in Power BI" loading="lazy"></button>
-        <div class="card-body">
-          <div class="card-top"><span class="chip">Power BI · Excel</span><span class="card-year">2026</span></div>
-          <h3 data-en="Chocolate Sales Analysis" data-ar="تحليل مبيعات الشوكولاتة">Chocolate Sales Analysis</h3>
-          <p data-en="Cleaned in Excel, then a Power BI report on revenue, average order value, product, country and monthly trend. Australia and Brazil make up 77% of revenue, and 70% Dark Bar alone a quarter of it." data-ar="تنظيف في Excel، وبعدها تقرير Power BI للإيرادات ومتوسط قيمة الطلب والمنتج والدولة والاتجاه الشهري. أستراليا والبرازيل بيمثلوا 77% من الإيرادات، ونوع 70% Dark Bar لوحده بيمثل ربعها.">Cleaned in Excel, then a Power BI report on revenue, average order value, product, country and monthly trend. Australia and Brazil make up 77% of revenue, and 70% Dark Bar alone a quarter of it.</p>
-          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis" target="_blank" rel="noopener">
-            <span data-en="Repository" data-ar="المستودع">Repository</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Which markets, products and channels carry the revenue, and what had to be fixed before any total could be trusted?</p>
-            <p><b>The data.</b> 200,000 orders from January 2022 to December 2023 across five countries, three channels, twelve products and 25 salespeople. Missing money fields were filled with medians and 437 unreadable dates dropped, leaving 199,563 orders.</p>
-            <p><b>What I found.</b> Australia (41.4%) and Brazil (35.7%) together make 77% of the $102.3M revenue, and 70% Dark Bar alone is 25.7% of it. Retail is the largest channel at 116,241 of those orders.</p>
-            <p><b>What it means.</b> Two markets and one product carry most of the money, and the figures are the recorded Amount, not net of discount or marketing spend.</p>
-            <p><b>The decision.</b> Move the India budget behind Brazil: India holds $1.67M of the $19.0M marketing spend, 8.8% of it, and returns $3.9 of revenue per dollar against Brazil's $7.2 on $5.05M. On the same spend at Brazil's return, India would be $12.0M of revenue instead of $6.5M.</p>
-          </div>
-        </details>
-        </div>
-      </article>
-
-      <article class="card" data-cat="python sql excel">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: AI tools market charts"><img src="assets/projects/ai-tools.jpg" alt="AI tools market charts: tools per primary category, highest monthly traffic, pricing model mix, and average starting price with and without an API" loading="lazy"></button>
-        <div class="card-body">
-          <h3 data-en="AI Tools Market Analysis" data-ar="تحليل سوق أدوات الذكاء الاصطناعي">AI Tools Market Analysis</h3>
-          <p data-en="A market study of the 500 AI tools tracked in 2026: pricing model, starting price, traffic, rating and API availability, queried in SQL Server. Developer Tools is the largest category at 58 tools, and paid plans outnumber freemium 252 to 207." data-ar="دراسة سوقية لـ500 أداة ذكاء اصطناعي في 2026: نموذج التسعير، سعر البداية، الترافيك، التقييم وتوفر الـAPI، متجمعة بـSQL Server. أدوات المطورين أكبر فئة بـ58 أداة، والخطط المدفوعة 252 مقابل 207 للخطط المجانية المحدودة.">A market study of the 500 AI tools tracked in 2026: pricing model, starting price, traffic, rating and API availability, queried in SQL Server. Developer Tools is the largest category at 58 tools, and paid plans outnumber freemium 252 to 207.</p>
-          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/AI-tools-market-analysis" target="_blank" rel="noopener">
-            <span data-en="Repository" data-ar="المستودع">Repository</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/AI-tools-market-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Where is the competition thinnest, what does the market charge, and does offering an API change the price?</p>
-            <p><b>The data.</b> 500 tools from a 2026 snapshot: category, pricing model, starting price, estimated monthly traffic, rating and API availability, queried in SQL Server.</p>
-            <p><b>What I found.</b> Developer Tools is the largest category at 58 of the 500, ahead of Marketing at 35; paid plans outnumber freemium 252 to 207, and the median starting price is $24. 397 tools ship an API, with a $65 mean starting price against $48 without.</p>
-            <p><b>What it means.</b> Traffic is an estimate column and the top ten tools hold 65% of it, so the file shows how the market is spread, not which tool is best.</p>
-            <p><b>The decision.</b> Launch in Legal AI or Finance AI rather than Developer Tools: those two hold 43 of the 500 tools at a median starting price of $160 and $173, against $24 for the market and $0 for the 58 Developer Tools. The number that moves is the price you can charge on day one.</p>
-          </div>
-        </details>
-        </div>
-      </article>
-
-      <article class="card" data-cat="powerbi python sql">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: World Cup 2026 Power BI report overview page"><img src="assets/projects/world-cup.jpg" alt="World Cup 2026 Power BI report overview page" loading="lazy"></button>
-        <div class="card-body">
-          <div class="card-top"><span class="chip">Power BI · Python</span><span class="card-year">2026</span></div>
-          <h3 data-en="World Cup 2026 Data Analysis" data-ar="تحليل بيانات كأس العالم 2026">World Cup 2026 Data Analysis</h3>
-          <p data-en="A four-page Power BI report on the 2026 tournament, and a live dashboard built from the same data: 3,024 goals in 1,050 matches, 48 teams and 1,248 players. Qatar lead the team scoring with 95 goals, and Memphis Zerrouki of the Netherlands is top scorer on 24." data-ar="تقرير Power BI من أربع صفحات لكأس العالم 2026، وداشبورد حي مبني على نفس البيانات: 3,024 هدف في 1,050 مباراة، 48 منتخب و1,248 لاعب. قطر في صدارة المنتخبات بـ95 هدف، وممفيس زروقي من هولندا هدّاف البطولة بـ24 هدف.">A four-page Power BI report on the 2026 tournament, and a live dashboard built from the same data: 3,024 goals in 1,050 matches, 48 teams and 1,248 players. Qatar lead the team scoring with 95 goals, and Memphis Zerrouki of the Netherlands is top scorer on 24.</p>
-          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis" target="_blank" rel="noopener">
-            <span data-en="Repository" data-ar="المستودع">Repository</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/world-cup-2026-data-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Who scores, where do the goals come from by team and position, and does what a player is worth show up in how he plays?</p>
-            <p><b>The data.</b> 54,600 player-match rows across 1,050 matches, 48 teams and 1,248 players, 11 June to 31 July 2026, in 75 columns with no missing values and no duplicate rows. It is the public FIFA World Cup 2026 player performance dataset, a simulated tournament rather than FIFA's official records.</p>
-            <p><b>What I found.</b> 3,024 goals in 1,050 matches, 2.88 a match, with 2,859 assists. Forwards score 1,805 of them (59.7%), midfielders 866 and defenders 353, goalkeepers none. Qatar lead the team table on 95 goals, ahead of the Netherlands on 94 and Panama on 90, and Memphis Zerrouki of the Netherlands is top scorer with 24 goals and 9 assists. The file carries 5,346 yellow and 306 red cards, and Tunisia convert 16.8% of their shots against a tournament rate of 12.4%.</p>
-            <p><b>What it means.</b> Goals concentrate by position and by team, and market value tracks performance only loosely: across the 1,248 players the correlation between valuation and tournament rating is 0.30, so price explains about a tenth of it.</p>
-            <p><b>The decision.</b> Build the shortlist on rating per euro rather than on price. The cheapest quartile by market value averages a 3.34 rating against 4.02 in the dearest, so the top of the market is not where the best performance sits; Fabian Ndoye of Switzerland rates 4.49 on a &euro;2.2m valuation. Two columns are checked before either is quoted: expected goals runs 3.4 times below actual goals, and the file records more goals than shots on target, so both need fixing before any finishing analysis.</p>
-          </div>
-        </details>
-        </div>
-      </article>
-
-      <article class="card" data-cat="powerbi python sql">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Social Pulse teen mental health dashboard overview"><img src="assets/projects/social-pulse.jpg" alt="Social Pulse teen mental health dashboard overview" loading="lazy"></button>
-        <div class="card-body">
-          <div class="card-top"><span class="chip">Power BI · Python · SQL</span><span class="card-year">2026</span></div>
-          <h3 data-en="Social Pulse: Teen Mental Health Analytics" data-ar="Social Pulse: تحليل صحة المراهقين النفسية">Social Pulse: Teen Mental Health Analytics</h3>
-          <p data-en="1,200 teens' TikTok and Instagram use against sleep, stress and academic performance, cleaned in Pandas and loaded into SQL Server with SQLAlchemy. Average use is 4.54 hours a day, and the three platform groups land within 0.1 hours of each other on sleep." data-ar="1,200 مراهق: استخدام TikTok وInstagram مقابل النوم والضغط والأداء الأكاديمي، تنظيف بـPandas وتحميل في SQL Server عبر SQLAlchemy. متوسط الاستخدام 4.54 ساعة يوميًا، والفروق بين المنصات الثلاثة في النوم أقل من 0.1 ساعة.">1,200 teens' TikTok and Instagram use against sleep, stress and academic performance, cleaned in Pandas and loaded into SQL Server with SQLAlchemy. Average use is 4.54 hours a day, and the three platform groups land within 0.1 hours of each other on sleep.</p>
-          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Social-Pulse-Teen-Mental-Health-Analytics" target="_blank" rel="noopener">
-            <span data-en="Repository" data-ar="المستودع">Repository</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Does more social media use go with less sleep, more stress and lower grades across 1,200 teenagers?</p>
-            <p><b>The data.</b> 1,200 self-reported records, ages 13-19: daily hours, platform (Instagram 411, TikTok 398, both 391), sleep, stress and grades, loaded into SQL Server with SQLAlchemy.</p>
-            <p><b>What I found.</b> Use averages 4.54 hours a day against 6.45 hours of sleep. Usage correlates with sleep at r = -0.01, with stress at 0.03 and with grades at 0.01, and platform averages sit within a few hundredths of each other.</p>
-            <p><b>What it means.</b> The data shows no relationship, so the report gives the comparison rather than a cause, and one snapshot with no time ordering cannot settle it either way.</p>
-            <p><b>The decision.</b> Do not buy a screen-time cap on this evidence: across the 1,200 records an hour less daily use predicts 0.007 hours more sleep, about 25 seconds, and 0.04 of a point on the 10-point stress scale. Put the programme behind the 31 teens carrying the depression flag, 2.6% of the sample, and measure them twice.</p>
-          </div>
-        </details>
-        </div>
-      </article>
-
-      <article class="card" data-cat="python sql">
+<article class="card" data-cat="python sql">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: LinkedIn Data Analytics portal executive overview with 123,849 job postings, 24,473 matched companies, 247,005 applications and a 13.83% application-to-view rate"><img src="assets/projects/linkedin.jpg" alt="LinkedIn Data Analytics portal executive overview with 123,849 job postings, 24,473 matched companies, 247,005 applications and a 13.83% application-to-view rate" loading="lazy"></button>
         <div class="card-body">
           <div class="card-top"><span class="chip">Python · SQL Server · Streamlit</span><span class="card-year">2026</span></div>
@@ -704,23 +599,90 @@ html.lb-open{overflow:hidden}
         </div>
       </article>
 
-      <article class="card" data-cat="powerbi python sql">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard"><img src="assets/projects/blaban.jpg" alt="B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard" loading="lazy"></button>
+<article class="card" data-cat="powerbi excel">
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Chocolate sales dashboard in Power BI"><img src="assets/projects/chocolate.jpg" alt="Chocolate sales dashboard in Power BI" loading="lazy"></button>
         <div class="card-body">
-          <h3 data-en="B.Laban Business Intelligence" data-ar="ذكاء أعمال B.Laban">B.Laban Business Intelligence</h3>
-          <p data-en="A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on GitHub Pages. EGP 9.4m net sales on 36,937 completed orders across 30 branches, at a 55.7% gross margin." data-ar="سنة كاملة من مبيعات سلسلة حلويات: 80,830 سطر اتنضفوا بـPandas، ونموذج نجمي في SQL Server، ومشروع Power BI من ست صفحات فيه 80 مقياس DAX، ولوحة تحكم Plotly ثابتة على GitHub Pages. صافي مبيعات 9.4 مليون جنيه من 36,937 أوردر مكتمل في 30 فرع، بهامش ربح 55.7%.">A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on GitHub Pages. EGP 9.4m net sales on 36,937 completed orders across 30 branches, at a 55.7% gross margin.</p>
-          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis" target="_blank" rel="noopener">
+          <div class="card-top"><span class="chip">Power BI · Excel</span><span class="card-year">2026</span></div>
+          <h3 data-en="Chocolate Sales Analysis" data-ar="تحليل مبيعات الشوكولاتة">Chocolate Sales Analysis</h3>
+          <p data-en="Cleaned in Excel, then a Power BI report on revenue, average order value, product, country and monthly trend. Australia and Brazil make up 77% of revenue, and 70% Dark Bar alone a quarter of it." data-ar="تنظيف في Excel، وبعدها تقرير Power BI للإيرادات ومتوسط قيمة الطلب والمنتج والدولة والاتجاه الشهري. أستراليا والبرازيل بيمثلوا 77% من الإيرادات، ونوع 70% Dark Bar لوحده بيمثل ربعها.">Cleaned in Excel, then a Power BI report on revenue, average order value, product, country and monthly trend. Australia and Brazil make up 77% of revenue, and 70% Dark Bar alone a quarter of it.</p>
+          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis" target="_blank" rel="noopener">
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         <details class="case" dir="ltr">
           <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="case-body">
-            <p><b>The question.</b> Which product and which branch actually earn the margin, and how much of the year's sales never became revenue?</p>
-            <p><b>The data.</b> 131,742 rows in a 15-sheet workbook, exported to 14 model-ready tables: 80,830 sales lines on 40,000 orders across 30 branches, 7 regions and 5 channels. The dataset is synthetic; the product names and categories follow B.Laban's public menu.</p>
-            <p><b>What I found.</b> Net sales EGP 9,395,719 on 36,937 completed orders, gross profit EGP 5,231,685 at 55.68%, average order value EGP 254.37. A further EGP 992,428 (9.6%) of line value sits on cancelled and refunded orders and is held out of revenue by rule. Qashtota is 36.5% of net sales, and Rice Pudding earns the highest margin at 61.71% on 8.26% of revenue.</p>
-            <p><b>What it means.</b> Margin barely moves: 55.64% to 55.72% across the seven regions and 0.3 points across the branches, so location is not the lever, product mix is. Delivery is the weak link: 91.4% on time by status but only 39.2% inside a 45-minute target, with transit at 72% of the elapsed time.</p>
-            <p><b>The decision.</b> Report the 9.6% cancelled and refunded value separately instead of letting it flatter the sales line, and put the margin work behind Rice Pudding and Qashtota in the channels where the on-time rate costs repeat orders, not behind a branch plan that would move margin by three tenths of a point.</p>
+            <p><b>The question.</b> Which markets, products and channels carry the revenue, and what had to be fixed before any total could be trusted?</p>
+            <p><b>The data.</b> 200,000 orders from January 2022 to December 2023 across five countries, three channels, twelve products and 25 salespeople. Missing money fields were filled with medians and 437 unreadable dates dropped, leaving 199,563 orders.</p>
+            <p><b>What I found.</b> Australia (41.4%) and Brazil (35.7%) together make 77% of the $102.3M revenue, and 70% Dark Bar alone is 25.7% of it. Retail is the largest channel at 116,241 of those orders.</p>
+            <p><b>What it means.</b> Two markets and one product carry most of the money, and the figures are the recorded Amount, not net of discount or marketing spend.</p>
+            <p><b>The decision.</b> Move the India budget behind Brazil: India holds $1.67M of the $19.0M marketing spend, 8.8% of it, and returns $3.9 of revenue per dollar against Brazil's $7.2 on $5.05M. On the same spend at Brazil's return, India would be $12.0M of revenue instead of $6.5M.</p>
+          </div>
+        </details>
+        </div>
+      </article>
+
+<article class="card" data-cat="python sql excel">
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models"><img src="assets/projects/bmw.jpg" alt="BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models" loading="lazy"></button>
+        <div class="card-body">
+          <h3 data-en="Global BMW Sales Analysis" data-ar="تحليل مبيعات BMW العالمية">Global BMW Sales Analysis</h3>
+          <p data-en="3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment." data-ar="3,072 سجل مبيعات تم تنظيفهم بـPandas، والمؤشرات اتبنت في SQL Server، وبعدها لوحة تحكم تفاعلية في Excel بفلاتر للسنة والموديل والفئة. الإيرادات من 176.8 مليار يورو في 2018 إلى 215.6 مليار في 2025، وSUV أكبر فئة.">3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment.</p>
+          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand" target="_blank" rel="noopener">
+            <span data-en="Repository" data-ar="المستودع">Repository</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> Did BMW's revenue growth since 2018 come from selling more cars, or from charging more for each one?</p>
+            <p><b>The data.</b> 3,072 monthly rows: 8 years by 12 months by 4 regions by 8 models. Revenue is exactly units times price in every row, so this is a modelled dataset, not BMW's reported financials.</p>
+            <p><b>What I found.</b> Revenue runs from EUR 176.8bn in 2018 to EUR 215.6bn in 2025, with 2019 the only down year at EUR 176.6bn. SUVs are 57.9% of revenue, the X7 earns most of any model at EUR 286.4bn, and the iX sells most units at 3,136,912.</p>
+            <p><b>What it means.</b> Average selling price stays inside 1% of about EUR 64,000 every year, so the growth is volume, not price.</p>
+            <p><b>The decision.</b> Hold the price line and put the next unit of volume behind the X7 rather than the MINI: the estimated margin is 15.0% on every model, so only the price per car moves profit. On 2025's 3,362,777 units, EUR 1,000 on the average selling price is EUR 3.36bn of revenue and about EUR 504m of estimated profit, and one unit moved from the MINI (EUR 6,307 estimated profit) to the X7 (EUR 13,806) is worth EUR 7,499.</p>
+          </div>
+        </details>
+        </div>
+      </article>
+
+<article class="card" data-cat="python sql">
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline"><img src="assets/projects/school.jpg" alt="School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline" loading="lazy"></button>
+        <div class="card-body">
+          <h3 data-en="International School Performance Dashboard" data-ar="لوحة أداء مدرسة دولية">International School Performance Dashboard</h3>
+          <p data-en="13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a single point: Alex West leads at 70.35%, Sheikh Zayed trails at 69.43%." data-ar="13,485 تقييم لـ1,800 طالب و145 مدرس، تنظيف بـPandas وربط في عرض واحد على SQL Server، وإطار مؤشرات في Excel. متوسطات الفروع كلها في حدود نقطة واحدة: Alex West في المقدمة بـ70.35% وSheikh Zayed في الآخر بـ69.43%.">13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a single point: Alex West leads at 70.35%, Sheikh Zayed trails at 69.43%.</p>
+          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/School-Performance-KPI-Analysis" target="_blank" rel="noopener">
+            <span data-en="Repository" data-ar="المستودع">Repository</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/School-Performance-KPI-Analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> Which campus, department and assessment type scores highest, and is the gap big enough to act on?</p>
+            <p><b>The data.</b> 13,485 assessments from a nine-table workbook: 1,800 students, 145 teachers, five campuses, twelve departments, exams sat in 2024 and 2025. The workbook's own README calls it a practice dataset, so these are the file's numbers.</p>
+            <p><b>What I found.</b> The overall average is 69.83%. Alex West leads the campuses at 70.35% and Sheikh Zayed trails at 69.43%; Arts leads departments at 70.86% against Social Studies at 69.00%, and midterms are the lowest assessment type at 69.15%.</p>
+            <p><b>What it means.</b> All five campuses sit within one point of each other, so the dashboard catches a department slipping rather than ranking schools.</p>
+            <p><b>The decision.</b> Set the target per department and stop using the school-wide average as the KPI: Social Studies is 1.86 points under Arts on 635 scored records, 4.7% of the 13,485, so a full catch-up lifts the school average from 69.83% to 69.92%. Do not fund an attendance drive on this file either: the 1,064 absent records average 70.32, above the 69.89 of the records marked present.</p>
+          </div>
+        </details>
+        </div>
+      </article>
+
+<article class="card" data-cat="python sql excel">
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100"><img src="assets/projects/spotify.jpg" alt="Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100" loading="lazy"></button>
+        <div class="card-body">
+          <h3 data-en="Spotify App Data Analysis" data-ar="تحليل بيانات تطبيق Spotify">Spotify App Data Analysis</h3>
+          <p data-en="Spotify's all-time top 100 plus the 2025 Wrapped top 50 artists and songs, cleaned in Pandas and modelled into SQL views for streams per year, loyalty ratio and chart performance. Pop holds 17 of the 100 and US artists 52, against the UK's 18." data-ar="أفضل 100 أغنية على الإطلاق في Spotify مع أفضل 50 فنان وأغنية في Wrapped 2025، تنظيف بـPandas ونمذجة في SQL لحساب البث السنوي ونسبة الولاء وأداء الأغنية على القوائم. البوب 17 أغنية من الـ100، والفنانون الأمريكيون 52 مقابل 18 لبريطانيا.">Spotify's all-time top 100 plus the 2025 Wrapped top 50 artists and songs, cleaned in Pandas and modelled into SQL views for streams per year, loyalty ratio and chart performance. Pop holds 17 of the 100 and US artists 52, against the UK's 18.</p>
+          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Spotify-application-data-analysis" target="_blank" rel="noopener">
+            <span data-en="Repository" data-ar="المستودع">Repository</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Spotify-application-data-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <details class="case" dir="ltr">
+          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="case-body">
+            <p><b>The question.</b> What does the all-time top 100 say about the chart, and does the 2025 Wrapped top 50 look the same?</p>
+            <p><b>The data.</b> Three files: the all-time top 100, the Wrapped top 50 songs and the top 50 artists, cleaned in Pandas into three SQL views with streams per year and a loyalty ratio.</p>
+            <p><b>What I found.</b> Pop holds 17 of the 100 and Indie Pop 12, and US artists hold 52 tracks against the UK's 18. Ed Sheeran's five entries total 15.62bn of the 252.46bn streams, and The Weeknd leads the 2025 artists at 110.4m monthly listeners.</p>
+            <p><b>What it means.</b> Chart presence concentrates by genre and country, and since the all-time list counts career streams while Wrapped counts 2025 only, I compare them side by side instead of adding them.</p>
+            <p><b>The decision.</b> Build the playlists on the eight genre labels that hold three or more tracks and fold the rest into them: those eight carry 61.0% of the 252.46bn streams, while the 24 labels with a single track carry 25.3% between them. The number that moves is pages per genre, from 39 down to 8.</p>
           </div>
         </details>
         </div>
