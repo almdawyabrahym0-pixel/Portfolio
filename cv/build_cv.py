@@ -53,12 +53,23 @@ SUMMARY = (
     "record in transforming complex datasets into actionable insights using Python, SQL, and "
     "Power BI. Experienced in delivering end-to-end analytics solutions, from data cleaning to "
     "building interactive dashboards, for 10+ freelance clients and collaborative projects. "
-    "Eleven projects are listed below, each one with a live dashboard."
+    "Eleven projects are listed below: ten with a live dashboard and one with a live demo."
 )
 
 PORTFOLIO_LINE = "Portfolio: almdawyabrahym0-pixel.github.io/Portfolio"
 
 EXPERIENCE = [
+    {
+        "title": "Coordinator & Chief Marketing Officer",
+        "dates": "Current",
+        "org": "LearnEra",
+        "bullets": [
+            "Run marketing for a tech-education startup: campaigns, brand identity and student "
+            "acquisition.",
+            "Coordinate the team and the course programme day to day.",
+            "Track course performance and marketing return with data instead of guesswork.",
+        ],
+    },
     {
         "title": "Business Intelligence Intern",
         "dates": "11/2025 \u2013 06/2026",
@@ -126,6 +137,7 @@ PROJECTS = [
                   "SQLite or PostgreSQL, seven server-enforced roles and 745 test functions.",
         "link": "github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE",
         "live": True,
+        "live_label": "Live demo",
     },
     {
         "title": "Global BMW Sales Analysis",
@@ -377,7 +389,7 @@ def build(path):
 
     story += section("PROJECTS", st)
     for p in PROJECTS:
-        tail = p["link"] + (" \u00b7 Live dashboard" if p["live"] else "")
+        tail = p["link"] + (" \u00b7 " + p.get("live_label", "Live dashboard") if p["live"] else "")
         block = [
             Paragraph(p["title"], st["title"]),
             Paragraph(p["tech"], st["org"]),
