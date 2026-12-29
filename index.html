@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ibrahim Al-Maadawi — Data Analyst (Power BI, SQL, Python)</title>
-<meta name="description" content="Ibrahim Al-Maadawi, data analyst in Tanta, Egypt. End-to-end analytics with Python, SQL Server, Power BI and Excel: eleven public projects, dashboards and reports.">
+<meta name="description" content="Ibrahim Al-Maadawi, data analyst in Tanta, Egypt. End-to-end analytics with Python, SQL Server, Power BI and Excel: ten public analytics projects, a self-hosted AI decision platform, dashboards and reports.">
 <link rel="canonical" href="https://almdawyabrahym0-pixel.github.io/Portfolio/">
 <meta name="author" content="Ibrahim Al-Maadawi">
 <meta name="theme-color" content="#0a0d14">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ibrahim Al-Maadawi — Data Analyst">
-<meta property="og:description" content="End-to-end data analytics with Python, SQL Server, Power BI and Excel. Eleven public projects, from raw data to a dashboard and a self-hosted platform.">
+<meta property="og:description" content="End-to-end data analytics with Python, SQL Server, Power BI and Excel. Ten public analytics projects, plus DA.HEMA Intelligence, a self-hosted AI decision platform.">
 <meta property="og:url" content="https://almdawyabrahym0-pixel.github.io/Portfolio/">
 <meta property="og:image" content="https://almdawyabrahym0-pixel.github.io/Portfolio/assets/og-preview.png">
 <meta property="og:image:type" content="image/png">
@@ -184,6 +184,45 @@ html[dir="rtl"] .chip{letter-spacing:0}
 html[dir="rtl"] .facts dt{letter-spacing:0}
 .facts dd{margin:2px 0 0; font-size:.9rem; font-weight:600}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr; gap:28px}}
+
+
+/* featured product */
+.featured{padding-block:22px 6px}
+.featured-panel{
+  position:relative; overflow:hidden; border:1px solid var(--border); border-radius:22px;
+  padding:clamp(20px,3.2vw,42px);
+  background:
+    radial-gradient(120% 90% at 6% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 58%),
+    radial-gradient(90% 80% at 100% -10%, rgba(255,138,0,.12), transparent 62%),
+    var(--surface);
+  box-shadow:var(--shadow);
+}
+.featured-grid{display:grid; grid-template-columns:0.82fr 1.18fr; gap:clamp(22px,3vw,44px); align-items:center}
+.featured-title{font-size:clamp(1.85rem,3.3vw,2.7rem); margin-top:12px}
+.featured-lead{margin-top:14px; color:var(--muted); max-width:56ch; font-size:.97rem}
+.featured-stats{list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:22px 0 0; padding:0}
+.featured-stats li{display:flex; gap:10px; align-items:baseline; border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:color-mix(in srgb, var(--bg-soft) 70%, transparent)}
+.featured-stats b{font-family:var(--font-display); font-size:1.3rem; color:var(--accent-ink); line-height:1; flex:none}
+.featured-stats span{font-size:.79rem; color:var(--muted); line-height:1.45}
+.featured-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+.featured-note{margin-top:12px; font-size:.75rem; color:var(--muted)}
+.shot{margin:0}
+.shot a{display:block; border:1px solid var(--border-strong); border-radius:14px; overflow:hidden; background:var(--bg-soft); box-shadow:0 26px 60px -36px rgba(0,0,0,.9); transition:transform .2s, border-color .2s}
+.shot a:hover{transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 45%, var(--border))}
+.shot-bar{display:flex; align-items:center; gap:5px; padding:8px 10px; background:var(--bg-soft); border-bottom:1px solid var(--border)}
+.shot-bar i{width:7px; height:7px; border-radius:50%; background:var(--border-strong); display:block}
+.shot-bar em{font-style:normal; margin-inline-start:8px; font-size:.66rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; direction:ltr}
+.shot img{width:100%; height:auto; display:block}
+.shot figcaption{display:flex; flex-direction:column; gap:3px; margin-top:10px; font-size:.77rem; color:var(--muted); line-height:1.5}
+.shot figcaption span:first-child{color:var(--text); font-weight:600}
+.shot-row{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:28px}
+.featured-foot{margin-top:26px; padding-top:18px; border-top:1px solid var(--border)}
+@media (max-width:980px){
+  .featured-grid{grid-template-columns:1fr}
+  .shot-row{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:100%; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; -webkit-overflow-scrolling:touch}
+  .shot-row .shot{scroll-snap-align:start}
+}
+@media (max-width:560px){ .featured-stats{grid-template-columns:1fr} }
 
 /* work */
 .work-head{display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:18px}
@@ -506,13 +545,94 @@ html.lb-open{overflow:hidden}
 </section>
 
 
+<section class="section featured" id="featured">
+  <div class="wrap">
+    <div class="featured-panel">
+      <div class="featured-grid">
+        <div class="featured-copy">
+          <span class="eyebrow" data-en="Featured product · AI decision platform" data-ar="منتج مميز · منصة قرارات بالذكاء الاصطناعي">Featured product · AI decision platform</span>
+          <h2 class="featured-title">DA.HEMA Intelligence</h2>
+          <p class="featured-lead" data-en="A self-hosted AI decision platform, built end to end. It reads a business's own operations files, forecasts with the error the model was scored on, plans purchases inside a real budget and a storage limit, and carries each decision to a named person who approves it. This one is a product, not an analysis project." data-ar="منصة قرارات بالذكاء الاصطناعي بتشتغل على جهاز صاحبها، اتبنت من الأول للآخر. بتقرا ملفات التشغيل بتاعة الشغل نفسه، وبتتوقّع ومعاها الخطأ اللي الموديل اتقاس عليه، وبتخطّط المشتريات جوه ميزانية وحد تخزين حقيقيين، وبتوصّل كل قرار لحد شخص بالاسم يعتمده. ده منتج، مش مشروع تحليل بيانات.">A self-hosted AI decision platform, built end to end. It reads a business's own operations files, forecasts with the error the model was scored on, plans purchases inside a real budget and a storage limit, and carries each decision to a named person who approves it. This one is a product, not an analysis project.</p>
+          <ul class="featured-stats">
+            <li><b>5</b><span data-en="forecast models scored on months they never saw; the lowest error wins" data-ar="موديلات توقّع بتتقاس على شهور ما شافتهاش، والأقل خطأ هو اللي بيكسب">forecast models scored on months they never saw; the lowest error wins</span></li>
+            <li><b>745</b><span data-en="test functions run by CI on Python 3.10, 3.11 and 3.12" data-ar="دالة اختبار بتشتغل بـCI على Python 3.10 و3.11 و3.12">test functions run by CI on Python 3.10, 3.11 and 3.12</span></li>
+            <li><b>7</b><span data-en="roles enforced on the server, with a cross-tenant isolation test suite" data-ar="أدوار بتتفرض من السيرفر، ومعاها اختبارات عزل بين المؤسسات">roles enforced on the server, with a cross-tenant isolation test suite</span></li>
+            <li><b>0</b><span data-en="paid APIs: every forecast and plan is fitted inside the app" data-ar="API مدفوع: كل توقّع وكل خطة بتتحسب جوه التطبيق">paid APIs: every forecast and plan is fitted inside the app</span></li>
+          </ul>
+          <div class="featured-actions">
+            <a class="btn btn-primary" href="https://dahema-intelligence-production.up.railway.app/" target="_blank" rel="noopener">
+              <span data-en="Open the live product" data-ar="افتح المنتج الحي">Open the live product</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE" target="_blank" rel="noopener">
+              <span data-en="Repository" data-ar="المستودع">Repository</span>
+            </a>
+          </div>
+          <p class="featured-note" data-en="Every screenshot below is the running product on a demo dataset." data-ar="كل صورة تحت دي من المنتج وهو شغال على بيانات تجريبية.">Every screenshot below is the running product on a demo dataset.</p>
+        </div>
+        <figure class="shot shot-hero">
+          <a href="assets/featured/hero.jpg" target="_blank" rel="noopener" aria-label="Open the executive dashboard screenshot">
+            <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><em>dahema-intelligence-production.up.railway.app</em></span>
+            <img src="assets/featured/hero.jpg" alt="DA.HEMA Intelligence executive dashboard: nine KPI cards, each printing its definition, formula and source columns" loading="lazy" width="1400" height="787">
+          </a>
+          <figcaption>
+            <span data-en="Executive dashboard" data-ar="لوحة الإدارة التنفيذية">Executive dashboard</span>
+            <span data-en="Every figure prints its own formula and the columns it was counted from." data-ar="كل رقم بيطبع معادلته والأعمدة اللي اتحسب منها.">Every figure prints its own formula and the columns it was counted from.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="shot-row">
+        <figure class="shot">
+          <a href="assets/featured/import.jpg" target="_blank" rel="noopener" aria-label="Open the import and quality report screenshot">
+            <img src="assets/featured/import.jpg" alt="Import screen: a CSV is checked before use, showing rows, columns, missing cells, duplicates and the detected type of each column" loading="lazy" width="1400" height="875">
+          </a>
+          <figcaption>
+            <span data-en="Import with a quality report" data-ar="الاستيراد مع تقرير جودة">Import with a quality report</span>
+            <span data-en="A file is checked before anything is analysed: rows, missing cells, duplicates and the detected type of each column." data-ar="الملف بيتفحص قبل أي تحليل: الصفوف، والخلايا الناقصة، والتكرار، ونوع كل عمود.">A file is checked before anything is analysed: rows, missing cells, duplicates and the detected type of each column.</span>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="assets/featured/planning.jpg" target="_blank" rel="noopener" aria-label="Open the forecast and planning screenshot">
+            <img src="assets/featured/planning.jpg" alt="Planning screen: five forecast models scored on holdout months, the winning model, forecast periods with a low and high range, and reorder points with their arithmetic" loading="lazy" width="1400" height="875">
+          </a>
+          <figcaption>
+            <span data-en="Forecast, then plan" data-ar="توقّع، وبعدها خطة">Forecast, then plan</span>
+            <span data-en="Five models are scored on months they never saw; the winner prints its error beside a low and a high value." data-ar="خمس موديلات بتتقاس على شهور ما شافتهاش، والفايز بيطبع خطأه جنب أقل قيمة وأعلى قيمة.">Five models are scored on months they never saw; the winner prints its error beside a low and a high value.</span>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="assets/featured/decisions.jpg" target="_blank" rel="noopener" aria-label="Open the decision approval screenshot">
+            <img src="assets/featured/decisions.jpg" alt="Decision screen: a purchase plan from the optimiser with its planned margin, planned spend and binding constraint, and a decision record waiting for approval" loading="lazy" width="1400" height="875">
+          </a>
+          <figcaption>
+            <span data-en="Approvals, not opinions" data-ar="اعتماد، مش رأي">Approvals, not opinions</span>
+            <span data-en="The optimiser names the constraint that stopped it, and nothing is ordered until a person with approval rights accepts it." data-ar="المحسّن بيقول إيه القيد اللي وقّفه، ومفيش حاجة بتتطلب لحد ما شخص من حقه يعتمد يوافق.">The optimiser names the constraint that stopped it, and nothing is ordered until a person with approval rights accepts it.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="featured-foot">
+        <div class="tag-row">
+          <span class="tag">FastAPI</span>
+          <span class="tag">SQLAlchemy 2 · Alembic</span>
+          <span class="tag">PostgreSQL / SQLite</span>
+          <span class="tag">Server-enforced roles</span>
+          <span class="tag">Arabic + English, real RTL</span>
+          <span class="tag">745 tests, CI on three Pythons</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="work">
   <div class="wrap">
     <div class="work-head">
       <div>
         <span class="eyebrow" data-en="Selected work" data-ar="أعمال مختارة">Selected work</span>
-        <h2 data-en="Eleven selected projects, end to end" data-ar="أحد عشر مشروعاً مختاراً من البداية للنهاية">Eleven projects, end to end</h2>
-        <p class="section-intro" data-en="Eleven case studies across retail, marketplace, sales, job-market, sport, health, technology analytics and one self-hosted decision platform. Each shows the business question, data workflow, key finding, tools and a direct link to the work." data-ar="أحد عشر دراسة حالة مختارة في التجزئة والأسواق الإلكترونية والمبيعات وسوق العمل والرياضة والصحة وتحليل التقنية، ومنصة قرارات واحدة بتشتغل على جهاز صاحبها. كل مشروع يوضح سؤال العمل، وتجهيز البيانات، وأهم النتائج، والأدوات، وروابط التنفيذ.">Every project below runs the same way: raw dataset, cleaning in Python, the questions answered in SQL, then a dashboard. Each card links to its live dashboard and its repository.</p>
+        <h2 data-en="Ten analytical projects, end to end" data-ar="عشرة مشاريع تحليلية من البداية للنهاية">Ten analytical projects, end to end</h2>
+        <p class="section-intro" data-en="Ten case studies across retail, marketplace, sales, job-market, sport, health and technology analytics. Each shows the business question, data workflow, key finding, tools and a direct link to the work. The product above them, DA.HEMA Intelligence, is the one piece of work here that is not analysis." data-ar="عشر دراسات حالة في التجزئة والأسواق الإلكترونية والمبيعات وسوق العمل والرياضة والصحة وتحليل التقنية. كل مشروع يوضح سؤال العمل، وتجهيز البيانات، وأهم النتائج، والأدوات، وروابط التنفيذ. والمنتج اللي فوقهم، DA.HEMA Intelligence، هو الشغل الوحيد هنا اللي مش تحليل بيانات.">Ten case studies across retail, marketplace, sales, job-market, sport, health and technology analytics. Each card links to its live dashboard and its repository.</p>
       </div>
     </div>
 
@@ -526,28 +646,7 @@ html.lb-open{overflow:hidden}
 
     <div class="work-grid" id="workGrid">
 
-<article class="card" data-cat="python sql">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: DA.HEMA Intelligence executive dashboard with KPI cards, their formulas and a period comparison"><img src="assets/projects/dahema-intelligence.jpg" alt="DA.HEMA Intelligence executive dashboard with KPI cards, their formulas and a period comparison" loading="lazy"></button>
-        <div class="card-body">
-          <div class="card-top"><span class="chip">Python · FastAPI · PostgreSQL</span><span class="card-year">2026</span></div>
-          <h3 data-en="DA.HEMA Intelligence" data-ar="DA.HEMA Intelligence — منصة قرارات">DA.HEMA Intelligence</h3>
-          <p data-en="A self-hosted decision platform for small operations: import CSV, XLSX or JSON up to 25 MB and 200,000 rows with a quality report before anything is analysed, forecast with the error the model was scored on, plan purchases under a real budget and a storage limit, and record each decision until a named person approves it. FastAPI, SQLAlchemy 2 and Alembic over SQLite or PostgreSQL, English and Arabic with a real right-to-left layout, 745 test functions and no paid API." data-ar="منصة قرارات بتشتغل على جهازك للفرق الصغيرة: استيراد CSV وXLSX وJSON لحد 25 ميجا و200,000 صف مع تقرير جودة قبل أي تحليل، وتوقّع معاه الخطأ اللي اتقاس عليه، وتخطيط مشتريات تحت ميزانية وحد تخزين حقيقيين، وتسجيل كل قرار لحد ما شخص بالاسم يعتمده. FastAPI وSQLAlchemy 2 وAlembic على SQLite أو PostgreSQL، عربي وإنجليزي بـRTL حقيقي، و745 دالة اختبار، ومن غير أي API مدفوع.">A self-hosted decision platform for small operations: import CSV, XLSX or JSON up to 25 MB and 200,000 rows with a quality report before anything is analysed, forecast with the error the model was scored on, plan purchases under a real budget and a storage limit, and record each decision until a named person approves it. FastAPI, SQLAlchemy 2 and Alembic over SQLite or PostgreSQL, English and Arabic with a real right-to-left layout, 745 test functions and no paid API.</p>
-          <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE" target="_blank" rel="noopener">
-            <span data-en="Repository" data-ar="المستودع">Repository</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a><a class="card-link" href="https://dahema-intelligence-production.up.railway.app/" target="_blank" rel="noopener"><span data-en="Live demo" data-ar="تجربة حية">Live demo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span>Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Small operations and retail teams decide out of spreadsheets: what to reorder, how much, which number to trust, and who signed off on it. In a two-person team nobody can check a figure back to its formula, and a forecast arrives with no idea how wrong it usually is. Could one tool carry the whole chain, from the raw file to an approved decision, on a machine the team owns, with no paid API?</p>
-            <p><b>The data.</b> Whatever the team already has: CSV, XLSX and JSON imports up to 25 MB and 200,000 rows, or a PostgreSQL or MySQL source synced on a schedule. The import is checked before it is used (rows, columns, missing cells, duplicate rows, the type detected for each column, and a plain-language list of problems), cleaned inside the app, then mapped to the meanings the rest of the product reads: date, revenue, units, stock on hand, reorder level, cost, item and region.</p>
-            <p><b>What I found.</b> Every figure had to carry its own proof, so each KPI card prints its definition, its formula and the columns it was computed from, and user-defined KPIs are versioned so a changed definition cannot rewrite history. Forecasting fits up to five models, scores them on months they never saw, keeps the one with the lowest measured error and prints that error beside the forecast with a low and a high value; with too little history it says so instead of guessing. The purchase optimiser maximises gross margin on the units bought under a budget and a storage limit, and reports the constraint that stopped it. Reports freeze their figures at the moment they are generated, and exports carry the definitions with them. Access is enforced on the server: seven roles, 12-hour sessions, tenant-scoped rows with tests that attempt cross-tenant reads, an append-only audit trail, scoped revocable API keys and signed webhooks. 745 test functions, run by CI on Python 3.10, 3.11 and 3.12.</p>
-            <p><b>What it means.</b> The rule through the product is that a number nobody measured says so: a figure that cannot be computed reads "Not available" rather than zero, and an optimiser names the constraint that bound it. That is the difference between a dashboard that looks finished and one a manager can act on. Decisions move through detect, propose, assign, approve, execute and revise, cannot be edited once decided, and only roles with approval rights can approve. What is honestly not there yet: no billing, no branches and departments screens, one worker only, and no third-party security audit.</p>
-            <p><b>The decision.</b> Keep the stack boring and owned: one Python process, SQLite for a local install and PostgreSQL for a server, plain HTML and CSS with no build step, and every forecast and plan fitted in-process instead of calling a model endpoint. Publish the limits in the README instead of hiding them, because the buyer is the person who will run it.</p>
-          </div>
-        </details>
-        </div>
-      </article>
+
 
 <article class="card" data-cat="python sql">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Olist marketplace dashboard with monthly orders, revenue, late-delivery rate, customer segments and seller bands"><img src="assets/projects/olist.jpg" alt="Olist marketplace dashboard with monthly orders, revenue, late-delivery rate, customer segments and seller bands" loading="lazy"></button>
