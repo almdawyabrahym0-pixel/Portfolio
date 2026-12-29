@@ -53,7 +53,7 @@ SUMMARY = (
     "record in transforming complex datasets into actionable insights using Python, SQL, and "
     "Power BI. Experienced in delivering end-to-end analytics solutions, from data cleaning to "
     "building interactive dashboards, for 10+ freelance clients and collaborative projects. "
-    "Ten projects are listed below, each one with a live dashboard."
+    "Eleven projects are listed below, each one with a live dashboard."
 )
 
 PORTFOLIO_LINE = "Portfolio: almdawyabrahym0-pixel.github.io/Portfolio"
@@ -116,6 +116,17 @@ SKILLS = [
 ]
 
 PROJECTS = [
+    {
+        "title": "DA.HEMA Intelligence \u2014 Decision Intelligence Platform",
+        "tech": "Python, FastAPI, SQLAlchemy, PostgreSQL, pytest",
+        "bullet": "Built a self-hosted decision platform: imports CSV, XLSX and JSON up to "
+                  "200,000 rows with a quality report, forecasts with the error it was scored on, "
+                  "optimises purchase plans under a budget and a storage limit, and records every "
+                  "decision until a named person approves it \u2014 SQLAlchemy 2 and Alembic over "
+                  "SQLite or PostgreSQL, seven server-enforced roles and 745 test functions.",
+        "link": "github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE",
+        "live": True,
+    },
     {
         "title": "Global BMW Sales Analysis",
         "tech": "Python (Pandas), Data Visualization",
@@ -363,8 +374,6 @@ def build(path):
     story.append(Paragraph("Technical Skills", st["title"]))
     for label, rest in SKILLS:
         story.append(Paragraph("<b>%s:</b> %s" % (label, rest), st["bullet"], bulletText="\u2022"))
-
-    story.append(PageBreak())
 
     story += section("PROJECTS", st)
     for p in PROJECTS:
