@@ -52,7 +52,7 @@ SUMMARY = (
     "Data Analyst with a strong foundation in Business Information Systems. Proven track "
     "record in transforming complex datasets into actionable insights using Python, SQL, and "
     "Power BI. Experienced in delivering end-to-end analytics solutions, from data cleaning to "
-    "building interactive dashboards, for 10+ freelance clients and collaborative projects. "
+    "building interactive dashboards, for 7 freelance clients and collaborative projects. "
     "Eleven projects are listed below: ten with a live dashboard and one with a live demo."
 )
 
@@ -89,7 +89,7 @@ EXPERIENCE = [
         "dates": "02/2026 \u2013 Present",
         "org": "Freelancer | Remote",
         "bullets": [
-            "Delivered end-to-end analytics for 10+ clients, from raw files in Python to a Power "
+            "Delivered end-to-end analytics for 7 clients, from raw files in Python to a Power "
             "BI or Excel dashboard.",
             "Wrote the T-SQL views behind them with multi-table joins, subqueries, CTEs and "
             "RANK() window functions, and optimized query performance.",
@@ -101,9 +101,9 @@ EXPERIENCE = [
 
 EDUCATION = [
     {
-        "title": "High Institute for Computers and Management Information Systems (HICMIS)",
+        "title": "BSc Business Information Systems",
         "dates": "09/2024 \u2013 Present",
-        "org": "Bachelor of Engineering, Business",
+        "org": "High Institute for Computers and Management Information Systems (HICMIS)",
         "bullets": [
             "Relevant Coursework: Data Analysis, Database Management, Marketing Principles, "
             "Information Systems",
