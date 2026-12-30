@@ -25,6 +25,7 @@
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="profile-photo.jpeg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
 (function(){var d=document.documentElement;try{var t=localStorage.getItem('theme')||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');d.setAttribute('data-theme',t);var l=localStorage.getItem('lang');if(l==='ar'){d.setAttribute('lang','ar');d.setAttribute('dir','rtl');}}catch(e){}})();
@@ -233,14 +234,9 @@ html[dir="rtl"] .facts dt{letter-spacing:0}
 }
 .filter:hover{color:var(--text); border-color:var(--border-strong)}
 .filter[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
-.work-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; margin-top:26px; align-items:start}
-@media (min-width:1100px){
-  .work-grid > .card:nth-child(-n+3){min-height:452.6px}
-  .work-grid > .card:nth-child(n+4):nth-child(-n+6){min-height:449.3px}
-  .work-grid > .card:nth-child(7){min-height:491.1px}
-}
+.work-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; margin-top:26px; align-items:stretch}
 .card{
-  align-self:start; display:flex; flex-direction:column; border:1px solid var(--border); border-radius:16px;
+  align-self:stretch; display:flex; flex-direction:column; border:1px solid var(--border); border-radius:16px;
   background:var(--surface); overflow:hidden; transition:border-color .2s, transform .2s, box-shadow .2s;
 }
 .card:hover{border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); transform:translateY(-2px); box-shadow:var(--shadow)}
@@ -259,7 +255,7 @@ html[dir="rtl"] .thumb-tile .tt-top{letter-spacing:0}
 .card-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
 .card-year{font-size:.74rem; font-weight:600; color:var(--muted)}
 .card h3{font-size:1.06rem}
-.card p{font-size:.87rem; color:var(--muted); line-height:1.6}
+.card p{font-size:.87rem; color:var(--muted); line-height:1.6; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:6; overflow:hidden}
 .card-link{
   margin-top:auto; padding-top:6px; display:inline-flex; align-items:center; gap:7px;
   font-size:.82rem; font-weight:600; color:var(--accent-ink);
@@ -322,6 +318,7 @@ html[dir="rtl"] .card:hover .card-link svg{transform:translateX(-3px)}
 .contact-row:hover{border-color:var(--border-strong)}
 .contact-row svg{width:16px; height:16px; color:var(--accent-ink); flex:none}
 .contact-row small{display:block; font-size:.74rem; font-weight:500; color:var(--muted)}
+.contact-row > span{min-width:0; overflow-wrap:anywhere}
 .copy-hint{font-size:.76rem; color:var(--accent-ink); margin-inline-start:auto; opacity:0; transition:opacity .2s}
 .copy-hint.show{opacity:1}
 form{display:grid; gap:12px; border:1px solid var(--border); border-radius:16px; padding:20px; background:var(--surface); box-shadow:var(--shadow)}
@@ -454,6 +451,13 @@ html.lb-open{overflow:hidden}
     "ابراهيم المعداوي"
   ],
   "jobTitle": "Data Analyst",
+  "worksFor": [
+    {
+      "@type": "Organization",
+      "name": "LearnEra",
+      "description": "Free Excel-for-data-analysis courses for students and graduates"
+    }
+  ],
   "url": "https://almdawyabrahym0-pixel.github.io/Portfolio/",
   "image": "https://almdawyabrahym0-pixel.github.io/Portfolio/profile-photo.jpeg",
   "sameAs": [
@@ -535,7 +539,7 @@ html.lb-open{overflow:hidden}
       </div>
     </div>
     <div class="portrait">
-      <img src="profile-photo.jpeg" alt="Ibrahim Al-Maadawi">
+      <img src="profile-photo.jpeg" alt="Ibrahim Al-Maadawi" width="720" height="900" fetchpriority="high" decoding="async">
       <div class="portrait-tag">
         <b data-en="Ibrahim Al-Maadawi" data-ar="إبراهيم المعداوي">Ibrahim Al-Maadawi</b>
         <span data-en="Data analyst · Tanta" data-ar="محلل بيانات · طنطا">Data analyst · Tanta</span>
@@ -674,6 +678,7 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="powerbi python sql">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard"><img src="assets/projects/blaban.jpg" alt="B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard" loading="lazy"></button>
         <div class="card-body">
+          <div class="card-top"><span class="chip">Python · SQL Server · Power BI</span><span class="card-year">2026</span></div>
           <h3 data-en="B.Laban Business Intelligence" data-ar="ذكاء أعمال B.Laban">B.Laban Business Intelligence</h3>
           <p data-en="A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on GitHub Pages. EGP 9.4m net sales on 36,937 completed orders across 30 branches, at a 55.7% gross margin." data-ar="سنة كاملة من مبيعات سلسلة حلويات: 80,830 سطر اتنضفوا بـPandas، ونموذج نجمي في SQL Server، ومشروع Power BI من ست صفحات فيه 80 مقياس DAX، ولوحة تحكم Plotly ثابتة على GitHub Pages. صافي مبيعات 9.4 مليون جنيه من 36,937 أوردر مكتمل في 30 فرع، بهامش ربح 55.7%.">A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on GitHub Pages. EGP 9.4m net sales on 36,937 completed orders across 30 branches, at a 55.7% gross margin.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis" target="_blank" rel="noopener">
@@ -742,6 +747,7 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="python sql excel">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models"><img src="assets/projects/bmw.jpg" alt="BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models" loading="lazy"></button>
         <div class="card-body">
+          <div class="card-top"><span class="chip">Python · SQL Server · Excel</span><span class="card-year">2026</span></div>
           <h3 data-en="Global BMW Sales Analysis" data-ar="تحليل مبيعات BMW العالمية">Global BMW Sales Analysis</h3>
           <p data-en="3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment." data-ar="3,072 سجل مبيعات تم تنظيفهم بـPandas، والمؤشرات اتبنت في SQL Server، وبعدها لوحة تحكم تفاعلية في Excel بفلاتر للسنة والموديل والفئة. الإيرادات من 176.8 مليار يورو في 2018 إلى 215.6 مليار في 2025، وSUV أكبر فئة.">3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand" target="_blank" rel="noopener">
@@ -764,6 +770,7 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="python sql">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline"><img src="assets/projects/school.jpg" alt="School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline" loading="lazy"></button>
         <div class="card-body">
+          <div class="card-top"><span class="chip">Python · SQL Server · Excel</span><span class="card-year">2026</span></div>
           <h3 data-en="International School Performance Dashboard" data-ar="لوحة أداء مدرسة دولية">International School Performance Dashboard</h3>
           <p data-en="13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a single point: Alex West leads at 70.35%, Sheikh Zayed trails at 69.43%." data-ar="13,485 تقييم لـ1,800 طالب و145 مدرس، تنظيف بـPandas وربط في عرض واحد على SQL Server، وإطار مؤشرات في Excel. متوسطات الفروع كلها في حدود نقطة واحدة: Alex West في المقدمة بـ70.35% وSheikh Zayed في الآخر بـ69.43%.">13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a single point: Alex West leads at 70.35%, Sheikh Zayed trails at 69.43%.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/School-Performance-KPI-Analysis" target="_blank" rel="noopener">
@@ -786,6 +793,7 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="python sql excel">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100"><img src="assets/projects/spotify.jpg" alt="Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100" loading="lazy"></button>
         <div class="card-body">
+          <div class="card-top"><span class="chip">Python · SQL</span><span class="card-year">2026</span></div>
           <h3 data-en="Spotify App Data Analysis" data-ar="تحليل بيانات تطبيق Spotify">Spotify App Data Analysis</h3>
           <p data-en="Spotify's all-time top 100 plus the 2025 Wrapped top 50 artists and songs, cleaned in Pandas and modelled into SQL views for streams per year, loyalty ratio and chart performance. Pop holds 17 of the 100 and US artists 52, against the UK's 18." data-ar="أفضل 100 أغنية على الإطلاق في Spotify مع أفضل 50 فنان وأغنية في Wrapped 2025، تنظيف بـPandas ونمذجة في SQL لحساب البث السنوي ونسبة الولاء وأداء الأغنية على القوائم. البوب 17 أغنية من الـ100، والفنانون الأمريكيون 52 مقابل 18 لبريطانيا.">Spotify's all-time top 100 plus the 2025 Wrapped top 50 artists and songs, cleaned in Pandas and modelled into SQL views for streams per year, loyalty ratio and chart performance. Pop holds 17 of the 100 and US artists 52, against the UK's 18.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Spotify-application-data-analysis" target="_blank" rel="noopener">
@@ -1122,7 +1130,7 @@ html.lb-open{overflow:hidden}
           </a>
           <a class="contact-row" href="https://www.linkedin.com/in/ibrahim-al-maadawi-400825404" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.02-3.06-1.9-3.06-1.9 0-2.2 1.46-2.2 2.96V21h-4z"/></svg>
-            <span>linkedin.com/in/ibrahim-al-maadawi<small data-en="LinkedIn" data-ar="لينكد إن">LinkedIn</small></span>
+            <span>linkedin.com/in/ibrahim-al-maadawi-400825404<small data-en="LinkedIn" data-ar="لينكد إن">LinkedIn</small></span>
           </a>
           <a class="contact-row" href="https://github.com/almdawyabrahym0-pixel" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.88 1.52 2.34 1.08 2.9.82.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
