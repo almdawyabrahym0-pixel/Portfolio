@@ -179,8 +179,8 @@
 
   if (window.THREE.GLTFLoader) {
     var loader = new THREE.GLTFLoader();
-    loader.load("assets/intro/character.glb", function (g) { try { dressFigure(g); } catch (e) {} },
-      undefined, function () { /* no figure: the worlds still play */ });
+    loader.load("assets/intro/character.glb", function (g) { try { dressFigure(g); } catch (e) { window.__i2err = String((e && e.stack) || e).slice(0, 400); } },
+      undefined, function (e) { window.__i2err = "load:" + String(e).slice(0, 200); });
   }
 
   /* ---------- camera choreography ---------- */
