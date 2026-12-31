@@ -209,6 +209,9 @@
     tmpL.set(lerp(a.l[0], b.l[0], k), lerp(a.l[1], b.l[1], k), lerp(a.l[2], b.l[2], k));
     var n = t * 0.9;
     tmpP.x += Math.sin(n * 1.7) * 0.028; tmpP.y += Math.cos(n * 1.3) * 0.020;
+    // portrait screens: pull back so the whole figure stays in frame and the face never fills it
+    var pull = camera.aspect < 1 ? (1 + (1 - camera.aspect) * 0.62) : 1;
+    tmpP.sub(tmpL).multiplyScalar(pull).add(tmpL);
     camera.position.copy(tmpP);
     camera.lookAt(tmpL);
   }
