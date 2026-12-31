@@ -198,6 +198,10 @@ html[dir="rtl"] .eyebrow{letter-spacing:0}
   .portrait img{aspect-ratio:1/1; object-position:center 12%}
 }
 
+/* keyboard: skip straight to the page content */
+.skip-link{position:absolute; inset-inline-start:12px; top:-60px; z-index:200; padding:10px 16px; border-radius:10px;
+  background:var(--text); color:var(--bg); font-weight:700; font-size:.85rem; text-decoration:none; transition:top .18s ease}
+.skip-link:focus-visible, .skip-link:focus{top:12px; outline:2px solid var(--accent); outline-offset:2px}
 /* DA.HEMA product section: orange accent only, page stays navy/cyan */
 #featured .eyebrow{color:#ff9a4d}
 #featured .featured-panel{border-color:rgba(255,122,26,.26);
@@ -647,7 +651,8 @@ html[data-intro2]{overflow:hidden}
   var coarse = false;
   try { coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); } catch (e) {}
   var weak = coarse && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4);
-  if (slow || weak) {
+  if (slow || weak || reduced) {
+    // reduced motion: static poster, no camera move, no character animation
     host.classList.add("i2-light");
     return;
   }
@@ -688,6 +693,7 @@ html[data-intro2]{overflow:hidden}
 </script>
 </head>
 <body>
+<a class="skip-link" href="#top" data-en="Skip to content" data-ar="تخطي للمحتوى">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap nav">
