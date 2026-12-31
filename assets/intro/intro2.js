@@ -276,6 +276,8 @@
     m.rotation.y = ry || 0;
     m.userData.inAt = 0;
     m.userData.x0 = x;
+    m.userData.w = w;
+    m.userData.h = h;
     scene.add(m);
     return m;
   }
@@ -354,10 +356,20 @@
     var scene = t < 3.2 ? "01" : t < 6.1 ? "02" : t < 8.5 ? "03" : t < 10.1 ? "04" : "05";
     if (countIdx.textContent !== scene) countIdx.textContent = scene;
   }
+  var capCur = -1, capPending = -1, capPendingAt = 0, CAP_GAP = 0.26;
   function syncCaptions(t) {
+    var want = -1;
     for (var i = 0; i < PHASES.length; i++) {
-      var ph = PHASES[i], on = t >= ph.from && t <= ph.to;
-      if (on !== shown[i] && ph.el) { ph.el.classList.toggle("on", on); shown[i] = on; }
+      if (t >= PHASES[i].from && t <= PHASES[i].to) { want = i; break; }
+    }
+    if (want !== capCur) {
+      if (capCur >= 0 && PHASES[capCur].el) { PHASES[capCur].el.classList.remove("on"); shown[capCur] = false; }
+      capCur = want;
+      if (want >= 0) { capPending = want; capPendingAt = t + CAP_GAP; }
+      else capPending = -1;
+    }
+    if (capPending >= 0 && t >= capPendingAt && PHASES[capPending].el) {
+      PHASES[capPending].el.classList.add("on"); shown[capPending] = true; capPending = -1;
     }
     if (t >= 8.75 && !finalOn) { finalOn = true; final.classList.add("on"); }
     if (t >= 10.1 && !finalMarked) { finalMarked = true; final.classList.add("marked"); }
@@ -444,14 +456,27 @@
     if (!api.painted) {
       api.painted = true;
       var st = document.getElementById("i2-static");
-      if (st) { st.style.transition = "opacity .5s ease"; st.style.opacity = "0"; setTimeout(function () { if (st.parentNode) st.parentNode.removeChild(st); }, 560); }
+      if (st) { st.style.transition = "none"; st.style.opacity = "0"; st.style.display = "none"; if (st.parentNode) st.parentNode.removeChild(st); }
     }
   }
 
   // portrait screens have a much narrower field, so the floating cards tuck inward
   function layoutPanels() {
-    var k = camera.aspect < 1 ? Math.max(0.42, 0.46 + camera.aspect * 0.3) : 1;
-    for (var i = 0; i < panels.length; i++) panels[i].position.x = panels[i].userData.x0 * k;
+    var aspect = camera.aspect;
+    // visible half-width at the panels' depth on the closest camera key (z = 9.0)
+    var halfH = 9.0 * Math.tan(camera.fov * Math.PI / 360);
+    var halfW = halfH * aspect;
+    var narrow = aspect < 1;
+    var sc = narrow ? 0.72 : 1;
+    var margin = Math.max(0.05, halfW * 0.035);
+    for (var i = 0; i < panels.length; i++) {
+      var p = panels[i];
+      p.scale.setScalar(sc);
+      var hw = (p.userData.w || 1.85) * 0.5 * sc;
+      var maxX = Math.max(0.10, halfW - hw - margin);
+      var x0 = p.userData.x0 || 0;
+      p.position.x = x0 > maxX ? maxX : (x0 < -maxX ? -maxX : x0);
+    }
   }
   function resize() {
     camera.aspect = window.innerWidth / window.innerHeight;

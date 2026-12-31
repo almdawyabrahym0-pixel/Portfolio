@@ -15,7 +15,7 @@ html[data-intro2="on"],html[data-intro2="on"] body{overflow:hidden!important;hei
 
 .i2-cap{position:absolute;left:max(28px,5vw);bottom:clamp(84px,13vh,140px);z-index:3;pointer-events:none;
   opacity:0;visibility:hidden;transform:translateY(14px);
-  transition:opacity .3s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s linear .3s}
+  transition:opacity .16s ease,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s linear .16s}
 .i2-cap.on{opacity:1;visibility:visible;transform:none;transition-delay:0s,0s,0s}
 .i2-cap .i2-k{display:block;font:600 11px/1 var(--font-body,sans-serif);letter-spacing:.34em;color:#5fdcff;margin-bottom:12px}
 .i2-cap .i2-t{display:block;font:700 clamp(26px,4.6vw,52px)/1.02 var(--font-display,sans-serif);letter-spacing:-.01em;
