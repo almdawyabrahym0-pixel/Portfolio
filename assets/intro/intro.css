@@ -1,0 +1,25 @@
+/* DA.HEMA — cinematic intro. Everything here is additive: it builds a canvas over the
+   page, plays once, then removes itself and hands the page back untouched. */
+#intro3d-curtain{position:fixed;inset:0;z-index:999990;background:#04070f;pointer-events:none}
+#intro3d-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:999991;display:block;pointer-events:none;
+  background:#04070f;transition:opacity .5s ease}
+#intro3d-block{position:fixed;inset:0;z-index:999992;background:transparent;touch-action:pan-y}
+#intro3d-skip{position:fixed;left:26px;bottom:26px;z-index:999996;margin:0;padding:11px 17px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:9px;cursor:pointer;
+  font:600 13px/1 var(--font-body,system-ui,sans-serif);letter-spacing:.02em;
+  color:#dce6f7;background:rgba(12,20,38,.72);border:1px solid rgba(120,170,255,.35);
+  box-shadow:0 12px 30px -16px rgba(0,0,0,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  -webkit-tap-highlight-color:transparent;transition:border-color .16s ease,color .16s ease,opacity .3s ease}
+#intro3d-skip:hover{border-color:rgba(120,220,255,.8);color:#8fe8ff}
+#intro3d-skip:focus-visible{outline:2px solid #4de3ff;outline-offset:3px}
+#intro3d-skip svg{width:11px;height:11px;opacity:.75}
+@media (max-width:719px){#intro3d-skip{left:50%;transform:translateX(-50%);bottom:max(22px,env(safe-area-inset-bottom))}}
+#intro3d-replay{position:fixed;left:18px;bottom:18px;z-index:99990;width:40px;height:40px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;cursor:pointer;padding:0;
+  color:#9fb4d4;background:rgba(12,20,38,.72);border:1px solid rgba(120,170,255,.28);
+  opacity:.42;transition:opacity .2s ease,border-color .2s ease,color .2s ease;
+  -webkit-tap-highlight-color:transparent;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#intro3d-replay:hover,#intro3d-replay:focus-visible{opacity:1;border-color:rgba(120,220,255,.7);color:#8fe8ff;outline:none}
+#intro3d-replay svg{width:17px;height:17px}
+html[data-theme="light"] #intro3d-replay{background:rgba(255,255,255,.8);color:#3a4a63;border-color:rgba(30,60,110,.2)}
+@media (prefers-reduced-motion:reduce){#intro3d-canvas,#intro3d-skip,#intro3d-replay{transition:none}}
