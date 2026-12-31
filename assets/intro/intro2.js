@@ -12,6 +12,7 @@
   var mobile = Math.min(window.innerWidth, window.innerHeight) < 700;
   var lowPower = mobile || (navigator.hardwareConcurrency || 4) <= 4;
   var DUR = 13.2;                        // seconds of choreography before the CTA holds
+  var TS = 11.5 / 13.2;                  // play that choreography in 11.5s (brief: 8-12s)
   var host = document.getElementById("i2-root");
   var canvas = document.getElementById("i2-canvas");
   var bar = document.getElementById("i2-bar");
@@ -387,7 +388,7 @@
     if (!last) last = now;
     var dt = Math.min(1 / 30, (now - last) / 1000); last = now;
     // wall-clock timeline: the choreography keeps its real length on slow devices too
-    elapsed = (now - startAt - pausedTotal) / 1000;
+    elapsed = (now - startAt - pausedTotal) / 1000 / TS;
     if (finished) elapsed = DUR;
     var t = Math.min(elapsed, DUR + 0.001);
 
