@@ -11,7 +11,7 @@
   try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   var mobile = Math.min(window.innerWidth, window.innerHeight) < 700;
   var lowPower = mobile || (navigator.hardwareConcurrency || 4) <= 4;
-  var DUR = 11.4;                        // seconds of choreography before the CTA holds
+  var DUR = 13.2;                        // seconds of choreography before the CTA holds
   var host = document.getElementById("i2-root");
   var canvas = document.getElementById("i2-canvas");
   var bar = document.getElementById("i2-bar");
@@ -98,7 +98,7 @@
 
   /* ---------- the figure (world 2/3) ---------- */
   var figure = new THREE.Group(); scene.add(figure);
-  var figureReady = false, mixer = null, idleAction = null;
+  var figureReady = false, mixer = null, idleAction = null, figMats = [];
 
   var cone = new THREE.Mesh(
     new THREE.ConeGeometry(2.35, 7.4, 44, 1, true),
@@ -147,10 +147,13 @@
           mm.vertexColors = false;
           mm.map = null; mm.normalMap = null; mm.roughnessMap = null; mm.metalnessMap = null;
           mm.aoMap = null; mm.emissiveMap = null; mm.alphaMap = null;
-          mm.metalness = 0.0; mm.roughness = 1.0;
-          if ('specularIntensity' in mm) mm.specularIntensity = 0.15;
+          var nm = (mm.name || '') + '';
+          var isJacket = /jacket|suit/i.test(nm) && !/trouser/i.test(nm);
+          mm.metalness = isJacket ? 0.18 : 0.0;
+          mm.roughness = isJacket ? 0.62 : 1.0;
+          if ('specularIntensity' in mm) mm.specularIntensity = isJacket ? 0.3 : 0.15;
           if ('clearcoat' in mm) mm.clearcoat = 0;
-          if (mm.color) mm.color.setHex(0x05080c);
+          if (mm.color) mm.color.setHex(isJacket ? 0x0a1424 : 0x04070b);
           if (mm.emissive) { mm.emissive.setHex(0x000000); mm.emissiveIntensity = 0; }
           mm.needsUpdate = true;
         });
@@ -188,14 +191,118 @@
       undefined, function (e) { window.__i2err = "load:" + String(e).slice(0, 200); });
   }
 
+  /* ---------- scene 3/4: the stack, a live-looking chart, the product ---------- */
+  function labelTexture(lines, w, h, accent) {
+    var c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    var g = c.getContext("2d");
+    g.fillStyle = "rgba(7,14,24,0.72)";
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = accent || "rgba(96,214,255,0.55)";
+    g.lineWidth = 3;
+    g.strokeRect(1.5, 1.5, w - 3, h - 3);
+    g.textBaseline = "middle";
+    var y = h / 2;
+    var pad = 30;
+    function fit(text, px, weight, family) {
+      var size = px;
+      g.font = weight + " " + Math.round(size) + "px " + family;
+      while (size > 10 && g.measureText(text).width > w - pad * 2) {
+        size -= 2;
+        g.font = weight + " " + Math.round(size) + "px " + family;
+      }
+      return size;
+    }
+    g.fillStyle = "#dcecff";
+    fit(lines[0], h * 0.34, "600", "Outfit, system-ui, sans-serif");
+    g.fillText(lines[0], pad, y - (lines[1] ? h * 0.13 : 0));
+    if (lines[1]) {
+      g.fillStyle = "#7fc6e8";
+      fit(lines[1], h * 0.2, "500", "'Plus Jakarta Sans', system-ui, sans-serif");
+      g.fillText(lines[1], pad, y + h * 0.2);
+    }
+    var t = new THREE.CanvasTexture(c);
+    if (t.encoding !== undefined) t.encoding = THREE.sRGBEncoding;
+    t.anisotropy = 2;
+    return t;
+  }
+
+  function chartTexture() {
+    var c = document.createElement("canvas");
+    c.width = 512; c.height = 320;
+    var g = c.getContext("2d");
+    g.fillStyle = "rgba(7,14,24,0.78)"; g.fillRect(0, 0, 512, 320);
+    g.strokeStyle = "rgba(96,214,255,0.5)"; g.lineWidth = 3; g.strokeRect(1.5, 1.5, 509, 317);
+    g.fillStyle = "#7fc6e8";
+    g.font = "600 20px 'Plus Jakarta Sans', system-ui, sans-serif";
+    g.fillText("POWER BI", 24, 40);
+    g.strokeStyle = "rgba(120,200,240,0.25)"; g.lineWidth = 1;
+    for (var i = 0; i < 4; i++) { var y = 80 + i * 56; g.beginPath(); g.moveTo(24, y); g.lineTo(488, y); g.stroke(); }
+    g.strokeStyle = "#63e3ff"; g.lineWidth = 3; g.beginPath();
+    var pts = [[24, 250], [95, 214], [166, 228], [237, 150], [308, 168], [379, 110], [450, 92]];
+    pts.forEach(function (pt, k) { k ? g.lineTo(pt[0], pt[1]) : g.moveTo(pt[0], pt[1]); });
+    g.stroke();
+    g.fillStyle = "rgba(99,227,255,0.85)";
+    pts.forEach(function (pt) { g.beginPath(); g.arc(pt[0], pt[1], 4, 0, 6.3); g.fill(); });
+    g.fillStyle = "rgba(160,190,215,0.75)";
+    g.font = "400 15px 'Plus Jakarta Sans', system-ui, sans-serif";
+    g.fillText("monthly trend", 24, 300);
+    var t = new THREE.CanvasTexture(c);
+    if (t.encoding !== undefined) t.encoding = THREE.sRGBEncoding;
+    return t;
+  }
+
+  function makePanel(tex, w, h, x, y, z, ry) {
+    var m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })
+    );
+    m.position.set(x, y, z);
+    m.rotation.y = ry || 0;
+    m.userData.inAt = 0;
+    m.userData.x0 = x;
+    scene.add(m);
+    return m;
+  }
+
+  var panels = [];
+  var stackLabels = [
+    ["Python", "pandas  \u00b7 numpy", -2.30, 2.50, 0.40, 0.22],
+    ["SQL Server", "T-SQL  \u00b7 modelling", 2.25, 2.45, 0.30, -0.20],
+    ["Power BI", "DAX  \u00b7 dashboards", -2.15, 1.55, 0.35, 0.18],
+    ["Excel", "power query", 2.15, 1.50, 0.25, -0.16],
+    ["Business Intelligence", "decisions, not charts", 0.0, 3.05, -1.20, 0.0]
+  ];
+  stackLabels.forEach(function (l, i) {
+    var w = l[0].length > 12 ? 2.4 : 1.85;
+    var p = makePanel(labelTexture([l[0], l[1]], 512, 128), w, w * 0.25, l[2], l[3], l[4], l[5]);
+    p.userData.inAt = 3.95 + i * 0.30;
+    p.userData.outAt = 6.0;
+    panels.push(p);
+  });
+
+  var chart = makePanel(chartTexture(), 1.75, 1.09, 0.15, 2.18, -1.65, 0.0);
+  chart.userData.inAt = 4.35; chart.userData.outAt = 6.05; panels.push(chart);
+  var product = makePanel(
+    labelTexture(["DA.HEMA INTELLIGENCE", "self-hosted analytics platform"], 1024, 256, "rgba(120,235,255,0.75)"),
+    3.5, 0.88, 0.0, 2.35, -1.9, 0.0
+  );
+  product.userData.inAt = 6.45; product.userData.outAt = 8.45; panels.push(product);
+  var product2 = makePanel(
+    labelTexture(["FastAPI  \u00b7  SQL  \u00b7  BI layer", "built and operated by Ibrahim"], 1024, 256, "rgba(120,235,255,0.5)"),
+    2.7, 0.68, 0.0, 1.55, -1.9, 0.0
+  );
+  product2.userData.inAt = 6.95; product2.userData.outAt = 8.45; panels.push(product2);
+
   /* ---------- camera choreography ---------- */
   var KEYS = [
-    { t: 0.0,  p: [0.0, 1.30, 15.4], l: [0.0, 1.25, 0.0] },
-    { t: 2.6,  p: [2.6, 2.15, 9.4],  l: [0.0, 1.45, 0.0] },
-    { t: 4.9,  p: [0.9, 1.75, 6.4],  l: [0.0, 1.25, 0.0] },
-    { t: 6.9,  p: [-2.05, 2.05, 5.5], l: [0.0, 1.15, 0.0] },
-    { t: 8.9,  p: [0.0, 3.05, 9.2],  l: [0.0, 2.15, 0.0] },
-    { t: 11.4, p: [0.0, 2.95, 9.9],  l: [0.0, 2.10, 0.0] }
+    { t: 0.0,  p: [0.0, 1.50, 16.8], l: [0.0, 1.45, 0.0] },
+    { t: 2.0,  p: [1.0, 1.70, 12.2], l: [0.0, 1.35, 0.0] },
+    { t: 3.9,  p: [1.7, 1.90, 9.0],  l: [0.0, 1.30, 0.0] },
+    { t: 6.3,  p: [0.0, 2.05, 9.4],  l: [0.0, 1.45, 0.0] },
+    { t: 8.7,  p: [0.0, 2.60, 10.2], l: [0.0, 1.95, 0.0] },
+    { t: 11.2, p: [0.0, 3.00, 10.6], l: [0.0, 2.10, 0.0] },
+    { t: 13.2, p: [0.0, 2.95, 10.8], l: [0.0, 2.05, 0.0] }
   ];
   function smooth(x) { return x * x * (3 - 2 * x); }
   function lerp(a, b, k) { return a + (b - a) * k; }
@@ -218,18 +325,18 @@
 
   /* ---------- captions + final panel ---------- */
   var PHASES = [
-    { from: 0.55, to: 2.85, el: caps[0] },
-    { from: 3.55, to: 5.35, el: caps[1] },
-    { from: 6.05, to: 7.55, el: caps[2] }
+    { from: 1.45, to: 3.85, el: caps[0] },
+    { from: 4.05, to: 6.15, el: caps[1] },
+    { from: 6.45, to: 8.45, el: caps[2] }
   ];
-  var shown = [];
+  var shown = [false, false, false];
   function syncCaptions(t) {
     for (var i = 0; i < PHASES.length; i++) {
       var ph = PHASES[i], on = t >= ph.from && t <= ph.to;
       if (on !== shown[i] && ph.el) { ph.el.classList.toggle("on", on); shown[i] = on; }
     }
-    if (t >= 7.95 && !final.classList.contains("on")) final.classList.add("on");
-    if (t >= 9.35 && !final.classList.contains("marked")) final.classList.add("marked");
+    if (t >= 8.75 && !final.classList.contains("on")) final.classList.add("on");
+    if (t >= 10.1 && !final.classList.contains("marked")) final.classList.add("marked");
   }
 
   /* ---------- loop ---------- */
@@ -257,12 +364,12 @@
     for (var i = 0; i < cols.children.length; i++) {
       var b = cols.children[i], ud = b.userData;
       b.position.y = (ud.base / 2) + Math.sin(elapsed * 0.55 + ud.ph) * (ud.base * 0.16);
-      b.material.opacity = 0.10 + 0.22 * (0.5 + 0.5 * Math.sin(elapsed * 0.8 + ud.ph));
+      b.material.opacity = (0.10 + 0.22 * (0.5 + 0.5 * Math.sin(elapsed * 0.8 + ud.ph))) * (1 - 0.72 * Math.min(1, Math.max(0, (t - 8.3) / 1.5)));
     }
     if (mixer) mixer.update(dt);
 
     var near = 1 - Math.min(1, Math.max(0, (t - 3.0) / 2.2));
-    grid.material.opacity = 0.12 + 0.38 * near;
+    grid.material.opacity = (0.12 + 0.38 * near) * (1 - 0.7 * Math.min(1, Math.max(0, (t - 8.3) / 1.5)));
     pMat.opacity = 0.28 + 0.55 * near;
 
     var spot = Math.min(1, Math.max(0, (t - 2.9) / 2.0));
@@ -270,10 +377,33 @@
     pool.material.opacity = 0.16 * spot;
     ring.material.opacity = (0.32 * spot) * (0.72 + 0.28 * Math.sin(elapsed * 2.1));
     var endFade = Math.min(1, Math.max(0, (t - 7.6) / 2.2));
+    // floating stack panels: rise and fade in on their cue, drift while they live, clear out for the identity
+    for (var pi = 0; pi < panels.length; pi++) {
+      var pn = panels[pi], inAt = pn.userData.inAt;
+      var pIn = Math.min(1, Math.max(0, (t - inAt) / 0.55));
+      var e = pIn * pIn * (3 - 2 * pIn);
+      var pOut = Math.min(1, Math.max(0, (t - (pn.userData.outAt || 99)) / 0.4));
+      pOut = pOut * pOut * (3 - 2 * pOut);
+      pn.material.opacity = 0.94 * e * (1 - pOut);
+      pn.position.y = pn.userData.y0 === undefined ? (pn.userData.y0 = pn.position.y) : pn.userData.y0;
+      pn.position.y = pn.userData.y0 + (1 - e) * -0.22 + Math.sin(t * 0.9 + pi) * 0.012;
+      pn.visible = pn.material.opacity > 0.004;
+    }
+    // scene 1 is the system alone: the figure only exists once the beam finds it
+    var reveal = Math.min(1, Math.max(0, (t - 2.05) / 0.9));
+    reveal = reveal * reveal * (3 - 2 * reveal);
+    for (var fm = 0; fm < figMats.length; fm++) {
+      figMats[fm].opacity = reveal;
+      figMats[fm].transparent = reveal < 0.995;
+      figMats[fm].depthWrite = reveal >= 0.995;
+    }
+    // the data field recedes behind the identity card
+    var fieldDim = 1 - 0.7 * Math.min(1, Math.max(0, (t - 8.3) / 1.5));
+    pMat.opacity = (0.28 + 0.55 * near) * fieldDim;
     // the figure steps back into the pool of light as the name takes the frame
     figure.position.y = -1.15 * endFade;
     figure.scale.setScalar(1 - 0.26 * endFade);
-    key.intensity = (0.5 + 0.9 * spot) * (1 - 0.62 * endFade);
+    key.intensity = (0.22 + 1.1 * spot) * (1 - 0.62 * endFade);
     rim.intensity = (2.4 + 4.0 * Math.min(1, Math.max(0, (t - 5.2) / 2.0))) * (1 - 0.35 * endFade);
     back.intensity = 4.5 + 3.5 * Math.min(1, Math.max(0, (t - 3.6) / 1.8));
 
@@ -281,11 +411,18 @@
     renderer.render(scene, camera);
   }
 
+  // portrait screens have a much narrower field, so the floating cards tuck inward
+  function layoutPanels() {
+    var k = camera.aspect < 1 ? Math.max(0.42, 0.46 + camera.aspect * 0.3) : 1;
+    for (var i = 0; i < panels.length; i++) panels[i].position.x = panels[i].userData.x0 * k;
+  }
   function resize() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight, false);
+    layoutPanels();
   }
+  layoutPanels();
   window.addEventListener("resize", resize);
   window.addEventListener("orientationchange", resize);
 
