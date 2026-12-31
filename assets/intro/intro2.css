@@ -33,9 +33,9 @@ html[data-intro2="on"],html[data-intro2="on"] body{overflow:hidden!important;hei
 #i2-final .i2-role{margin:16px 0 0;font:600 clamp(11px,1.5vw,15px)/1.4 var(--font-body,sans-serif);letter-spacing:.26em;color:#a9bdd6}
 #i2-final .i2-tag{margin:18px 0 0;font:400 clamp(12px,1.5vw,16px)/1.5 var(--font-body,sans-serif);color:#8fa2ba}
 #i2-final .i2-sec{margin:9px 0 0;font:400 12px/1.5 var(--font-body,sans-serif);letter-spacing:.06em;color:#5f728c}
-#i2-final .i2-mark{margin:30px 0 0;height:clamp(30px,4.4vw,46px);width:auto;opacity:0;transform:translateY(10px) scale(.97);
-  transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-#i2-final.marked .i2-mark{opacity:.96;transform:none}
+#i2-final .i2-mark{margin:30px 0 0;height:44px;width:auto;opacity:0;transition:opacity .7s ease;
+  image-rendering:auto;backface-visibility:hidden}
+#i2-final.marked .i2-mark{opacity:.96}
 #i2-final .i2-cta{margin:26px 0 0;display:inline-flex;align-items:center;gap:10px;cursor:pointer;
   padding:14px 26px;border-radius:999px;border:1px solid rgba(120,220,255,.45);
   background:linear-gradient(180deg,rgba(20,40,64,.9),rgba(9,18,32,.9));color:#eaf6ff;
@@ -76,3 +76,29 @@ html[data-intro2="on"],html[data-intro2="on"] body{overflow:hidden!important;hei
 #i2-count b{font-size:14px;color:#dcecff;font-weight:700}
 #i2-count span{opacity:.6}
 #i2-count i{font-style:normal;color:#63e3ff;font-variant-numeric:tabular-nums;min-width:3.4em;text-align:right}
+
+/* static intro: paints with the HTML, never a black wait */
+#i2-static{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 6vw;background:radial-gradient(120% 90% at 50% 42%,#0a1626 0%,#050a12 62%,#03060c 100%);
+  font-family:var(--font-body,system-ui,sans-serif);color:#eaf3ff}
+#i2-static .i2-s-eyebrow{font:600 10px/1 var(--font-body,sans-serif);letter-spacing:.42em;color:#7cc9e6;
+  animation:i2fade .6s ease both}
+#i2-static .i2-s-name{margin-top:18px;font:800 clamp(26px,5.6vw,60px)/1 var(--font-display,sans-serif);letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff 10%,#dfe8f5 46%,#a7b8cd 70%,#f2f7ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:i2fade .7s .05s ease both}
+#i2-static .i2-s-role{margin-top:14px;font:600 clamp(10px,1.3vw,13px)/1.4 var(--font-body,sans-serif);letter-spacing:.26em;color:#a9bdd6;animation:i2fade .7s .1s ease both}
+#i2-static .i2-s-tag{margin-top:14px;font:400 clamp(11px,1.4vw,15px)/1.5 var(--font-body,sans-serif);color:#8fa2ba;animation:i2fade .7s .15s ease both}
+#i2-static .i2-s-mark{margin-top:26px;height:44px;width:auto;opacity:0;animation:i2fade .8s .2s ease both}
+#i2-static .i2-cta{margin-top:26px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+  padding:14px 26px;border-radius:999px;border:1px solid rgba(120,220,255,.45);
+  background:linear-gradient(180deg,rgba(20,40,64,.92),rgba(9,18,32,.92));color:#eaf6ff;
+  font:600 13px/1 var(--font-body,sans-serif);letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);
+  animation:i2fade .7s .25s ease both}
+#i2-static .i2-cta svg{width:13px;height:13px}
+#i2-static .i2-s-note{margin-top:16px;font:500 10px/1 var(--font-body,sans-serif);letter-spacing:.24em;
+  color:#5f728c;text-transform:uppercase;min-height:12px}
+@keyframes i2fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){#i2-static *{animation:none!important;opacity:1!important;transform:none!important}}
+
+#i2-root.i2-light #i2-count,#i2-root.i2-light #i2-bar,#i2-root.i2-light #i2-vig,#i2-root.i2-light #i2-grain,#i2-root.i2-light #i2-skip{display:none}

@@ -484,12 +484,26 @@ html.lb-open{overflow:hidden}
   }
 }
 </script>
-<link rel="stylesheet" href="assets/intro/intro2.css">
+<style>
+html,body{background:#050a12;color:#eaf3ff}
+#i2-static{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw;background:radial-gradient(120% 90% at 50% 42%,#0a1626 0%,#050a12 62%,#03060c 100%);color:#eaf3ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#i2-static .i2-s-eyebrow{font:600 10px/1 system-ui,sans-serif;letter-spacing:.42em;color:#7cc9e6}
+#i2-static .i2-s-name{margin-top:18px;font:800 clamp(26px,5.6vw,60px)/1 system-ui,sans-serif;letter-spacing:-.02em;color:#f2f7ff}
+#i2-static .i2-s-role{margin-top:14px;font:600 clamp(10px,1.3vw,13px)/1.4 system-ui,sans-serif;letter-spacing:.26em;color:#a9bdd6}
+#i2-static .i2-s-tag{margin-top:14px;font:400 clamp(11px,1.4vw,15px)/1.5 system-ui,sans-serif;color:#8fa2ba}
+#i2-static .i2-s-mark{margin-top:26px;height:44px;width:auto}
+#i2-static .i2-cta{margin-top:26px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;padding:14px 26px;border-radius:999px;border:1px solid rgba(120,220,255,.45);background:#0d1c2e;color:#eaf6ff;font:600 13px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#i2-static .i2-cta svg{width:13px;height:13px}
+#i2-static .i2-s-note{margin-top:16px;font:500 10px/1 system-ui,sans-serif;letter-spacing:.24em;color:#5f728c;text-transform:uppercase;min-height:12px}
+html[data-intro2]{overflow:hidden}
+#i2-root.i2-light #i2-count,#i2-root.i2-light #i2-bar,#i2-root.i2-light #i2-vig,#i2-root.i2-light #i2-grain,#i2-root.i2-light #i2-skip{display:none}
+</style>
+<link rel="stylesheet" href="assets/intro/intro2.css" media="print" onload="this.media='all'">
 <script>
-/* Intro 2.0 bootstrap: decide whether this visit plays, build the stage before first paint,
-   and hand the page back if the 3D never starts. Content is never blocked by this. */
+/* Intro bootstrap: paint a complete static intro first, then (only when this visit plays 3D)
+   pull three.js + the character after the page is up. No black screen, ever. */
 (function () {
-  var KEY = "intro3d:s", root = document.documentElement, ar = root.getAttribute("lang") === "ar", q = null;
+  var KEY = "intro3d:v2", root = document.documentElement, ar = root.getAttribute("lang") === "ar", q = null;
   window.__intro2 = window.__intro2 || {};
   try { q = new URLSearchParams(location.search).get("intro"); } catch (e) {}
   if (q === "0") return;
@@ -497,8 +511,11 @@ html.lb-open{overflow:hidden}
   try { reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
   if (reduced && q !== "1") return;
   var seen = false;
-  try { seen = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+  try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
   if (seen && q !== "1") return;
+
+  var conn = navigator.connection || {};
+  var slow = !!(conn.saveData || /(^|-)2g$|slow-2g|3g/i.test(conn.effectiveType || ""));
 
   root.setAttribute("data-intro2", "on");
   var host = document.createElement("div");
@@ -506,6 +523,15 @@ html.lb-open{overflow:hidden}
   host.setAttribute("role", "dialog");
   host.setAttribute("aria-label", ar ? "\u0645\u0642\u062f\u0645\u0629 \u0627\u0644\u0645\u0648\u0642\u0639" : "Site intro");
   host.innerHTML = [
+    '<div id="i2-static">',
+      '<div class="i2-s-eyebrow">DA.HEMA</div>',
+      '<div class="i2-s-name">IBRAHIM AL-MAADAWI</div>',
+      '<div class="i2-s-role">DATA ANALYST &amp; TECHNOLOGY BUILDER</div>',
+      '<div class="i2-s-tag">TURN DATA INTO DECISIONS.</div>',
+      '<img class="i2-s-mark" src="assets/logo-dahema-white.png" alt="DA.HEMA" width="336" height="84">',
+      '<button class="i2-cta" id="i2-enter-static" type="button"><span>Enter Portfolio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>',
+      '<div class="i2-s-note" id="i2-note"></div>',
+    '</div>',
     '<canvas id="i2-canvas"></canvas>',
     '<div id="i2-vig"></div><div id="i2-grain"></div><div id="i2-bar"></div>',
     '<div id="i2-count"><b>01</b><span>/ 06</span><i>0%</i></div>',
@@ -525,18 +551,58 @@ html.lb-open{overflow:hidden}
     '<button id="i2-skip" type="button" aria-label="' + (ar ? "\u062a\u062e\u0637\u064a \u0627\u0644\u0645\u0642\u062f\u0645\u0629" : "Skip intro") + '"><span>' + (ar ? "\u062a\u062e\u0637\u064a" : "Skip") + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
   ].join("");
   root.appendChild(host);
+
+  function leave() {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    try { root.removeAttribute("data-intro2"); } catch (e) {}
+    if (host.parentNode) host.parentNode.removeChild(host);
+  }
+  window.__intro2.leave = leave;
+  document.getElementById("i2-enter-static").addEventListener("click", leave);
+  document.getElementById("i2-skip").addEventListener("click", leave);
+  document.getElementById("i2-enter").addEventListener("click", leave);
+  document.getElementById("i2-again").addEventListener("click", function () { location.reload(); });
+
+  if (slow) {
+    host.classList.add("i2-light");
+    document.getElementById("i2-note").textContent = ar ? "\u0646\u0633\u062e\u0629 \u062e\u0641\u064a\u0641\u0629 \u0644\u0623\u0646 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0637\u064a\u0621" : "Light version - slow connection";
+    return;
+  }
+  // if the 3D has not put a frame on screen in 2.5s, the static intro simply stays
   setTimeout(function () {
-    if (!window.__intro2 || !window.__intro2.ready) {
-      try { root.removeAttribute("data-intro2"); } catch (e) {}
-      if (host.parentNode) host.parentNode.removeChild(host);
-    }
-  }, 7000);
+    if (window.__intro2 && !window.__intro2.painted) { host.classList.add("i2-light"); var n = document.getElementById("i2-note"); if (n) n.textContent = ""; }
+  }, 2500);
+
+  // real download progress from asset bytes
+  var TOTAL = 607784 + 103311 + 25217 + 24000 + 680552;
+  var got = 0, note = document.getElementById("i2-note");
+  window.__i2bytes = function (n, total) {
+    if (total) TOTAL = Math.max(TOTAL, got + total);
+    got = Math.max(got, n);
+    var pct = Math.min(99, Math.round((got / TOTAL) * 100));
+    if (note) note.textContent = (ar ? "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0645\u064a\u0644 " : "loading ") + pct + "%";
+  };
+  window.__i2bytes(0);
+
+  var files = ["assets/intro/meshopt_decoder.js", "assets/intro/three.min.js", "assets/intro/GLTFLoader.js", "assets/intro/intro2.js"];
+  var sizes = [25217, 607784, 103311, 24000];
+  function next(i) {
+    if (i >= files.length) return;
+    var sc = document.createElement("script");
+    sc.src = files[i];
+    sc.async = false;
+    sc.onload = function () { got += sizes[i]; window.__i2bytes(got); next(i + 1); };
+    sc.onerror = function () { note.textContent = ""; };
+    document.head.appendChild(sc);
+  }
+  function boot() {
+    // first paint is done; the static intro is already on screen
+    requestAnimationFrame(function () { setTimeout(function () { next(0); }, 60); });
+  }
+  if (document.readyState !== "loading") boot();
+  else document.addEventListener("DOMContentLoaded", boot);
 })();
 </script>
-<script src="assets/intro/three.min.js" defer></script>
-<script src="assets/intro/GLTFLoader.js" defer></script>
-<script src="assets/intro/intro2.js" defer></script>
-
 </head>
 <body>
 

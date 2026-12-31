@@ -21,7 +21,7 @@
   var finished = false, running = false, t0 = 0, raf = 0;
 
   api.ready = true;
-  api.done = function () { try { sessionStorage.setItem("intro3d:s", "1"); } catch (e) {} };
+  api.done = function () { try { localStorage.setItem("intro3d:v2", "1"); } catch (e) {} };
 
   var hasWebGL = (function () {
     try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }
@@ -198,8 +198,12 @@
 
   if (window.THREE.GLTFLoader) {
     var loader = new THREE.GLTFLoader();
-    loader.load("assets/intro/character.glb", function (g) { try { dressFigure(g); } catch (e) { window.__i2err = String((e && e.stack) || e).slice(0, 400); } },
-      undefined, function (e) { window.__i2err = "load:" + String(e).slice(0, 200); });
+    if (window.MeshoptDecoder && loader.setMeshoptDecoder) {
+      try { loader.setMeshoptDecoder(window.MeshoptDecoder); } catch (e) {}
+    }
+    loader.load("assets/intro/character-opt.glb", function (g) { try { dressFigure(g); } catch (e) { window.__i2err = String((e && e.stack) || e).slice(0, 400); } },
+      function (ev) { if (window.__i2bytes && ev && ev.total) window.__i2bytes(607784 + 103311 + 25217 + 24000 + ev.loaded, 680552); },
+      function (e) { window.__i2err = "load:" + String(e).slice(0, 200); });
   }
 
   /* ---------- scene 3/4: the stack, a live-looking chart, the product ---------- */
@@ -296,12 +300,12 @@
   chart.userData.inAt = 4.35; chart.userData.outAt = 6.05; panels.push(chart);
   var product = makePanel(
     labelTexture(["DA.HEMA INTELLIGENCE", "self-hosted analytics platform"], 1024, 256, "rgba(120,235,255,0.75)"),
-    3.5, 0.88, 0.0, 2.35, -1.9, 0.0
+    3.5, 0.88, 0.0, 2.86, -1.9, 0.0
   );
   product.userData.inAt = 6.45; product.userData.outAt = 8.45; panels.push(product);
   var product2 = makePanel(
     labelTexture(["FastAPI  \u00b7  SQL  \u00b7  BI layer", "built and operated by Ibrahim"], 1024, 256, "rgba(120,235,255,0.5)"),
-    2.7, 0.68, 0.0, 1.55, -1.9, 0.0
+    2.7, 0.68, 0.0, 2.16, -1.9, 0.0
   );
   product2.userData.inAt = 6.95; product2.userData.outAt = 8.45; panels.push(product2);
 
@@ -434,6 +438,11 @@
 
     syncCaptions(t);
     renderer.render(scene, camera);
+    if (!api.painted) {
+      api.painted = true;
+      var st = document.getElementById("i2-static");
+      if (st) { st.style.transition = "opacity .5s ease"; st.style.opacity = "0"; setTimeout(function () { if (st.parentNode) st.parentNode.removeChild(st); }, 560); }
+    }
   }
 
   // portrait screens have a much narrower field, so the floating cards tuck inward
