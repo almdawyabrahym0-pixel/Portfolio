@@ -50,16 +50,16 @@
 
   /* ---------- lights ---------- */
   scene.add(new THREE.HemisphereLight(0x22344f, 0x04060b, 0.55));
-  var key = new THREE.SpotLight(0xcfeaff, 3.4, 26, 0.72, 0.55, 1.4);
+  var key = new THREE.SpotLight(0xcfeaff, 1.15, 26, 0.72, 0.55, 1.4);
   key.position.set(1.6, 7.2, 3.2);
   key.target.position.set(0, 1.1, 0);
   scene.add(key); scene.add(key.target);
-  var rim = new THREE.PointLight(0x2fd8ff, 2.6, 22, 2);
-  rim.position.set(-2.4, 2.4, -2.6); scene.add(rim);
+  var rim = new THREE.PointLight(0x54e2ff, 5.2, 20, 2);
+  rim.position.set(2.2, 2.1, -2.4); scene.add(rim);
   var fill = new THREE.PointLight(0x14314f, 1.6, 20, 2);
   fill.position.set(3.4, 1.4, 2.2); scene.add(fill);
-  var back = new THREE.SpotLight(0x9fe8ff, 3.2, 18, 0.9, 0.8, 1.2);
-  back.position.set(-1.2, 4.6, -4.4);
+  var back = new THREE.SpotLight(0xbfeeff, 7.0, 20, 0.95, 0.9, 1.1);
+  back.position.set(-1.1, 4.2, -3.6);
   back.target.position.set(0, 1.2, 0);
   scene.add(back); scene.add(back.target);
 
@@ -145,9 +145,13 @@
         mats.forEach(function (mm) {
           if (!mm) return;
           mm.vertexColors = false;
-          mm.metalness = 0.3; mm.roughness = 0.66;
-          if (mm.color) mm.color.setHex(0x0b141d);
-          if (mm.emissive) { mm.emissive.setHex(0x061019); mm.emissiveIntensity = 0.18; }
+          mm.map = null; mm.normalMap = null; mm.roughnessMap = null; mm.metalnessMap = null;
+          mm.aoMap = null; mm.emissiveMap = null; mm.alphaMap = null;
+          mm.metalness = 0.0; mm.roughness = 1.0;
+          if ('specularIntensity' in mm) mm.specularIntensity = 0.15;
+          if ('clearcoat' in mm) mm.clearcoat = 0;
+          if (mm.color) mm.color.setHex(0x05080c);
+          if (mm.emissive) { mm.emissive.setHex(0x000000); mm.emissiveIntensity = 0; }
           mm.needsUpdate = true;
         });
       }
@@ -158,7 +162,7 @@
     scene.updateMatrixWorld(true);
     var b = boneBounds();
     if (b) {
-      var k = 1.86 / b.h;
+      var k = 1.74 / b.h;
       obj.scale.multiplyScalar(k);
       scene.updateMatrixWorld(true);
       b = boneBounds();
@@ -188,8 +192,8 @@
   var KEYS = [
     { t: 0.0,  p: [0.0, 1.30, 15.4], l: [0.0, 1.25, 0.0] },
     { t: 2.6,  p: [2.6, 2.15, 9.4],  l: [0.0, 1.45, 0.0] },
-    { t: 4.9,  p: [0.7, 1.60, 5.1],  l: [0.0, 1.55, 0.0] },
-    { t: 6.9,  p: [-1.55, 1.95, 3.85], l: [0.0, 1.50, 0.0] },
+    { t: 4.9,  p: [0.9, 1.75, 6.4],  l: [0.0, 1.25, 0.0] },
+    { t: 6.9,  p: [-2.05, 2.05, 5.5], l: [0.0, 1.15, 0.0] },
     { t: 8.9,  p: [0.0, 3.05, 9.2],  l: [0.0, 2.15, 0.0] },
     { t: 11.4, p: [0.0, 2.95, 9.9],  l: [0.0, 2.10, 0.0] }
   ];
@@ -266,8 +270,9 @@
     // the figure steps back into the pool of light as the name takes the frame
     figure.position.y = -1.15 * endFade;
     figure.scale.setScalar(1 - 0.26 * endFade);
-    key.intensity = (0.6 + 2.6 * spot) * (1 - 0.62 * endFade);
-    rim.intensity = (1.0 + 2.0 * Math.min(1, Math.max(0, (t - 5.2) / 2.0))) * (1 - 0.4 * endFade);
+    key.intensity = (0.5 + 0.9 * spot) * (1 - 0.62 * endFade);
+    rim.intensity = (2.4 + 4.0 * Math.min(1, Math.max(0, (t - 5.2) / 2.0))) * (1 - 0.35 * endFade);
+    back.intensity = 4.5 + 3.5 * Math.min(1, Math.max(0, (t - 3.6) / 1.8));
 
     syncCaptions(t);
     renderer.render(scene, camera);
