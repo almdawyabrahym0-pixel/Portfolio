@@ -83,6 +83,17 @@
   var pMat = new THREE.PointsMaterial({ color: 0x9fe6ff, size: 0.055, sizeAttenuation: true, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending });
   var points = new THREE.Points(pGeo, pMat); data.add(points);
 
+  var scan = new THREE.Mesh(
+    new THREE.PlaneGeometry(64, 0.09),
+    new THREE.MeshBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })
+  );
+  scan.rotation.x = -Math.PI / 2; scan.position.y = 0.03; data.add(scan);
+  var scan2 = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.09, 64),
+    new THREE.MeshBasicMaterial({ color: 0x6ad4ff, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false })
+  );
+  scan2.rotation.x = -Math.PI / 2; scan2.position.y = 0.03; data.add(scan2);
+
   var cols = new THREE.Group(); data.add(cols);
   var colCount = lowPower ? 14 : 30;
   for (var c = 0; c < colCount; c++) {
@@ -325,12 +336,22 @@
 
   /* ---------- captions + final panel ---------- */
   var PHASES = [
-    { from: 1.45, to: 3.85, el: caps[0] },
-    { from: 4.05, to: 6.15, el: caps[1] },
-    { from: 6.45, to: 8.45, el: caps[2] }
+    { from: 0.55, to: 3.05, el: caps[0] },
+    { from: 3.35, to: 5.95, el: caps[1] },
+    { from: 6.25, to: 8.35, el: caps[2] }
   ];
   var shown = [false, false, false];
+  var countEl = document.getElementById("i2-count");
+  var countPct = countEl ? countEl.querySelector("i") : null;
+  var countIdx = countEl ? countEl.querySelector("b") : null;
+  function syncCounter(t) {
+    if (!countPct) return;
+    countPct.textContent = Math.round(Math.min(1, t / DUR) * 100) + "%";
+    var scene = t < 3.2 ? "01" : t < 6.1 ? "02" : t < 8.5 ? "03" : t < 10.1 ? "04" : "05";
+    if (countIdx.textContent !== scene) countIdx.textContent = scene;
+  }
   function syncCaptions(t) {
+    syncCounter(t);
     for (var i = 0; i < PHASES.length; i++) {
       var ph = PHASES[i], on = t >= ph.from && t <= ph.to;
       if (on !== shown[i] && ph.el) { ph.el.classList.toggle("on", on); shown[i] = on; }
@@ -359,6 +380,10 @@
     var p = Math.min(1, elapsed / DUR);
     if (bar) bar.style.width = (p * 100).toFixed(2) + "%";
 
+    scan.position.z = -30 + ((t * 9) % 60);
+    scan.material.opacity = 0.6 * Math.max(0, 1 - t / 3.6);
+    scan2.position.x = -30 + ((t * 6.5) % 60);
+    scan2.material.opacity = 0.34 * Math.max(0, 1 - t / 3.6);
     data.rotation.y += dt * 0.028;
     points.rotation.y -= dt * 0.012;
     for (var i = 0; i < cols.children.length; i++) {
@@ -370,9 +395,9 @@
 
     var near = 1 - Math.min(1, Math.max(0, (t - 3.0) / 2.2));
     grid.material.opacity = (0.12 + 0.38 * near) * (1 - 0.7 * Math.min(1, Math.max(0, (t - 8.3) / 1.5)));
-    pMat.opacity = 0.28 + 0.55 * near;
+    pMat.opacity = 0.42 + 0.42 * near;
 
-    var spot = Math.min(1, Math.max(0, (t - 2.9) / 2.0));
+    var spot = Math.min(1, Math.max(0, (t - 0.55) / 1.5));
     cone.material.opacity = 0.038 * spot;
     pool.material.opacity = 0.16 * spot;
     ring.material.opacity = (0.32 * spot) * (0.72 + 0.28 * Math.sin(elapsed * 2.1));
@@ -390,7 +415,7 @@
       pn.visible = pn.material.opacity > 0.004;
     }
     // scene 1 is the system alone: the figure only exists once the beam finds it
-    var reveal = Math.min(1, Math.max(0, (t - 2.05) / 0.9));
+    var reveal = Math.min(1, Math.max(0, (t - 1.35) / 0.9));
     reveal = reveal * reveal * (3 - 2 * reveal);
     for (var fm = 0; fm < figMats.length; fm++) {
       figMats[fm].opacity = reveal;

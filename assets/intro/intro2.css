@@ -68,3 +68,11 @@ html[data-intro2="on"],html[data-intro2="on"] body{overflow:hidden!important;hei
 @media (prefers-reduced-motion:reduce){
   .i2-cap,#i2-final,#i2-final .i2-mark,#i2-final .i2-cta{transition:none!important}
 }
+
+/* scene counter: proves the intro is alive from the first frame */
+#i2-count{position:fixed;left:clamp(18px,3.4vw,56px);top:clamp(18px,3.4vw,44px);z-index:3;
+  display:flex;align-items:baseline;gap:8px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:12px;letter-spacing:.22em;color:#7fc6e8;opacity:.9;pointer-events:none}
+#i2-count b{font-size:14px;color:#dcecff;font-weight:700}
+#i2-count span{opacity:.6}
+#i2-count i{font-style:normal;color:#63e3ff;font-variant-numeric:tabular-nums;min-width:3.4em;text-align:right}
