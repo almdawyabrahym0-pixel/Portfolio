@@ -28,7 +28,7 @@
 <link rel="preload" as="image" href="profile-photo.jpeg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
-(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme')||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');d.setAttribute('data-theme',t);var l=localStorage.getItem('lang');if(l==='ar'){d.setAttribute('lang','ar');d.setAttribute('dir','rtl');}}catch(e){}})();
+(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme')||'dark';d.setAttribute('data-theme',t);var l=localStorage.getItem('lang');if(l==='ar'){d.setAttribute('lang','ar');d.setAttribute('dir','rtl');}}catch(e){}})();
 </script>
 <style>
 :root{
@@ -144,6 +144,41 @@ html[dir="rtl"] .eyebrow{letter-spacing:0}
 .hero-meta{display:flex; flex-wrap:wrap; gap:18px; margin-top:28px; font-size:.82rem; color:var(--muted)}
 .hero-meta span{display:inline-flex; align-items:center; gap:7px}
 .hero-meta svg{width:14px; height:14px; color:var(--accent-ink); flex:none}
+/* hero: premium pass */
+.hero{position:relative; overflow:hidden}
+.hero::before{
+  content:""; position:absolute; inset:-20% -10% auto -10%; height:120%; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(46% 44% at 78% 34%, rgba(56,196,255,.16), transparent 70%),
+    radial-gradient(40% 38% at 12% 18%, rgba(120,120,255,.10), transparent 72%);
+  opacity:.9;
+}
+.hero-grid{position:relative; z-index:1}
+.hero h1{font-size:clamp(2.3rem,5vw,3.7rem); letter-spacing:-.032em; margin:12px 0 0}
+.hero .lead{color:color-mix(in srgb, var(--text) 78%, transparent)}
+.hero-proof{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+.hero-proof>span{
+  display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px;
+  border:1px solid var(--border); background:color-mix(in srgb, var(--surface) 70%, transparent);
+  font-size:.76rem; font-weight:600; color:var(--muted); letter-spacing:.01em;
+}
+.hero-proof>span>b{color:var(--text); font-weight:700}
+.hero-proof>span>i{width:6px; height:6px; border-radius:50%; background:#38c4ff; box-shadow:0 0 10px #38c4ff; flex:none}
+.btn-ghost{border-color:color-mix(in srgb, var(--border-strong) 80%, transparent); color:var(--text)}
+.btn-ghost:hover{border-color:#38c4ff; color:var(--text); box-shadow:0 0 0 3px rgba(56,196,255,.10)}
+.btn-primary{box-shadow:0 12px 26px -16px rgba(225,29,72,.85)}
+/* portrait: holographic frame, CSS only */
+.portrait::before{
+  content:""; position:absolute; inset:-14px -14px -10px -14px; border-radius:26px; pointer-events:none;
+  background:linear-gradient(140deg, rgba(56,196,255,.34), rgba(56,196,255,0) 42%, rgba(140,120,255,.22));
+  -webkit-mask:linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+  -webkit-mask-composite:xor; mask-composite:exclude; padding:1px;
+}
+.portrait::after{
+  content:""; position:absolute; inset:auto 0 -26px 0; height:60px; border-radius:50%;
+  background:radial-gradient(50% 60% at 50% 0%, rgba(56,196,255,.22), transparent 72%); pointer-events:none;
+}
+.portrait img{box-shadow:0 26px 60px -34px rgba(0,0,0,.9), 0 0 0 1px rgba(56,196,255,.10) inset}
 .portrait{position:relative}
 .portrait img{
   width:100%; height:auto; aspect-ratio:4/5; max-height:460px; object-fit:cover; object-position:center 18%;
@@ -485,7 +520,7 @@ html.lb-open{overflow:hidden}
 }
 </script>
 <style>
-html,body{background:#050a12;color:#eaf3ff}
+html,body{background:var(--bg,#050a12);color:var(--text,#eaf3ff)}
 #i2-static{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw;background:radial-gradient(120% 90% at 50% 42%,#0a1626 0%,#050a12 62%,#03060c 100%);color:#eaf3ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #i2-static .i2-s-eyebrow{font:600 10px/1 system-ui,sans-serif;letter-spacing:.42em;color:#7cc9e6}
 #i2-static .i2-s-name{margin-top:18px;font:800 clamp(26px,5.6vw,60px)/1 system-ui,sans-serif;letter-spacing:-.02em;color:#f2f7ff}
@@ -652,6 +687,11 @@ html[data-intro2]{overflow:hidden}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a href="#contact" class="btn btn-ghost" data-en="Get in touch" data-ar="تواصل معي">Get in touch</a>
+      </div>
+      <div class="hero-proof">
+        <span><i></i><b>10</b>&nbsp;<span data-en="public projects" data-ar="مشاريع منشورة">public projects</span></span>
+        <span><i></i><span data-en="DA.HEMA Intelligence — a live product" data-ar="DA.HEMA Intelligence — منتج شغال">DA.HEMA Intelligence — a live product</span></span>
+        <span><i></i><span>Python · SQL Server · Power BI · Excel</span></span>
       </div>
       <div class="hero-meta">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-en="Tanta, Egypt" data-ar="طنطا، مصر">Tanta, Egypt</span></span>
@@ -1312,7 +1352,7 @@ html[data-intro2]{overflow:hidden}
   try {
     var savedTheme = localStorage.getItem('theme');
     if (savedTheme) setTheme(savedTheme);
-    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) setTheme('light');
+    else setTheme('dark');
   } catch (e) {}
   themeBtn.addEventListener('click', function () {
     setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');

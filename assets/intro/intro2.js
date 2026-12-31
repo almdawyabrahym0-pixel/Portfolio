@@ -318,9 +318,9 @@
     { t: 2.0,  p: [1.0, 1.70, 12.2], l: [0.0, 1.35, 0.0] },
     { t: 3.9,  p: [1.7, 1.90, 9.0],  l: [0.0, 1.30, 0.0] },
     { t: 6.3,  p: [0.0, 2.05, 9.4],  l: [0.0, 1.45, 0.0] },
-    { t: 8.7,  p: [0.0, 2.60, 10.2], l: [0.0, 1.95, 0.0] },
-    { t: 11.2, p: [0.0, 3.00, 10.6], l: [0.0, 2.10, 0.0] },
-    { t: 13.2, p: [0.0, 2.95, 10.8], l: [0.0, 2.05, 0.0] }
+    { t: 8.7,  p: [0.0, 2.40, 9.5],  l: [0.0, 1.80, 0.0] },
+    { t: 11.2, p: [0.0, 2.70, 9.8],  l: [0.0, 1.92, 0.0] },
+    { t: 13.2, p: [0.0, 2.66, 9.9],  l: [0.0, 1.88, 0.0] }
   ];
   function smooth(x) { return x * x * (3 - 2 * x); }
   function lerp(a, b, k) { return a + (b - a) * k; }
@@ -347,7 +347,7 @@
     { from: 3.35, to: 5.95, el: caps[1] },
     { from: 6.25, to: 8.35, el: caps[2] }
   ];
-  var shown = [false, false, false], finalOn = false, finalMarked = false;
+  var shown = [false, false, false], finalOn = false, finalMarked = false, finalDone = false;
   var countEl = document.getElementById("i2-count");
   var countPct = countEl ? countEl.querySelector("i") : null;
   var countIdx = countEl ? countEl.querySelector("b") : null;
@@ -374,6 +374,7 @@
     }
     if (t >= 8.75 && !finalOn) { finalOn = true; final.classList.add("on"); }
     if (t >= 10.1 && !finalMarked) { finalMarked = true; final.classList.add("marked"); }
+    if (t >= DUR - 0.06 && !finalDone) { finalDone = true; final.classList.add("done"); }
   }
 
   /* ---------- loop ---------- */
@@ -446,11 +447,11 @@
     var fieldDim = 1 - 0.7 * Math.min(1, Math.max(0, (t - 8.3) / 1.5));
     pMat.opacity = (0.28 + 0.55 * near) * fieldDim;
     // the figure steps back into the pool of light as the name takes the frame
-    figure.position.y = -1.15 * endFade;
-    figure.scale.setScalar(1 - 0.26 * endFade);
+    figure.position.y = -0.85 * endFade;
+    figure.scale.setScalar(1.18 - 0.22 * endFade);
     key.intensity = (0.22 + 1.1 * spot) * (1 - 0.62 * endFade);
     rim.intensity = (2.4 + 4.0 * Math.min(1, Math.max(0, (t - 5.2) / 2.0))) * (1 - 0.35 * endFade);
-    back.intensity = 4.5 + 3.5 * Math.min(1, Math.max(0, (t - 3.6) / 1.8));
+    back.intensity = 5.8 + 3.8 * Math.min(1, Math.max(0, (t - 3.6) / 1.8));
 
     syncCaptions(t);
     renderer.render(scene, camera);
@@ -523,7 +524,8 @@
   if (again) again.addEventListener("click", function (e) {
     e.preventDefault();
     elapsed = 0; last = 0; startAt = performance.now(); pausedTotal = 0;
-    final.classList.remove("on"); final.classList.remove("marked");
+    final.classList.remove("on"); final.classList.remove("marked"); final.classList.remove("done");
+    finalDone = false;
     shown = [];
     for (var i = 0; i < PHASES.length; i++) if (PHASES[i].el) PHASES[i].el.classList.remove("on");
     if (skipBtn) skipBtn.classList.remove("gone");
