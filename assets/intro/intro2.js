@@ -35,9 +35,9 @@
   var THREE = window.THREE;
   var renderer, scene, camera, clock;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !lowPower, alpha: false, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: lowPower ? "low-power" : "high-performance" });
   } catch (e) { bail(); return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.3 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   if (renderer.outputEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -69,7 +69,7 @@
   grid.material.transparent = true; grid.material.opacity = 0.5; grid.position.y = 0;
   data.add(grid);
 
-  var N = lowPower ? 900 : 2400;
+  var N = lowPower ? 700 : 1900;
   var pos = new Float32Array(N * 3), seed = new Float32Array(N);
   for (var i = 0; i < N; i++) {
     var r = 4 + Math.pow(Math.random(), 0.6) * 26, a = Math.random() * Math.PI * 2;
@@ -95,7 +95,7 @@
   scan2.rotation.x = -Math.PI / 2; scan2.position.y = 0.03; data.add(scan2);
 
   var cols = new THREE.Group(); data.add(cols);
-  var colCount = lowPower ? 14 : 30;
+  var colCount = lowPower ? 10 : 26;
   for (var c = 0; c < colCount; c++) {
     var h = 1.2 + Math.random() * 6.5;
     var g = new THREE.BoxGeometry(0.045, h, 0.045);
@@ -344,7 +344,7 @@
     { from: 3.35, to: 5.95, el: caps[1] },
     { from: 6.25, to: 8.35, el: caps[2] }
   ];
-  var shown = [false, false, false];
+  var shown = [false, false, false], finalOn = false, finalMarked = false;
   var countEl = document.getElementById("i2-count");
   var countPct = countEl ? countEl.querySelector("i") : null;
   var countIdx = countEl ? countEl.querySelector("b") : null;
@@ -355,17 +355,16 @@
     if (countIdx.textContent !== scene) countIdx.textContent = scene;
   }
   function syncCaptions(t) {
-    syncCounter(t);
     for (var i = 0; i < PHASES.length; i++) {
       var ph = PHASES[i], on = t >= ph.from && t <= ph.to;
       if (on !== shown[i] && ph.el) { ph.el.classList.toggle("on", on); shown[i] = on; }
     }
-    if (t >= 8.75 && !final.classList.contains("on")) final.classList.add("on");
-    if (t >= 10.1 && !final.classList.contains("marked")) final.classList.add("marked");
+    if (t >= 8.75 && !finalOn) { finalOn = true; final.classList.add("on"); }
+    if (t >= 10.1 && !finalMarked) { finalMarked = true; final.classList.add("marked"); }
   }
 
   /* ---------- loop ---------- */
-  var elapsed = 0, last = 0, startAt = 0, pausedTotal = 0, hiddenAt = 0;
+  var elapsed = 0, last = 0, startAt = 0, pausedTotal = 0, hiddenAt = 0, lastDom = 0;
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) hiddenAt = performance.now();
     else if (hiddenAt) { pausedTotal += performance.now() - hiddenAt; hiddenAt = 0; }
@@ -374,7 +373,7 @@
     if (!running) return;
     raf = requestAnimationFrame(frame);
     if (!last) last = now;
-    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var dt = Math.min(1 / 30, (now - last) / 1000); last = now;
     // wall-clock timeline: the choreography keeps its real length on slow devices too
     elapsed = (now - startAt - pausedTotal) / 1000;
     if (finished) elapsed = DUR;
@@ -382,7 +381,11 @@
 
     cameraAt(t);
     var p = Math.min(1, elapsed / DUR);
-    if (bar) bar.style.width = (p * 100).toFixed(2) + "%";
+    if (now - lastDom > 160) {
+      lastDom = now;
+      if (bar) bar.style.width = (p * 100).toFixed(1) + "%";
+      syncCounter(t);
+    }
 
     scan.position.z = -30 + ((t * 9) % 60);
     scan.material.opacity = 0.6 * Math.max(0, 1 - t / 3.6);

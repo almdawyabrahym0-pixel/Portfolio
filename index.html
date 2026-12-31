@@ -528,7 +528,7 @@ html[data-intro2]{overflow:hidden}
       '<div class="i2-s-name">IBRAHIM AL-MAADAWI</div>',
       '<div class="i2-s-role">DATA ANALYST &amp; TECHNOLOGY BUILDER</div>',
       '<div class="i2-s-tag">TURN DATA INTO DECISIONS.</div>',
-      '<img class="i2-s-mark" src="assets/logo-dahema-white.png" alt="DA.HEMA" width="336" height="84">',
+      '<img class="i2-s-mark" src="assets/intro/mark-dahema.png" alt="DA.HEMA" width="176" height="44">',
       '<button class="i2-cta" id="i2-enter-static" type="button"><span>Enter Portfolio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>',
       '<div class="i2-s-note" id="i2-note"></div>',
     '</div>',
@@ -544,7 +544,7 @@ html[data-intro2]{overflow:hidden}
       '<p class="i2-role">DATA ANALYST &amp; TECHNOLOGY BUILDER</p>',
       '<p class="i2-tag">TURN DATA INTO DECISIONS.</p>',
       '<p class="i2-sec">Business Intelligence | Data Analytics | Technology | Business Strategy</p>',
-      '<img class="i2-mark" src="assets/logo-dahema-white.png" alt="DA.HEMA" width="336" height="84">',
+      '<span class="i2-mark" aria-label="DA.HEMA">DA.HEMA</span>',
       '<button class="i2-cta" id="i2-enter" type="button"><span>Enter Portfolio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>',
       '<button class="i2-again" id="i2-again" type="button">Replay</button>',
     '</div>',
@@ -563,9 +563,11 @@ html[data-intro2]{overflow:hidden}
   document.getElementById("i2-enter").addEventListener("click", leave);
   document.getElementById("i2-again").addEventListener("click", function () { location.reload(); });
 
-  if (slow) {
+  var coarse = false;
+  try { coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); } catch (e) {}
+  var weak = coarse && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4);
+  if (slow || weak) {
     host.classList.add("i2-light");
-    document.getElementById("i2-note").textContent = ar ? "\u0646\u0633\u062e\u0629 \u062e\u0641\u064a\u0641\u0629 \u0644\u0623\u0646 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0637\u064a\u0621" : "Light version - slow connection";
     return;
   }
   // if the 3D has not put a frame on screen in 2.5s, the static intro simply stays

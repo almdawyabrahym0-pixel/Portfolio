@@ -6,12 +6,12 @@ html[data-intro2="on"],html[data-intro2="on"] body{overflow:hidden!important;hei
   font-family:var(--font-body,system-ui,-apple-system,'Segoe UI',sans-serif);
   -webkit-font-smoothing:antialiased;overflow:hidden}
 #i2-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#i2-grain{position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+#i2-grain{position:absolute;inset:0;pointer-events:none;opacity:.04;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.55'/></svg>")}
 #i2-vig{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 46%,transparent 38%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.86) 100%)}
 #i2-bar{position:absolute;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#1b6d8a,#6fe4ff);
-  box-shadow:0 0 18px rgba(80,220,255,.7);transition:width .2s linear}
+  box-shadow:0 0 18px rgba(80,220,255,.7);will-change:width}
 
 .i2-cap{position:absolute;left:max(28px,5vw);bottom:clamp(84px,13vh,140px);z-index:3;pointer-events:none;
   opacity:0;visibility:hidden;transform:translateY(14px);
@@ -33,9 +33,9 @@ html[data-intro2="on"],html[data-intro2="on"] body{overflow:hidden!important;hei
 #i2-final .i2-role{margin:16px 0 0;font:600 clamp(11px,1.5vw,15px)/1.4 var(--font-body,sans-serif);letter-spacing:.26em;color:#a9bdd6}
 #i2-final .i2-tag{margin:18px 0 0;font:400 clamp(12px,1.5vw,16px)/1.5 var(--font-body,sans-serif);color:#8fa2ba}
 #i2-final .i2-sec{margin:9px 0 0;font:400 12px/1.5 var(--font-body,sans-serif);letter-spacing:.06em;color:#5f728c}
-#i2-final .i2-mark{margin:30px 0 0;height:44px;width:auto;opacity:0;transition:opacity .7s ease;
-  image-rendering:auto;backface-visibility:hidden}
-#i2-final.marked .i2-mark{opacity:.96}
+#i2-final .i2-mark{margin:30px 0 0;display:block;font-family:var(--font-display,'Outfit',system-ui,sans-serif);
+  font-weight:800;font-size:clamp(26px,3.1vw,38px);line-height:1;letter-spacing:.14em;
+  color:#eef7ff;text-shadow:0 0 26px rgba(120,220,255,.28);opacity:.96}
 #i2-final .i2-cta{margin:26px 0 0;display:inline-flex;align-items:center;gap:10px;cursor:pointer;
   padding:14px 26px;border-radius:999px;border:1px solid rgba(120,220,255,.45);
   background:linear-gradient(180deg,rgba(20,40,64,.9),rgba(9,18,32,.9));color:#eaf6ff;
@@ -53,7 +53,7 @@ html[data-intro2="on"],html[data-intro2="on"] body{overflow:hidden!important;hei
   display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
   border:1px solid rgba(130,190,240,.28);background:rgba(8,16,28,.6);color:#c3d5ea;
   font:600 11px/1 var(--font-body,sans-serif);letter-spacing:.16em;text-transform:uppercase;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s,color .2s,opacity .3s}
+  transition:border-color .2s,color .2s,opacity .3s}
 #i2-skip:hover{border-color:rgba(140,235,255,.8);color:#eaf7ff}
 #i2-skip svg{width:10px;height:10px;opacity:.7}
 #i2-skip.gone{opacity:0;pointer-events:none}
