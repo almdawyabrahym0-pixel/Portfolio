@@ -484,20 +484,13 @@ html.lb-open{overflow:hidden}
   }
 }
 </script>
-<link rel="stylesheet" href="assets/intro/intro.css">
+<link rel="stylesheet" href="assets/intro/intro2.css">
 <script>
-/* Cinematic intro bootstrap: decide whether this visit plays, put the curtain up before the
-   first paint, and tear everything down if the 3D scene never arrives. */
+/* Intro 2.0 bootstrap: decide whether this visit plays, build the stage before first paint,
+   and hand the page back if the 3D never starts. Content is never blocked by this. */
 (function () {
-  var KEY = "intro3d:s", root = document.documentElement, q = null, ar = root.getAttribute("lang") === "ar";
-  var api = { key: KEY, ready: false, skipRequested: false, curtain: null, skip: null, replay: null };
-  api.done = function () { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} };
-  api.hardAbort = function () {
-    api.done();
-    [api.curtain, api.skip].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
-  };
-  window.__intro3d = api;
-
+  var KEY = "intro3d:s", root = document.documentElement, ar = root.getAttribute("lang") === "ar", q = null;
+  window.__intro2 = window.__intro2 || {};
   try { q = new URLSearchParams(location.search).get("intro"); } catch (e) {}
   if (q === "0") return;
   var reduced = false;
@@ -507,26 +500,41 @@ html.lb-open{overflow:hidden}
   try { seen = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
   if (seen && q !== "1") return;
 
-  root.setAttribute("data-intro3d", "on");
-  var curtain = document.createElement("div");
-  curtain.id = "intro3d-curtain";
-  curtain.setAttribute("aria-hidden", "true");
-  var skip = document.createElement("button");
-  skip.id = "intro3d-skip";
-  skip.type = "button";
-  skip.setAttribute("aria-label", ar ? "\u062a\u062e\u0637\u064a \u0627\u0644\u0645\u0642\u062f\u0645\u0629" : "Skip intro");
-  skip.innerHTML = "<span>" + (ar ? "\u062a\u062e\u0637\u064a" : "Skip") + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  root.appendChild(curtain);
-  root.appendChild(skip);
-  api.curtain = curtain;
-  api.skip = skip;
-  skip.addEventListener("click", function () { if (api.onSkip) api.onSkip(); else api.skipRequested = true; });
-  window.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (api.onSkip) api.onSkip(); else api.skipRequested = true; } });
-  setTimeout(function () { if (!api.ready) api.hardAbort(); }, 6000);
+  root.setAttribute("data-intro2", "on");
+  var host = document.createElement("div");
+  host.id = "i2-root";
+  host.setAttribute("role", "dialog");
+  host.setAttribute("aria-label", ar ? "\u0645\u0642\u062f\u0645\u0629 \u0627\u0644\u0645\u0648\u0642\u0639" : "Site intro");
+  host.innerHTML = [
+    '<canvas id="i2-canvas"></canvas>',
+    '<div id="i2-vig"></div><div id="i2-grain"></div><div id="i2-bar"></div>',
+    '<div class="i2-cap"><span class="i2-k">01 / DATA</span><span class="i2-t">Rows, gaps, noise.</span><span class="i2-s">Every project starts as a messy sheet nobody trusts.</span></div>',
+    '<div class="i2-cap"><span class="i2-k">02 / INTELLIGENCE</span><span class="i2-t">Models that answer a question.</span><span class="i2-s">SQL, Python and Power BI turned into something a business can act on.</span></div>',
+    '<div class="i2-cap"><span class="i2-k">03 / BUILDER</span><span class="i2-t">Products, not just reports.</span><span class="i2-s">Dashboards, decision tools and one self-hosted analytics platform.</span></div>',
+    '<div id="i2-final">',
+      '<div class="i2-eyebrow">DA.HEMA</div>',
+      '<h1 class="i2-name">IBRAHIM AL-MAADAWI</h1>',
+      '<p class="i2-role">DATA ANALYST &amp; TECHNOLOGY BUILDER</p>',
+      '<p class="i2-tag">TURN DATA INTO DECISIONS.</p>',
+      '<p class="i2-sec">Business Intelligence | Data Analytics | Technology | Business Strategy</p>',
+      '<img class="i2-mark" src="assets/logo-dahema-white.png" alt="DA.HEMA" width="336" height="84">',
+      '<button class="i2-cta" id="i2-enter" type="button"><span>Enter Portfolio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>',
+      '<button class="i2-again" id="i2-again" type="button">Replay</button>',
+    '</div>',
+    '<button id="i2-skip" type="button" aria-label="' + (ar ? "\u062a\u062e\u0637\u064a \u0627\u0644\u0645\u0642\u062f\u0645\u0629" : "Skip intro") + '"><span>' + (ar ? "\u062a\u062e\u0637\u064a" : "Skip") + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+  ].join("");
+  root.appendChild(host);
+  setTimeout(function () {
+    if (!window.__intro2 || !window.__intro2.ready) {
+      try { root.removeAttribute("data-intro2"); } catch (e) {}
+      if (host.parentNode) host.parentNode.removeChild(host);
+    }
+  }, 7000);
 })();
 </script>
 <script src="assets/intro/three.min.js" defer></script>
-<script src="assets/intro/intro3d.js" defer></script>
+<script src="assets/intro/GLTFLoader.js" defer></script>
+<script src="assets/intro/intro2.js" defer></script>
 
 </head>
 <body>
