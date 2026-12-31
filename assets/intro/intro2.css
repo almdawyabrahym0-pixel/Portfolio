@@ -44,7 +44,7 @@ html[data-intro2="on"],html[data-intro2="on"] body{overflow:hidden!important;hei
 #i2-final.marked .i2-cta{opacity:1;transform:none;transition-delay:.25s}
 #i2-final .i2-cta:hover{border-color:rgba(140,240,255,.9);transform:translateY(-1px)}
 #i2-final .i2-cta svg{width:13px;height:13px}
-#i2-final .i2-again{margin-top:16px;background:none;border:0;cursor:pointer;color:#7f92aa;
+#i2-final .i2-again{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,4vh);margin:0;background:none;border:0;cursor:pointer;color:#7f92aa;
   font:500 11px/1 var(--font-body,sans-serif);letter-spacing:.22em;text-transform:uppercase;padding:8px}
 #i2-final .i2-again:hover{color:#bfe6ff}
 

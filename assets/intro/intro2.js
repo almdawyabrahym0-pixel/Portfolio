@@ -144,9 +144,10 @@
         var mats = Array.isArray(o.material) ? o.material : [o.material];
         mats.forEach(function (mm) {
           if (!mm) return;
-          mm.metalness = 0.35; mm.roughness = 0.62; mm.vertexColors = false;
-          if (mm.color) mm.color.setHex(0x101a26);
-          if (mm.emissive) { mm.emissive.setHex(0x0a1c2a); mm.emissiveIntensity = 0.3; }
+          mm.vertexColors = false;
+          mm.metalness = 0.3; mm.roughness = 0.66;
+          if (mm.color) mm.color.setHex(0x0b141d);
+          if (mm.emissive) { mm.emissive.setHex(0x061019); mm.emissiveIntensity = 0.18; }
           mm.needsUpdate = true;
         });
       }
@@ -263,9 +264,9 @@
     ring.material.opacity = (0.32 * spot) * (0.72 + 0.28 * Math.sin(elapsed * 2.1));
     var endFade = Math.min(1, Math.max(0, (t - 7.6) / 2.2));
     // the figure steps back into the pool of light as the name takes the frame
-    figure.position.y = -0.62 * endFade;
-    figure.scale.setScalar(1 - 0.16 * endFade);
-    key.intensity = (0.6 + 3.0 * spot) * (1 - 0.55 * endFade);
+    figure.position.y = -1.15 * endFade;
+    figure.scale.setScalar(1 - 0.26 * endFade);
+    key.intensity = (0.6 + 2.6 * spot) * (1 - 0.62 * endFade);
     rim.intensity = (1.0 + 2.0 * Math.min(1, Math.max(0, (t - 5.2) / 2.0))) * (1 - 0.4 * endFade);
 
     syncCaptions(t);
