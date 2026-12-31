@@ -198,6 +198,47 @@ html[dir="rtl"] .eyebrow{letter-spacing:0}
   .portrait img{aspect-ratio:1/1; object-position:center 12%}
 }
 
+/* DA.HEMA product section: orange accent only, page stays navy/cyan */
+#featured .eyebrow{color:#ff9a4d}
+#featured .featured-panel{border-color:rgba(255,122,26,.26);
+  box-shadow:0 50px 110px -70px rgba(255,122,26,.55), inset 0 1px 0 rgba(255,255,255,.04)}
+#featured .featured-stats b{color:#ff8f3d}
+#featured .featured-stats li{border-color:rgba(255,122,26,.18); background:color-mix(in srgb, #ff7a1a 6%, transparent)}
+#featured .btn-primary{background:linear-gradient(180deg,#ff8a2b,#f2690a); color:#12070a; box-shadow:0 14px 30px -18px rgba(255,122,26,.9)}
+#featured .btn-primary:hover{background:linear-gradient(180deg,#ffa14d,#ff7a1a)}
+#featured .btn-ghost:hover{border-color:#ff7a1a; box-shadow:0 0 0 3px rgba(255,122,26,.12)}
+#featured .shot{border-color:rgba(255,122,26,.16)}
+#featured .shot-bar em{color:#ffb27a}
+.dh-stack{display:flex; flex-wrap:wrap; gap:8px; margin-top:24px}
+.dh-stack span{display:inline-flex; align-items:center; padding:6px 11px; border-radius:8px;
+  border:1px solid rgba(255,122,26,.22); background:rgba(255,122,26,.07);
+  font-size:.74rem; font-weight:600; color:#ffc79a; letter-spacing:.01em}
+.dh-stack .dh-label{display:inline-flex; align-items:center; padding:6px 2px 6px 0; border:0; background:none;
+  font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:#9fb3cc; margin-inline-end:4px}
+@media (min-width: 1000px){ #featured .shot-row{grid-template-columns:repeat(2, minmax(0,1fr))} }
+/* brand sections: premium pass (presentation only) */
+.section h2{letter-spacing:-.028em}
+.timeline{position:relative; padding-inline-start:26px}
+.timeline::before{content:""; position:absolute; inset-inline-start:7px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(180deg, rgba(56,196,255,.55), rgba(56,196,255,.06)); }
+.job{position:relative; transition:border-color .2s, transform .2s, box-shadow .2s}
+.job::before{content:""; position:absolute; inset-inline-start:-26px; top:26px; width:9px; height:9px; border-radius:50%;
+  background:#0a0d14; border:1.5px solid #38c4ff; box-shadow:0 0 12px rgba(56,196,255,.65)}
+.job:hover{border-color:color-mix(in srgb, #38c4ff 45%, var(--border)); transform:translateY(-2px); box-shadow:var(--shadow)}
+.job .org{color:var(--accent-ink); font-weight:700}
+.skill{transition:border-color .2s, transform .2s, box-shadow .2s; position:relative; overflow:hidden}
+.skill::after{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg,#38c4ff,rgba(56,196,255,0));
+  opacity:0; transition:opacity .2s}
+.skill:hover{border-color:color-mix(in srgb, #38c4ff 45%, var(--border)); transform:translateY(-2px); box-shadow:var(--shadow)}
+.skill:hover::after{opacity:1}
+.facts{position:relative; overflow:hidden}
+.facts::before{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg,#38c4ff,rgba(56,196,255,0))}
+.cert{transition:background .18s, border-color .18s}
+.cert:hover{background:var(--surface-2)}
+.cert .date{color:var(--accent-ink); font-weight:700}
+.contact-row{transition:border-color .18s, transform .18s, background .18s}
+.contact-row:hover{border-color:color-mix(in srgb, #38c4ff 45%, var(--border)); transform:translateY(-1px); background:var(--surface-2)}
+@media (max-width:860px){ .timeline{padding-inline-start:22px} .job::before{inset-inline-start:-22px} }
 /* cards / chips */
 .chip{
   display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
@@ -725,6 +766,11 @@ html[data-intro2]{overflow:hidden}
             <li><b>7</b><span data-en="roles enforced on the server, with a cross-tenant isolation test suite" data-ar="أدوار بتتفرض من السيرفر، ومعاها اختبارات عزل بين المؤسسات">roles enforced on the server, with a cross-tenant isolation test suite</span></li>
             <li><b>0</b><span data-en="paid APIs: every forecast and plan is fitted inside the app" data-ar="API مدفوع: كل توقّع وكل خطة بتتحسب جوه التطبيق">paid APIs: every forecast and plan is fitted inside the app</span></li>
           </ul>
+          <div class="dh-stack" aria-label="Technology stack">
+            <span class="dh-label" data-en="Stack" data-ar="الستاك">Stack</span><span>Python 3.10+</span>
+            <span>FastAPI</span><span>Pydantic v2</span><span>SQLAlchemy 2</span><span>Alembic</span>
+            <span>SQLite · PostgreSQL</span><span>Argon2id</span><span>pytest · GitHub Actions</span>
+          </div>
           <div class="featured-actions">
             <a class="btn btn-primary" href="https://dahema-intelligence-production.up.railway.app/" target="_blank" rel="noopener">
               <span data-en="Open the live product" data-ar="افتح المنتج الحي">Open the live product</span>
@@ -749,6 +795,15 @@ html[data-intro2]{overflow:hidden}
       </div>
 
       <div class="shot-row">
+        <figure class="shot">
+          <a href="assets/featured/arabic.jpg" target="_blank" rel="noopener" aria-label="Open the Arabic interface screenshot">
+            <img src="assets/featured/arabic.jpg" alt="The same executive dashboard in Arabic: right-to-left layout, the same nine KPI cards, each printing its formula and source columns" loading="lazy" width="1280" height="664">
+          </a>
+          <figcaption>
+            <span data-en="Arabic interface" data-ar="واجهة عربية">Arabic interface</span>
+            <span data-en="The same dashboard right-to-left, with the same formulas printed under every figure." data-ar="نفس اللوحة من اليمين للشمال، وبنفس المعادلات مطبوعة تحت كل رقم.">The same dashboard right-to-left, with the same formulas printed under every figure.</span>
+          </figcaption>
+        </figure>
         <figure class="shot">
           <a href="assets/featured/import.jpg" target="_blank" rel="noopener" aria-label="Open the import and quality report screenshot">
             <img src="assets/featured/import.jpg" alt="Import screen: a CSV is checked before use, showing rows, columns, missing cells, duplicates and the detected type of each column" loading="lazy" width="1400" height="875">
