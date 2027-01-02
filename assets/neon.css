@@ -121,12 +121,13 @@ html[dir="rtl"] .hero h1.hero-title{
   height:min(96%,600px); pointer-events:none;
 }
 .hero-subject img{height:100%; width:auto; display:block}
-.hero-photo{filter:drop-shadow(0 26px 50px rgba(0,0,0,.85));-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 99%);mask-image:linear-gradient(to bottom,#000 82%,transparent 99%)}
+.hero-photo{filter:drop-shadow(0 26px 50px rgba(0,0,0,.85));-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 99%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 100%);mask-image:linear-gradient(to bottom,#000 82%,transparent 99%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .hero-reflect{
   position:absolute; top:100%; inset-inline-start:0; width:100%; height:100%;
   transform:scaleY(-1); opacity:.22; filter:blur(2.5px) saturate(.6) brightness(.85);
-  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 58%);
-  mask-image:linear-gradient(to top,#000 0%,transparent 58%);
+  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 58%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);
+  mask-image:linear-gradient(to top,#000 0%,transparent 58%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
 }
 .hero-floor{
   position:absolute; z-index:4; inset-inline:0; bottom:0; height:13%;
