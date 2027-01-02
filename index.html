@@ -197,7 +197,8 @@ html[dir="rtl"] .eyebrow{letter-spacing:0}
 @media (max-width:860px){
   .hero{padding-block:44px 52px}
   .hero-grid{grid-template-columns:1fr; gap:32px}
-  .portrait{order:-1; max-width:280px}
+  /* the name and the role come first on a phone; the photo follows the buttons */
+  .portrait{order:0; max-width:280px; margin-top:6px}
   .portrait img{aspect-ratio:1/1; object-position:center 12%}
 }
 
