@@ -1,0 +1,258 @@
+/* ==========================================================================
+   DA.HEMA — premium identity layer
+   Loaded after the page's own styles. Nothing here rebuilds the site: it
+   retunes the design tokens the existing components already use, then styles
+   the few components this pass adds (workflow strip, search, tech tags).
+   Palette: deep navy, black, electric cyan, titanium.
+   ========================================================================== */
+
+:root{
+  --bg:#04070E;
+  --bg-soft:#060B16;
+  --surface:#0A1120;
+  --surface-2:#0D1628;
+  --border:#152137;
+  --border-strong:#1D2E4A;
+  --text:#E9EFF8;
+  --muted:#93A3BC;
+  --accent:#22D3EE;
+  --accent-ink:#7DE9FB;
+  --accent-soft:rgba(34,211,238,.12);
+  --titanium:#C9D4E2;
+  --titanium-2:#8FA0B8;
+  --shadow:0 24px 60px -40px rgba(0,0,0,.95);
+  --cyan-glow:0 0 0 1px rgba(34,211,238,.28), 0 18px 50px -30px rgba(34,211,238,.45);
+}
+
+/* The identity is dark-first. The toggle still works, but the light theme is
+   a titanium daylight variant rather than a different brand. */
+html[data-theme="light"]{
+  --bg:#F6F8FB;
+  --bg-soft:#EDF1F7;
+  --surface:#FFFFFF;
+  --surface-2:#F4F7FB;
+  --border:#DCE4EF;
+  --border-strong:#C3CFDF;
+  --text:#0B1424;
+  --muted:#55637A;
+  --accent:#0E9DB8;
+  --accent-ink:#0B7F96;
+  --accent-soft:rgba(14,157,184,.10);
+  --titanium:#3A4759;
+  --titanium-2:#5C6A7E;
+  --shadow:0 24px 60px -44px rgba(11,20,36,.35);
+  --cyan-glow:0 0 0 1px rgba(14,157,184,.25), 0 18px 50px -34px rgba(14,157,184,.35);
+}
+
+/* ---------- page field ---------------------------------------------------- */
+body{
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(34,211,238,.10), transparent 60%),
+    radial-gradient(80% 60% at 100% 0%, rgba(60,110,190,.10), transparent 55%),
+    var(--bg);
+  background-attachment:fixed;
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(14,157,184,.10), transparent 60%),
+    var(--bg);
+}
+
+::selection{background:rgba(34,211,238,.28); color:#fff}
+
+/* ---------- header ------------------------------------------------------- */
+.site-header{
+  background:color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter:saturate(140%) blur(14px);
+  backdrop-filter:saturate(140%) blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--text)}
+.nav-links a::after{background:var(--accent)}
+
+/* ---------- type --------------------------------------------------------- */
+.eyebrow{
+  color:var(--accent-ink);
+  letter-spacing:.28em;
+}
+.eyebrow::before{background:var(--accent); box-shadow:0 0 12px rgba(34,211,238,.7)}
+h1,h2,h3{letter-spacing:-.035em}
+h2{font-weight:800}
+.hero h1{
+  background:linear-gradient(180deg,#FFFFFF 0%,#DCE6F5 42%,#9FB2CC 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+html[data-theme="light"] .hero h1{
+  background:linear-gradient(180deg,#0B1424 0%,#1B2C46 60%,#3A4759 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero .role{color:var(--accent-ink); font-weight:600; letter-spacing:.01em}
+.hero .lead{color:var(--muted)}
+
+/* ---------- buttons ------------------------------------------------------ */
+.btn-primary{
+  background:linear-gradient(180deg,#3EE0F4 0%,#22D3EE 55%,#12B6D0 100%);
+  color:#04121A; border:1px solid rgba(125,233,251,.55);
+  box-shadow:0 14px 40px -22px rgba(34,211,238,.85);
+}
+.btn-primary:hover{filter:brightness(1.06); transform:translateY(-1px)}
+.btn-ghost{
+  border:1px solid var(--border-strong); color:var(--text);
+  background:linear-gradient(180deg, rgba(201,212,226,.06), rgba(201,212,226,.02));
+}
+.btn-ghost:hover{border-color:var(--accent); color:#fff; box-shadow:var(--cyan-glow)}
+.icon-btn{border-color:var(--border-strong)}
+.icon-btn:hover{border-color:var(--accent); color:var(--accent-ink)}
+
+/* ---------- workflow strip (new component) -------------------------------- */
+.flow{
+  display:flex; align-items:stretch; gap:0; flex-wrap:wrap;
+  margin:26px 0 4px; padding:0; list-style:none;
+  border:1px solid var(--border); border-radius:14px;
+  background:linear-gradient(180deg, rgba(201,212,226,.045), rgba(201,212,226,.01));
+  overflow:hidden;
+}
+.flow li{
+  position:relative; flex:1 1 0; min-width:150px;
+  padding:13px 16px 13px 18px;
+  font-size:.74rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--titanium-2);
+  border-inline-end:1px solid var(--border);
+}
+.flow li:last-child{border-inline-end:0; color:var(--accent-ink)}
+.flow li b{display:block; font-size:.86rem; letter-spacing:.02em; text-transform:none; color:var(--text); font-weight:600; margin-bottom:2px}
+.flow li::after{
+  content:""; position:absolute; inset-inline-end:-1px; top:50%;
+  width:6px; height:6px; transform:translate(50%,-50%) rotate(45deg);
+  background:var(--border-strong);
+}
+.flow li:last-child::after{display:none}
+html[dir="rtl"] .flow li::after{transform:translate(-50%,-50%) rotate(45deg)}
+
+/* ---------- hero socials ------------------------------------------------- */
+.hero-social{display:flex; gap:10px; margin-top:14px}
+.hero-social a{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:9px 14px; border-radius:999px;
+  border:1px solid var(--border-strong); color:var(--muted);
+  font-size:.8rem; text-decoration:none; background:rgba(201,212,226,.03);
+  transition:border-color .2s, color .2s, transform .2s;
+}
+.hero-social a:hover{border-color:var(--accent); color:var(--text); transform:translateY(-1px)}
+.hero-social svg{width:16px; height:16px}
+
+/* ---------- portrait ----------------------------------------------------- */
+.portrait{
+  border:1px solid var(--border-strong);
+  box-shadow:var(--shadow), 0 0 0 1px rgba(34,211,238,.10);
+}
+.portrait-tag{background:linear-gradient(180deg, rgba(4,7,14,.55), rgba(4,7,14,.92)); border-top:1px solid var(--border)}
+
+/* ---------- cards / sections --------------------------------------------- */
+.section{border-top:1px solid var(--border)}
+.card{
+  border:1px solid var(--border);
+  background:linear-gradient(180deg, var(--surface) 0%, var(--bg-soft) 100%);
+  transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.card:hover{transform:translateY(-3px); border-color:rgba(34,211,238,.45); box-shadow:var(--shadow)}
+.card h3{letter-spacing:-.02em}
+.chip{border-inline-start-color:var(--accent); color:var(--accent-ink)}
+.card-year{color:var(--titanium-2)}
+.tag{border-color:var(--border-strong); color:var(--titanium-2)}
+.tag:hover{color:var(--accent-ink); border-color:rgba(34,211,238,.45)}
+.filter{border-color:var(--border-strong); color:var(--titanium-2)}
+.filter[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#04121A; font-weight:700}
+.card-link{color:var(--accent-ink)}
+.case summary{color:var(--muted)}
+.case summary:hover{color:var(--text)}
+details.case[open]{border-top:1px solid var(--border)}
+
+/* search */
+.work-tools{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:18px 0 22px}
+.work-search{
+  flex:1 1 260px; max-width:340px;
+  display:flex; align-items:center; gap:10px;
+  padding:10px 14px; border-radius:999px;
+  border:1px solid var(--border-strong); background:rgba(201,212,226,.035);
+}
+.work-search:focus-within{border-color:var(--accent); box-shadow:var(--cyan-glow)}
+.work-search svg{width:16px; height:16px; color:var(--titanium-2); flex:0 0 auto}
+.work-search input{
+  border:0; outline:0; background:transparent; color:var(--text);
+  font:inherit; font-size:.9rem; width:100%;
+}
+.work-search input::placeholder{color:var(--titanium-2)}
+.work-empty{
+  display:none; padding:26px; text-align:center; color:var(--muted);
+  border:1px dashed var(--border-strong); border-radius:14px; margin-top:8px;
+}
+.work-empty.show{display:block}
+.card[hidden]{display:none !important}
+
+/* ---------- stats / numbers ---------------------------------------------- */
+.stat b, .kpi b{color:var(--text)}
+.stat span{color:var(--titanium-2)}
+
+/* ---------- contact ------------------------------------------------------ */
+.contact-row{border:1px solid var(--border); background:rgba(201,212,226,.03)}
+.contact-row:hover{border-color:var(--accent); background:rgba(34,211,238,.06)}
+.field input,.field textarea{border:1px solid var(--border-strong); background:rgba(4,7,14,.5); color:var(--text)}
+.field input:focus,.field textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(34,211,238,.14); outline:0}
+
+/* ---------- scroll reveal ------------------------------------------------ */
+.reveal{opacity:0; transform:translateY(16px)}
+.reveal.is-in{opacity:1; transform:none; transition:opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1 !important; transform:none !important; transition:none !important}
+  html{scroll-behavior:auto}
+  .card:hover{transform:none}
+}
+
+/* ---------- intro retune (the existing 3D intro already uses this palette) */
+#i2-final .i2-eyebrow{color:var(--accent-ink)}
+
+/* ---------- small screens ------------------------------------------------ */
+@media (max-width:720px){
+  .flow{flex-direction:column}
+  .flow li{border-inline-end:0; border-bottom:1px solid var(--border); padding:12px 16px}
+  .flow li:last-child{border-bottom:0}
+  .flow li::after{display:none}
+  .hero-social{flex-wrap:wrap}
+  .work-search{max-width:none; width:100%}
+}
+
+/* full-width workflow row sits inside the page gutters */
+section.hero > .flow{
+  width:min(1240px, calc(100% - 48px));
+  margin:26px auto 0;
+}
+@media (max-width:720px){ section.hero > .flow{width:calc(100% - 32px)} }
+/* keep the featured eyebrow on one line */
+.featured .eyebrow{letter-spacing:.16em}
+
+/* ---------- featured DA.HEMA panel: orange → cyan/titanium ----------------- */
+#featured .featured-panel{
+  border-color:rgba(34,211,238,.28);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(34,211,238,.10), transparent 55%),
+    linear-gradient(180deg, var(--surface) 0%, var(--bg-soft) 100%);
+}
+#featured .featured-stats b{color:var(--accent-ink)}
+#featured .featured-stats li{
+  border-color:rgba(34,211,238,.20);
+  background:color-mix(in srgb, #22D3EE 6%, transparent);
+}
+#featured .btn-primary{background:linear-gradient(180deg,#3EE0F4,#12B6D0); color:#04121A}
+#featured a{color:var(--accent-ink)}
+#featured .featured-panel h2{color:var(--text)}
+
+/* the featured panel's warm glow and stack pills follow the new accent */
+#featured .featured-panel{box-shadow:0 50px 110px -70px rgba(34,211,238,.45), inset 0 1px 0 rgba(255,255,255,.04)}
+#featured .btn-primary:hover{background:linear-gradient(180deg,#67E8F9,#22D3EE)}
+#featured .btn-ghost:hover{border-color:var(--accent); box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+#featured .shot{border-color:rgba(34,211,238,.16)}
+#featured .shot-bar em{color:var(--accent-ink)}
+.dh-stack span{border-color:rgba(34,211,238,.22); background:rgba(34,211,238,.07); color:var(--accent-ink)}
+.dh-stack .dh-label{color:var(--titanium-2)}
