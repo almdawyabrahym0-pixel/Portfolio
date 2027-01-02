@@ -322,9 +322,9 @@ html[dir="rtl"] .facts dt{letter-spacing:0}
 }
 .filter:hover{color:var(--text); border-color:var(--border-strong)}
 .filter[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
-.work-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; margin-top:26px; align-items:start}
+.work-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; margin-top:26px; align-items:stretch}
 .card{
-  align-self:start; display:flex; flex-direction:column; border:1px solid var(--border); border-radius:16px;
+  align-self:stretch; display:flex; flex-direction:column; border:1px solid var(--border); border-radius:16px;
   background:var(--surface); overflow:hidden; transition:border-color .2s, transform .2s, box-shadow .2s;
 }
 .card:hover{border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); transform:translateY(-2px); box-shadow:var(--shadow)}
@@ -350,6 +350,7 @@ html[dir="rtl"] .thumb-tile .tt-top{letter-spacing:0}
 }
 .card-link svg{width:14px; height:14px; transition:transform .18s}
 .card:hover .card-link svg{transform:translateX(3px)}
+.btn:focus-visible,.card:focus-visible,.card-link:focus-visible,.nav a:focus-visible,.icon-btn:focus-visible,.chip:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:10px}
 html[dir="rtl"] .card:hover .card-link svg{transform:translateX(-3px)}
 .work-note{margin-top:22px; font-size:.84rem; color:var(--muted)}
 
@@ -968,7 +969,7 @@ html[data-intro2]{overflow:hidden}
 
 
 <article class="card" data-findings="R$13,591,643.70 of item value across all orders, of which R$13,221,498.11 sits on delivered orders and R$15,422,461.77 was actually paid once freight is counted. Health and beauty leads with R$1.26m, São Paulo state places 42.0% of the orders, and 292 sellers of 3,095 hold 66.27% of seller sales. 96.9% of customers bought once and never returned. 8.11% of delivered orders arrived late, but the rate swings from 1.36% in June 2018 to 21.36% in March 2018, and the late-delivery model built to predict it scores a ROC-AUC of 0.4193, worse than random. Keep the three money measures apart everywhere: item value, delivered product revenue, and customer payments. Report the failed classifier as a negative result with its numbers instead of tuning it quietly. Put retention effort on the 11,198 At Risk customers who have already spent R$1.86m, and treat the late months as an operations review, not " data-cat="python sql">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Olist marketplace dashboard with monthly orders, revenue, late-delivery rate, customer segments and seller bands"><img src="assets/projects/olist.jpg" alt="Olist marketplace dashboard with monthly orders, revenue, late-delivery rate, customer segments and seller bands" loading="lazy"></button>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Olist marketplace dashboard with monthly orders, revenue, late-delivery rate, customer segments and seller bands"><img src="assets/projects/olist.jpg" alt="Olist marketplace dashboard with monthly orders, revenue, late-delivery rate, customer segments and seller bands" loading="lazy" decoding="async" width="1200" height="675"></button>
         <div class="card-body">
           <div class="card-top"><span class="card-tags"><span class="tag">Python</span><span class="tag">dbt</span><span class="tag">DuckDB</span><span class="tag">Plotly</span></span><span class="card-type" data-en="Public data" data-ar="بيانات عامة">Public data</span><span class="card-year">2026</span></div>
           <a class="card-title-link" href="work/olist-advanced-analytics.html"><h3 data-en="Olist Marketplace Analytics" data-ar="تحليلات سوق Olist">Olist Marketplace Analytics</h3></a>
@@ -982,7 +983,7 @@ html[data-intro2]{overflow:hidden}
       </article>
 
 <article class="card" data-findings="Net sales EGP 9,395,719 on 36,937 completed orders, gross profit EGP 5,231,685 at 55.68%, average order value EGP 254.37. A further EGP 992,428 (9.6%) of line value sits on cancelled and refunded orders and is held out of revenue by rule. Qashtota is 36.5% of net sales, and Rice Pudding earns the highest margin at 61.71% on 8.26% of revenue. Report the 9.6% cancelled and refunded value separately instead of letting it flatter the sales line, and put the margin work behind Rice Pudding and Qashtota in the channels where the on-time rate costs repeat orders, not behind a branch plan that would move margin by three tenths of a point." data-cat="powerbi python sql">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard"><img src="assets/projects/blaban.jpg" alt="B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard" loading="lazy"></button>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard"><img src="assets/projects/blaban.jpg" alt="B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard" loading="lazy" decoding="async" width="1200" height="675"></button>
         <div class="card-body">
           <div class="card-top"><span class="card-tags"><span class="tag">Python</span><span class="tag">SQL Server</span><span class="tag">Power BI</span></span><span class="card-type" data-en="Synthetic" data-ar="بيانات صناعية">Synthetic</span><span class="card-year">2026</span></div>
           <a class="card-title-link" href="work/blaban-bi-analysis.html"><h3 data-en="B.Laban Business Intelligence" data-ar="ذكاء أعمال B.Laban">B.Laban Business Intelligence</h3></a>
@@ -996,7 +997,7 @@ html[data-intro2]{overflow:hidden}
       </article>
 
 <article class="card" data-findings="Hospitals and Health Care leads with 17,762 postings, then Retail (10,731), IT Services and IT Consulting (10,039) and Staffing and Recruiting (8,261). Information Technology is the most requested skill, on 25,256 postings, ahead of Sales (21,193) and Management (20,385). 98,814 postings are full time and 15,246 allow remote work, 12.3%. Only 36,073 postings state pay, 20,628 of them yearly and 14,741 hourly, so the raw amounts are not comparable. Keep the orphan rows in an exceptions layer and audit them instead of deleting them, publish the pay mix rather than a single average until currencies and periods are normalised, and present the 27 days as a snapshot with no seasonal claim." data-cat="python sql">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: LinkedIn Data Analytics portal executive overview with 123,849 job postings, 24,473 matched companies, 247,005 applications and a 13.83% application-to-view rate"><img src="assets/projects/linkedin.jpg" alt="LinkedIn Data Analytics portal executive overview with 123,849 job postings, 24,473 matched companies, 247,005 applications and a 13.83% application-to-view rate" loading="lazy"></button>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: LinkedIn Data Analytics portal executive overview with 123,849 job postings, 24,473 matched companies, 247,005 applications and a 13.83% application-to-view rate"><img src="assets/projects/linkedin.jpg" alt="LinkedIn Data Analytics portal executive overview with 123,849 job postings, 24,473 matched companies, 247,005 applications and a 13.83% application-to-view rate" loading="lazy" decoding="async" width="1200" height="675"></button>
         <div class="card-body">
           <div class="card-top"><span class="card-tags"><span class="tag">Python</span><span class="tag">SQL Server</span><span class="tag">Streamlit</span></span><span class="card-type" data-en="Public sample" data-ar="عينة عامة">Public sample</span><span class="card-year">2026</span></div>
           <a class="card-title-link" href="work/linkedin-data-analysis.html"><h3 data-en="LinkedIn Job Market Analysis" data-ar="تحليل سوق الوظائف على LinkedIn">LinkedIn Job Market Analysis</h3></a>
@@ -1010,7 +1011,7 @@ html[data-intro2]{overflow:hidden}
       </article>
 
 <article class="card" data-findings="Australia (41.4%) and Brazil (35.7%) together make 77% of the $102.3M revenue, and 70% Dark Bar alone is 25.7% of it. Retail is the largest channel at 116,241 of those orders. Move the India budget behind Brazil: India holds $1.67M of the $19.0M marketing spend, 8.8% of it, and returns $3.9 of revenue per dollar against Brazil's $7.2 on $5.05M. On the same spend at Brazil's return, India would be $12.0M of revenue instead of $6.5M." data-cat="powerbi excel">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Chocolate sales dashboard in Power BI"><img src="assets/projects/chocolate.jpg" alt="Chocolate sales dashboard in Power BI" loading="lazy"></button>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Chocolate sales dashboard in Power BI"><img src="assets/projects/chocolate.jpg" alt="Chocolate sales dashboard in Power BI" loading="lazy" decoding="async" width="1200" height="675"></button>
         <div class="card-body">
           <div class="card-top"><span class="card-tags"><span class="tag">Power BI</span><span class="tag">Excel</span></span><span class="card-type" data-en="Provenance unrecorded" data-ar="المصدر غير مسجّل">Provenance unrecorded</span><span class="card-year">2026</span></div>
           <a class="card-title-link" href="work/chocolate-sales-analysis.html"><h3 data-en="Chocolate Sales Analysis" data-ar="تحليل مبيعات الشوكولاتة">Chocolate Sales Analysis</h3></a>
@@ -1024,7 +1025,7 @@ html[data-intro2]{overflow:hidden}
       </article>
 
 <article class="card" data-findings="Revenue runs from EUR 176.8bn in 2018 to EUR 215.6bn in 2025, with 2019 the only down year at EUR 176.6bn. SUVs are 57.9% of revenue, the X7 earns most of any model at EUR 286.4bn, and the iX sells most units at 3,136,912. Hold the price line and put the next unit of volume behind the X7 rather than the MINI: the estimated margin is 15.0% on every model, so only the price per car moves profit. On 2025's 3,362,777 units, EUR 1,000 on the average selling price is EUR 3.36bn of revenue and about EUR 504m of estimated profit, and one unit moved from the MINI (EUR 6,307 estimated profit) to the X7 (EUR 13,806) is worth EUR 7,499." data-cat="python sql excel">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models"><img src="assets/projects/bmw.jpg" alt="BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models" loading="lazy"></button>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models"><img src="assets/projects/bmw.jpg" alt="BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models" loading="lazy" decoding="async" width="1200" height="675"></button>
         <div class="card-body">
           <div class="card-top"><span class="card-tags"><span class="tag">Python</span><span class="tag">SQL Server</span><span class="tag">Excel</span></span><span class="card-type" data-en="Modelled" data-ar="بيانات مُنمذجة">Modelled</span><span class="card-year">2026</span></div>
           <a class="card-title-link" href="work/data-analysis-for-the-bmw-brand.html"><h3 data-en="Global BMW Sales Analysis" data-ar="تحليل مبيعات BMW العالمية">Global BMW Sales Analysis</h3></a>
@@ -1038,7 +1039,7 @@ html[data-intro2]{overflow:hidden}
       </article>
 
 <article class="card" data-findings="The overall average is 69.83%. Alex West leads the campuses at 70.35% and Sheikh Zayed trails at 69.43%; Arts leads departments at 70.86% against Social Studies at 69.00%, and midterms are the lowest assessment type at 69.15%. Set the target per department and stop using the school-wide average as the KPI: Social Studies is 1.86 points under Arts on 635 scored records, 4.7% of the 13,485, so a full catch-up lifts the school average from 69.83% to 69.92%. Do not fund an attendance drive on this file either: the 1,064 absent records average 70.32, above the 69.89 of the records marked present." data-cat="python sql">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline"><img src="assets/projects/school.jpg" alt="School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline" loading="lazy"></button>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline"><img src="assets/projects/school.jpg" alt="School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline" loading="lazy" decoding="async" width="1200" height="675"></button>
         <div class="card-body">
           <div class="card-top"><span class="card-tags"><span class="tag">Python</span><span class="tag">SQL Server</span><span class="tag">Excel</span></span><span class="card-type" data-en="Practice data" data-ar="بيانات تدريبية">Practice data</span><span class="card-year">2026</span></div>
           <a class="card-title-link" href="work/school-performance-kpi-analysis.html"><h3 data-en="International School Performance Dashboard" data-ar="لوحة أداء مدرسة دولية">International School Performance Dashboard</h3></a>
@@ -1052,7 +1053,7 @@ html[data-intro2]{overflow:hidden}
       </article>
 
 <article class="card" data-findings="Pop holds 17 of the 100 and Indie Pop 12, and US artists hold 52 tracks against the UK's 18. Ed Sheeran's five entries total 15.62bn of the 252.46bn streams, and The Weeknd leads the 2025 artists at 110.4m monthly listeners. Build the playlists on the eight genre labels that hold three or more tracks and fold the rest into them: those eight carry 61.0% of the 252.46bn streams, while the 24 labels with a single track carry 25.3% between them. The number that moves is pages per genre, from 39 down to 8." data-cat="python sql excel">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100"><img src="assets/projects/spotify.jpg" alt="Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100" loading="lazy"></button>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100"><img src="assets/projects/spotify.jpg" alt="Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100" loading="lazy" decoding="async" width="1200" height="675"></button>
         <div class="card-body">
           <div class="card-top"><span class="card-tags"><span class="tag">Python</span><span class="tag">SQL</span></span><span class="card-type" data-en="Public snapshots" data-ar="لقطات عامة">Public snapshots</span><span class="card-year">2026</span></div>
           <a class="card-title-link" href="work/spotify-application-data-analysis.html"><h3 data-en="Spotify App Data Analysis" data-ar="تحليل بيانات تطبيق Spotify">Spotify App Data Analysis</h3></a>
@@ -1066,7 +1067,7 @@ html[data-intro2]{overflow:hidden}
       </article>
 
 <article class="card" data-findings="Developer Tools leads with 58 of the 500 tools, ahead of Marketing (35) and Image Generation (33). The median starting price is $24 a month, and the market splits into 252 paid plans, 207 freemium and the rest free or pay-per-use. 397 of the 500 ship an API. Estimated traffic totals 5.95 billion visits a month, and five Conversational AI tools hold 2.82 billion of it, so attention is more concentrated than the product list suggests. Benchmark a new tool against its own category median, not the market average, and treat API access as a requirement rather than an upsell. The traffic numbers are estimates, so they rank attention, not revenue." data-cat="python sql excel">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: AI tools market dashboard with tools per category and visits per category"><img src="assets/projects/ai-tools.jpg" alt="AI tools market dashboard with tools per category and visits per category" loading="lazy"></button>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: AI tools market dashboard with tools per category and visits per category"><img src="assets/projects/ai-tools.jpg" alt="AI tools market dashboard with tools per category and visits per category" loading="lazy" decoding="async" width="1200" height="675"></button>
         <div class="card-body">
           <div class="card-top"><span class="card-tags"><span class="tag">Python</span><span class="tag">SQL Server</span><span class="tag">Excel</span></span><span class="card-type" data-en="Provenance unrecorded" data-ar="المصدر غير مسجّل">Provenance unrecorded</span><span class="card-year">2026</span></div>
           <a class="card-title-link" href="work/ai-tools-market-analysis.html"><h3 data-en="AI Tools Market Analysis" data-ar="تحليل سوق أدوات الذكاء الاصطناعي">AI Tools Market Analysis</h3></a>
@@ -1080,7 +1081,7 @@ html[data-intro2]{overflow:hidden}
       </article>
 
 <article class="card" data-findings="Daily use averages 4.54 hours and sleep 6.45 hours. Instagram is the most common single platform (411 teens), TikTok close behind (398), and 391 use both. The correlations are effectively zero: -0.01 with sleep, 0.03 with stress, 0.01 with academic performance. Show sleep, stress and anxiety broken out by platform and by social interaction level, and label the report as correlational. Anyone reading it can see the differences that do exist without being told a story the data cannot support." data-cat="powerbi python sql">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Social Pulse dashboard: usage, sleep, stress and academic performance by platform"><img src="assets/projects/social-pulse.jpg" alt="Social Pulse dashboard: usage, sleep, stress and academic performance by platform" loading="lazy"></button>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Social Pulse dashboard: usage, sleep, stress and academic performance by platform"><img src="assets/projects/social-pulse.jpg" alt="Social Pulse dashboard: usage, sleep, stress and academic performance by platform" loading="lazy" decoding="async" width="1200" height="675"></button>
         <div class="card-body">
           <div class="card-top"><span class="card-tags"><span class="tag">Power BI</span><span class="tag">SQL Server</span><span class="tag">Python</span></span><span class="card-type" data-en="Provenance unrecorded" data-ar="المصدر غير مسجّل">Provenance unrecorded</span><span class="card-year">2026</span></div>
           <a class="card-title-link" href="work/social-pulse-teen-mental-health-analytics.html"><h3 data-en="Social Pulse: Teen Mental Health Analytics" data-ar="Social Pulse: صحة المراهقين النفسية">Social Pulse: Teen Mental Health Analytics</h3></a>
@@ -1094,7 +1095,7 @@ html[data-intro2]{overflow:hidden}
       </article>
 
 <article class="card" data-findings="3,024 goals summed from the player rows of 1,050 generated matches, 2,859 assists and 24,409 shots, with 5,346 yellow and 306 red cards across the tournament. The report breaks goals and shot conversion out by team, goals by position and by stage, and puts market value against tournament rating. Read the player cards as value against output rather than output alone, and treat the stage splits as the honest comparison: a group-stage goal and a semi-final goal are not the same event." data-cat="powerbi python">
-        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: World Cup 2026 dashboard with tournament totals, goals by team, discipline and player value"><img src="assets/projects/world-cup.jpg" alt="World Cup 2026 dashboard with tournament totals, goals by team, discipline and player value" loading="lazy"></button>
+        <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: World Cup 2026 dashboard with tournament totals, goals by team, discipline and player value"><img src="assets/projects/world-cup.jpg" alt="World Cup 2026 dashboard with tournament totals, goals by team, discipline and player value" loading="lazy" decoding="async" width="1200" height="675"></button>
         <div class="card-body">
           <div class="card-top"><span class="card-tags"><span class="tag">Power BI</span><span class="tag">Python</span></span><span class="card-type" data-en="Simulated" data-ar="محاكاة">Simulated</span><span class="card-year">2026</span></div>
           <a class="card-title-link" href="work/world-cup-2026-data-analysis.html"><h3 data-en="FIFA World Cup 2026 Data Analysis" data-ar="تحليل كأس العالم 2026">FIFA World Cup 2026 Data Analysis</h3></a>
@@ -1507,9 +1508,32 @@ html[data-intro2]{overflow:hidden}
   var form = document.getElementById('contactForm');
   var feedback = document.getElementById('formFeedback');
   var submitBtn = document.getElementById('submitBtn');
+  var fields = [document.getElementById('name'), document.getElementById('email'), document.getElementById('message')];
+  function clearInvalid() {
+    for (var i = 0; i < fields.length; i++) {
+      if (fields[i]) { fields[i].removeAttribute('aria-invalid'); fields[i].classList.remove('invalid'); }
+    }
+  }
+  for (var fi = 0; fi < fields.length; fi++) {
+    if (fields[fi]) fields[fi].addEventListener('input', function () {
+      this.removeAttribute('aria-invalid'); this.classList.remove('invalid');
+      if (feedback.classList.contains('err')) { feedback.className = 'form-feedback'; feedback.textContent = ''; }
+    });
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    clearInvalid();
+    if (!form.checkValidity()) {
+      var bad = fields.filter(function (f) { return f && !f.checkValidity(); });
+      for (var i = 0; i < bad.length; i++) { bad[i].setAttribute('aria-invalid', 'true'); bad[i].classList.add('invalid'); }
+      feedback.className = 'form-feedback err';
+      feedback.textContent = root.getAttribute('lang') === 'ar'
+        ? 'اكتب اسمك وبريد صحيح والرسالة قبل الإرسال.'
+        : 'Add your name, a valid email and a message before sending.';
+      if (bad[0]) bad[0].focus();
+      form.reportValidity();
+      return;
+    }
     var label = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = root.getAttribute('lang') === 'ar' ? 'بيتبعت…' : 'Sending…';
