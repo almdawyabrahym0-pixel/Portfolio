@@ -219,7 +219,7 @@
     if (bar) bar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0).toFixed(2) + "%";
     if (top) top.classList.toggle("on", y > 700);
     if (header) {
-      var menuOpen = document.querySelector(".nav-links.is-open");
+      var menuOpen = document.querySelector(".nav-links.open");
       if (menuOpen || y < 240) header.classList.remove("is-hidden");
       else if (y > lastY + 6) header.classList.add("is-hidden");
       else if (y < lastY - 6) header.classList.remove("is-hidden");
