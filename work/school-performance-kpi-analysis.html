@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International School Performance Dashboard — Ibrahim Al-Maadawi</title>
+<meta name="description" content="13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a sin">
+<meta name="author" content="Ibrahim Al-Maadawi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="International School Performance Dashboard — Ibrahim Al-Maadawi">
+<meta property="og:description" content="13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a sin">
+<meta property="og:image" content="https://almdawyabrahym0-pixel.github.io/Portfolio/assets/projects/school.jpg">
+<link rel="canonical" href="https://almdawyabrahym0-pixel.github.io/Portfolio/work/school-performance-kpi-analysis.html">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/premium.css">
+<style>
+:root{--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--font-display:'Outfit',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;
+  background-image:radial-gradient(120% 70% at 50% -10%,rgba(34,211,238,.10),transparent 60%)}
+a{color:var(--accent-ink)}
+.wrap{width:min(980px,calc(100% - 40px));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand img{height:26px;width:auto;display:block}
+.back{font-size:.86rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.back:hover{color:var(--accent-ink)}
+main{padding:56px 0 80px}
+.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);box-shadow:0 0 12px rgba(34,211,238,.7)}
+h1{font-family:var(--font-display);font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;letter-spacing:-.035em;margin:16px 0 10px;
+  background:linear-gradient(180deg,#fff,#9FB2CC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:var(--titanium-2);font-size:.84rem;margin:0 0 26px}
+.meta .pill{border:1px solid var(--border-strong);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.shot{width:100%;border-radius:16px;border:1px solid var(--border-strong);display:block;margin:0 0 30px;
+  box-shadow:0 30px 80px -60px rgba(0,0,0,.95)}
+.summary{font-size:1.06rem;color:#C7D3E3;max-width:70ch}
+article h2{font-family:var(--font-display);font-size:1.06rem;letter-spacing:.02em;text-transform:uppercase;
+  color:var(--accent-ink);margin:34px 0 6px;font-weight:700}
+article p{margin:0;color:#B9C6D8;max-width:74ch}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:26px;border-top:1px solid var(--border)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;text-decoration:none;
+  font-size:.9rem;font-weight:600;border:1px solid var(--border-strong);color:var(--text)}
+.btn-primary{background:linear-gradient(180deg,#3EE0F4,#12B6D0);color:#04121A;border-color:rgba(125,233,251,.55)}
+.btn:hover{transform:translateY(-1px)}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--titanium-2);font-size:.82rem}
+footer a{color:var(--muted);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html#top" aria-label="Ibrahim Al-Maadawi, home"><img src="../assets/logo-dahema-white.png" alt="DA.HEMA" width="336" height="84"></a>
+  <a class="back" href="../index.html#work"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All work</a>
+</div></header>
+<main><div class="wrap">
+  <span class="eyebrow">Python · SQL Server · Excel</span>
+  <h1>International School Performance Dashboard</h1>
+  <div class="meta"><span class="pill">2026</span><a class="pill" href="https://github.com/almdawyabrahym0-pixel/School-Performance-KPI-Analysis" target="_blank" rel="noopener">Repository</a> <a class="pill" href="https://almdawyabrahym0-pixel.github.io/School-Performance-KPI-Analysis/" target="_blank" rel="noopener">Live dashboard</a></div>
+  <img class="shot" src="../assets/projects/school.jpg" alt="International School Performance Dashboard dashboard" width="1200" height="675" loading="lazy">
+  <p class="summary">13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a single point: Alex West leads at 70.35%, Sheikh Zayed trails at 69.43%.</p>
+  <article>
+    <h2>The question</h2>
+    <p>Which campus, department and assessment type scores highest, and is the gap big enough to act on?</p>
+    <h2>The data</h2>
+    <p>13,485 assessments from a nine-table workbook: 1,800 students, 145 teachers, five campuses, twelve departments, exams sat in 2024 and 2025. The workbook's own README calls it a practice dataset, so these are the file's numbers.</p>
+    <h2>What I found</h2>
+    <p>The overall average is 69.83%. Alex West leads the campuses at 70.35% and Sheikh Zayed trails at 69.43%; Arts leads departments at 70.86% against Social Studies at 69.00%, and midterms are the lowest assessment type at 69.15%.</p>
+    <h2>What it means</h2>
+    <p>All five campuses sit within one point of each other, so the dashboard catches a department slipping rather than ranking schools.</p>
+    <h2>The decision</h2>
+    <p>Set the target per department and stop using the school-wide average as the KPI: Social Studies is 1.86 points under Arts on 635 scored records, 4.7% of the 13,485, so a full catch-up lifts the school average from 69.83% to 69.92%. Do not fund an attendance drive on this file either: the 1,064 absent records average 70.32, above the 69.89 of the records marked present.</p>
+  </article>
+  <div class="links">
+    <a class="btn btn-primary" href="https://github.com/almdawyabrahym0-pixel/School-Performance-KPI-Analysis" target="_blank" rel="noopener">Repository</a>
+    <a class="btn" href="https://almdawyabrahym0-pixel.github.io/School-Performance-KPI-Analysis/" target="_blank" rel="noopener">Live dashboard</a>
+    <a class="btn" href="../index.html#contact">Get in touch</a>
+  </div>
+</div></main>
+<footer><div class="wrap">Ibrahim Al-Maadawi · DA.HEMA — <a href="../index.html#contact">get in touch</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Job Market Analysis — Ibrahim Al-Maadawi</title>
+<meta name="description" content="123,849 LinkedIn job postings from 27 days in spring 2024, audited in Pandas, modelled in SQL Server across the raw, staging, core and analytics layers, and served through a Stream">
+<meta name="author" content="Ibrahim Al-Maadawi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LinkedIn Job Market Analysis — Ibrahim Al-Maadawi">
+<meta property="og:description" content="123,849 LinkedIn job postings from 27 days in spring 2024, audited in Pandas, modelled in SQL Server across the raw, staging, core and analytics layers, and served through a Stream">
+<meta property="og:image" content="https://almdawyabrahym0-pixel.github.io/Portfolio/assets/projects/linkedin.jpg">
+<link rel="canonical" href="https://almdawyabrahym0-pixel.github.io/Portfolio/work/linkedin-data-analysis.html">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/premium.css">
+<style>
+:root{--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--font-display:'Outfit',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;
+  background-image:radial-gradient(120% 70% at 50% -10%,rgba(34,211,238,.10),transparent 60%)}
+a{color:var(--accent-ink)}
+.wrap{width:min(980px,calc(100% - 40px));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand img{height:26px;width:auto;display:block}
+.back{font-size:.86rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.back:hover{color:var(--accent-ink)}
+main{padding:56px 0 80px}
+.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);box-shadow:0 0 12px rgba(34,211,238,.7)}
+h1{font-family:var(--font-display);font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;letter-spacing:-.035em;margin:16px 0 10px;
+  background:linear-gradient(180deg,#fff,#9FB2CC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:var(--titanium-2);font-size:.84rem;margin:0 0 26px}
+.meta .pill{border:1px solid var(--border-strong);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.shot{width:100%;border-radius:16px;border:1px solid var(--border-strong);display:block;margin:0 0 30px;
+  box-shadow:0 30px 80px -60px rgba(0,0,0,.95)}
+.summary{font-size:1.06rem;color:#C7D3E3;max-width:70ch}
+article h2{font-family:var(--font-display);font-size:1.06rem;letter-spacing:.02em;text-transform:uppercase;
+  color:var(--accent-ink);margin:34px 0 6px;font-weight:700}
+article p{margin:0;color:#B9C6D8;max-width:74ch}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:26px;border-top:1px solid var(--border)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;text-decoration:none;
+  font-size:.9rem;font-weight:600;border:1px solid var(--border-strong);color:var(--text)}
+.btn-primary{background:linear-gradient(180deg,#3EE0F4,#12B6D0);color:#04121A;border-color:rgba(125,233,251,.55)}
+.btn:hover{transform:translateY(-1px)}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--titanium-2);font-size:.82rem}
+footer a{color:var(--muted);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html#top" aria-label="Ibrahim Al-Maadawi, home"><img src="../assets/logo-dahema-white.png" alt="DA.HEMA" width="336" height="84"></a>
+  <a class="back" href="../index.html#work"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All work</a>
+</div></header>
+<main><div class="wrap">
+  <span class="eyebrow">Python · SQL Server · Streamlit</span>
+  <h1>LinkedIn Job Market Analysis</h1>
+  <div class="meta"><span class="pill">2026</span><a class="pill" href="https://github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis" target="_blank" rel="noopener">Repository</a> <a class="pill" href="https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/" target="_blank" rel="noopener">Live dashboard</a></div>
+  <img class="shot" src="../assets/projects/linkedin.jpg" alt="LinkedIn Job Market Analysis dashboard" width="1280" height="720" loading="lazy">
+  <p class="summary">123,849 LinkedIn job postings from 27 days in spring 2024, audited in Pandas, modelled in SQL Server across the raw, staging, core and analytics layers, and served through a Streamlit portal. The postings drew 1,785,765 views and 247,005 applications, a 13.83% application-to-view rate, and hospitals and health care is the largest hiring industry with 17,762 postings. A live, filterable dashboard over the same postings runs on GitHub Pages.</p>
+  <article>
+    <h2>The question</h2>
+    <p>Which industries and employers are hiring, which skills keep coming up, what the pay looks like, and how many views a posting takes to turn into an application, across eleven tables with no enforced relationships and salaries recorded in mixed currencies and pay periods.</p>
+    <h2>The data</h2>
+    <p>123,849 postings, 24,473 companies, 40,785 salary rows, 213,768 job-skill rows, 164,808 job-industry rows and 67,943 benefit rows, covering 24 March to 20 April 2024.</p>
+    <h2>What I found</h2>
+    <p>Hospitals and Health Care leads with 17,762 postings, then Retail (10,731), IT Services and IT Consulting (10,039) and Staffing and Recruiting (8,261). Information Technology is the most requested skill, on 25,256 postings, ahead of Sales (21,193) and Management (20,385). 98,814 postings are full time and 15,246 allow remote work, 12.3%. Only 36,073 postings state pay, 20,628 of them yearly and 14,741 hourly, so the raw amounts are not comparable.</p>
+    <h2>What it means</h2>
+    <p>In this window the hiring is concentrated in health care and retail, with IT as the common skill demand, and the 13.83% conversion is a ratio of totals rather than an average of per-posting rates. 1,717 postings carry no company ID and 21,097 bridge rows are orphans, so a company or skill number only means something once it says which join it used.</p>
+    <h2>The decision</h2>
+    <p>Keep the orphan rows in an exceptions layer and audit them instead of deleting them, publish the pay mix rather than a single average until currencies and periods are normalised, and present the 27 days as a snapshot with no seasonal claim.</p>
+  </article>
+  <div class="links">
+    <a class="btn btn-primary" href="https://github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis" target="_blank" rel="noopener">Repository</a>
+    <a class="btn" href="https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/" target="_blank" rel="noopener">Live dashboard</a>
+    <a class="btn" href="../index.html#contact">Get in touch</a>
+  </div>
+</div></main>
+<footer><div class="wrap">Ibrahim Al-Maadawi · DA.HEMA — <a href="../index.html#contact">get in touch</a></div></footer>
+</body>
+</html>
