@@ -26,7 +26,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="profile-photo.jpeg" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=optional" rel="stylesheet">
 <script>
 (function(){var d=document.documentElement;try{var t=localStorage.getItem('theme')||'dark';d.setAttribute('data-theme',t);var l=localStorage.getItem('lang');if(l==='ar'){d.setAttribute('lang','ar');d.setAttribute('dir','rtl');}}catch(e){}})();
 </script>
@@ -47,7 +49,7 @@ html[data-theme="light"]{
   --shadow:0 18px 40px -30px rgba(20,24,33,.35);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
 body{
   margin:0; background:var(--bg); color:var(--text);
   font-family:var(--font-body); font-size:16px; line-height:1.65;
@@ -582,7 +584,7 @@ html,body{background:var(--bg,#050a12);color:var(--text,#eaf3ff)}
 html[data-intro2]{overflow:hidden}
 #i2-root.i2-light #i2-count,#i2-root.i2-light #i2-bar,#i2-root.i2-light #i2-vig,#i2-root.i2-light #i2-grain,#i2-root.i2-light #i2-skip{display:none}
 </style>
-<link rel="stylesheet" href="assets/intro/intro2.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/intro/intro2.css">
 <script>
 /* Intro bootstrap: paint a complete static intro first, then (only when this visit plays 3D)
    pull three.js + the character after the page is up. No black screen, ever. */
@@ -715,7 +717,7 @@ html[data-intro2]{overflow:hidden}
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <a href="Ibrahim_Al-Maadawi_CV.pdf" download class="btn btn-primary btn-sm btn-cv">
+      <a href="Ibrahim_Al-Maadawi_CV.pdf" download class="btn btn-primary btn-sm btn-cv" aria-label="Download the CV as PDF">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
         <span class="btn-cv-label" data-en="Download CV" data-ar="تحميل السيرة">Download CV</span>
       </a>
@@ -1045,7 +1047,7 @@ html[data-intro2]{overflow:hidden}
   <div class="wrap">
     <span class="eyebrow" data-en="Experience" data-ar="الخبرة">Experience</span>
     <h2 data-en="Where I've worked" data-ar="أين عملت">Where I've worked</h2>
-    <div class="timeline">
+    <div class="tl-years" role="group" aria-label="Jump to a year"><button class="tl-year" type="button" data-year="2025">2025</button><button class="tl-year" type="button" data-year="2026">2026</button></div><div class="timeline"><div class="tl-progress" aria-hidden="true"></div>
 
       <article class="job">
         <div class="job-head">
@@ -1053,9 +1055,8 @@ html[data-intro2]{overflow:hidden}
             <h3 data-en="Freelance Data Analyst" data-ar="محلل بيانات مستقل">Freelance Data Analyst</h3>
             <div class="org" data-en="Self-employed" data-ar="عمل حر">Self-employed</div>
           </div>
-          <div class="when" data-en="02/2026 – Present · Remote" data-ar="02/2026 – الآن · عن بُعد">02/2026 – Present · Remote</div>
-        </div>
-        <ul>
+          <div class="when" data-en="02/2026 – Present · Remote" data-ar="02/2026 – الآن · عن بُعد">02/2026 – Present · Remote</div><button class="job-toggle" type="button" aria-expanded="true" aria-controls="job-1"><span class="job-toggle-label">Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+        <ul id="job-1">
           <li data-en="End-to-end analysis for small clients: clean the dataset, answer the questions in SQL, hand over a dashboard in Power BI or Excel." data-ar="تحليل كامل للبيانات لعملاء صغار: تنظيف البيانات، الإجابة على الأسئلة بـSQL، وتسليم لوحة تحكم في Power BI أو Excel.">End-to-end analysis for small clients: clean the dataset, answer the questions in SQL, hand over a dashboard in Power BI or Excel.</li>
           <li data-en="Prepare raw files with Python and Pandas before loading them into SQL Server." data-ar="تجهيز الملفات الخام بـPython وPandas قبل تحميلها في SQL Server.">Prepare raw files with Python and Pandas before loading them into SQL Server.</li>
           <li data-en="Agree the questions the report has to answer with the client before building anything." data-ar="الاتفاق مع العميل على الأسئلة اللي التقرير لازم يجاوبها قبل بناء أي حاجة.">Agree the questions the report has to answer with the client before building anything.</li>
@@ -1068,9 +1069,8 @@ html[data-intro2]{overflow:hidden}
             <h3 data-en="Business Intelligence Intern" data-ar="متدرب ذكاء أعمال">Business Intelligence Intern</h3>
             <div class="org" data-en="Digital Egypt Pioneers Initiative (DEPI)" data-ar="مبادرة مصر الرقمية (DEPI)">Digital Egypt Pioneers Initiative (DEPI)</div>
           </div>
-          <div class="when" data-en="11/2025 – 06/2026" data-ar="11/2025 – 06/2026">11/2025 – 06/2026</div>
-        </div>
-        <ul>
+          <div class="when" data-en="11/2025 – 06/2026" data-ar="11/2025 – 06/2026">11/2025 – 06/2026</div><button class="job-toggle" type="button" aria-expanded="true" aria-controls="job-2"><span class="job-toggle-label">Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+        <ul id="job-2">
           <li data-en="Completed DEPI's Business Intelligence professional track, from data engineering through to reporting." data-ar="أكملت مسار ذكاء الأعمال الاحترافي في DEPI، من هندسة البيانات لحد التقارير.">Completed DEPI's Business Intelligence professional track, from data engineering through to reporting.</li>
           <li data-en="Built the Trek BI Portal, consolidating metrics from several departments into one platform." data-ar="بنيت Trek BI Portal لتجميع مؤشرات عدة أقسام في منصة واحدة.">Built the Trek BI Portal, consolidating metrics from several departments into one platform.</li>
           <li data-en="Worked with a cross-functional team across the project lifecycle, from raw data to the delivered report." data-ar="اشتغلت مع فريق متعدد التخصصات على دورة المشروع كاملة، من البيانات الخام للتقرير النهائي.">Worked with a cross-functional team across the project lifecycle, from raw data to the delivered report.</li>
@@ -1083,9 +1083,8 @@ html[data-intro2]{overflow:hidden}
             <h3 data-en="Coordinator &amp; Chief Marketing Officer" data-ar="المنسق ومدير التسويق التنفيذي">Coordinator &amp; Chief Marketing Officer</h3>
             <div class="org">LearnEra</div>
           </div>
-          <div class="when" data-en="Current" data-ar="حاليًا">Current</div>
-        </div>
-        <ul>
+          <div class="when" data-en="Current" data-ar="حاليًا">Current</div><button class="job-toggle" type="button" aria-expanded="true" aria-controls="job-3"><span class="job-toggle-label">Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+        <ul id="job-3">
           <li data-en="Run marketing: campaigns, brand identity and student acquisition." data-ar="إدارة التسويق: الحملات والهوية والاستقطاب الطلابي.">Run marketing: campaigns, brand identity and student acquisition.</li>
           <li data-en="Coordinate the team and the course programme day to day." data-ar="تنسيق الفريق وبرنامج الدورات يوميًا.">Coordinate the team and the course programme day to day.</li>
           <li data-en="Track course performance and marketing return with data instead of guesswork." data-ar="متابعة أداء الدورات وعائد التسويق بالبيانات بدل التخمين.">Track course performance and marketing return with data instead of guesswork.</li>
@@ -1108,16 +1107,22 @@ html[data-intro2]{overflow:hidden}
   <div class="wrap">
     <span class="eyebrow" data-en="Tools" data-ar="الأدوات">Tools</span>
     <h2 data-en="What I work with" data-ar="اللي بشتغل بيه">What I work with</h2>
-    <div class="skills-grid">
-      <div class="skill"><h3>Power BI</h3><p data-en="Data model, DAX measures, report pages" data-ar="نموذج بيانات، مقاييس DAX، صفحات تقارير">Data model, DAX measures, report pages</p></div>
-      <div class="skill"><h3>Python</h3><p data-en="Pandas, NumPy, Jupyter, EDA" data-ar="Pandas وNumPy وJupyter والتحليل الاستكشافي">Pandas, NumPy, Jupyter, EDA</p></div>
-      <div class="skill"><h3>SQL Server</h3><p data-en="T-SQL, joins, views, KPI queries" data-ar="T-SQL، ربط الجداول، العروض، استعلامات المؤشرات">T-SQL, joins, views, KPI queries</p></div>
-      <div class="skill"><h3>Excel</h3><p data-en="Power Query, pivots, dashboards" data-ar="Power Query، الجداول المحورية، لوحات التحكم">Power Query, pivots, dashboards</p></div>
-      <div class="skill"><h3>Streamlit</h3><p data-en="Multi-page apps, filters, live dashboards" data-ar="تطبيقات متعددة الصفحات، فلاتر، داشبوردات حية">Multi-page apps, filters, live dashboards</p></div>
+    <p class="eco-lede" data-en="9 tools across 10 projects. Pick one to see the projects that use it." data-ar="9 أداة على 10 مشروع. اختار أداة تشوف المشاريع اللي بتستخدمها.">9 tools across 10 projects. Pick one to see the projects that use it.</p>
+    <div class="eco" role="group" aria-label="Technology ecosystem: pick a tool to see the projects that use it">
+      <button class="eco-node eco-major" type="button" data-tool="Python" data-count="9" aria-pressed="false" style="--share:90%"><span class="eco-name">Python</span><span class="eco-meta"><b>9</b> <span data-en="projects" data-ar="مشاريع">projects</span></span><span class="eco-bar" aria-hidden="true"><i></i></span></button>
+      <button class="eco-node eco-major" type="button" data-tool="SQL Server" data-count="6" aria-pressed="false" style="--share:60%"><span class="eco-name">SQL Server</span><span class="eco-meta"><b>6</b> <span data-en="projects" data-ar="مشاريع">projects</span></span><span class="eco-bar" aria-hidden="true"><i></i></span></button>
+      <button class="eco-node" type="button" data-tool="Power BI" data-count="4" aria-pressed="false" style="--share:40%"><span class="eco-name">Power BI</span><span class="eco-meta"><b>4</b> <span data-en="projects" data-ar="مشاريع">projects</span></span><span class="eco-bar" aria-hidden="true"><i></i></span></button>
+      <button class="eco-node" type="button" data-tool="Excel" data-count="4" aria-pressed="false" style="--share:40%"><span class="eco-name">Excel</span><span class="eco-meta"><b>4</b> <span data-en="projects" data-ar="مشاريع">projects</span></span><span class="eco-bar" aria-hidden="true"><i></i></span></button>
+      <button class="eco-node" type="button" data-tool="SQL" data-count="1" aria-pressed="false" style="--share:10%"><span class="eco-name">SQL</span><span class="eco-meta"><b>1</b> <span data-en="project" data-ar="مشروع">project</span></span><span class="eco-bar" aria-hidden="true"><i></i></span></button>
+      <button class="eco-node" type="button" data-tool="Streamlit" data-count="1" aria-pressed="false" style="--share:10%"><span class="eco-name">Streamlit</span><span class="eco-meta"><b>1</b> <span data-en="project" data-ar="مشروع">project</span></span><span class="eco-bar" aria-hidden="true"><i></i></span></button>
+      <button class="eco-node" type="button" data-tool="dbt" data-count="1" aria-pressed="false" style="--share:10%"><span class="eco-name">dbt</span><span class="eco-meta"><b>1</b> <span data-en="project" data-ar="مشروع">project</span></span><span class="eco-bar" aria-hidden="true"><i></i></span></button>
+      <button class="eco-node" type="button" data-tool="DuckDB" data-count="1" aria-pressed="false" style="--share:10%"><span class="eco-name">DuckDB</span><span class="eco-meta"><b>1</b> <span data-en="project" data-ar="مشروع">project</span></span><span class="eco-bar" aria-hidden="true"><i></i></span></button>
+      <button class="eco-node" type="button" data-tool="Plotly" data-count="1" aria-pressed="false" style="--share:10%"><span class="eco-name">Plotly</span><span class="eco-meta"><b>1</b> <span data-en="project" data-ar="مشروع">project</span></span><span class="eco-bar" aria-hidden="true"><i></i></span></button>
     </div>
-    <p class="skill-more" data-en="Also: Git and GitHub, Jupyter notebooks, data cleaning, exploratory analysis and KPI design." data-ar="كمان: Git وGitHub، دفاتر Jupyter، تنظيف البيانات، التحليل الاستكشافي، وتصميم المؤشرات.">Also: Git and GitHub, Jupyter notebooks, data cleaning, exploratory analysis and KPI design.</p>
+    <p class="eco-status" id="ecoStatus" aria-live="polite"></p>
+    <p class="eco-practice" data-en="Also part of the work, with no project count attached: data modelling, data cleaning, exploratory analysis, KPI design, Git and GitHub." data-ar="وكمان جزء من الشغل من غير عدّاد مشاريع: نمذجة البيانات، تنظيفها، التحليل الاستكشافي، تصميم المؤشرات، وGit وGitHub.">Also part of the work, with no project count attached: data modelling, data cleaning, exploratory analysis, KPI design, Git and GitHub.</p>
   </div>
-</section>
+  </section>
 
 <section class="section" id="certificates">
   <div class="wrap">
