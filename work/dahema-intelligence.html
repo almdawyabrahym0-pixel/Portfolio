@@ -105,6 +105,16 @@ footer a{color:var(--muted);text-decoration:none}
   .pager .next{text-align:start}
   .flow{grid-template-columns:1fr 1fr}
 }
+
+/* workflow: the five states a decision moves through */
+.flow-steps{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:16px 0 6px; padding:0; list-style:none; counter-reset:step}
+.flow-steps li{position:relative; border:1px solid var(--border); border-radius:12px; padding:14px 14px 13px; background:rgba(201,212,226,.03)}
+.flow-steps li:not(:last-child)::after{content:"\2192"; position:absolute; inset-inline-end:-11px; top:50%; transform:translateY(-50%); color:var(--accent); font-size:.9rem; z-index:2}
+.flow-steps b{display:block; font-size:.92rem; margin-bottom:5px}
+.flow-steps b::before{counter-increment:step; content:counter(step) ". "; color:var(--accent)}
+.flow-steps span{display:block; font-size:.84rem; color:var(--muted); line-height:1.55}
+@media (max-width:820px){.flow-steps{grid-template-columns:1fr 1fr}.flow-steps li:not(:last-child)::after{display:none}}
+@media (max-width:520px){.flow-steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -124,14 +134,27 @@ footer a{color:var(--muted);text-decoration:none}
     <li><b>7</b><span>roles enforced on the server, with cross-tenant isolation tests</span></li>
     <li><b>0</b><span>paid APIs: every forecast and plan is fitted inside the app</span></li>
   </ul>
-  <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#overview">Product overview</a></li><li><a href="#problem">The problem it solves</a></li><li><a href="#architecture">System architecture</a></li><li><a href="#pipeline">Data processing pipeline</a></li><li><a href="#forecasting">AI forecasting</a></li><li><a href="#inventory">Inventory optimisation</a></li><li><a href="#rbac">Role-based access control</a></li><li><a href="#testing">Testing and validation</a></li><li><a href="#ci">CI history</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#screens">The product screens</a></li><li><a href="#links">Live application and repository</a></li></ol></nav>
+  <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#overview">Product overview</a></li><li><a href="#problem">The problem it solves</a></li><li><a href="#workflow">How a decision moves through it</a></li><li><a href="#architecture">System architecture</a></li><li><a href="#pipeline">Data processing pipeline</a></li><li><a href="#forecasting">AI forecasting</a></li><li><a href="#inventory">Inventory optimisation</a></li><li><a href="#technical">Technical highlights</a></li><li><a href="#rbac">Role-based access control</a></li><li><a href="#testing">Testing and validation</a></li><li><a href="#ci">CI history</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#screens">The product screens</a></li><li><a href="#links">Live application and repository</a></li></ol></nav>
   <article>
     <section id="overview"><h2>Product overview</h2>
       <p>DA.HEMA Intelligence turns a business's own operations file into a decision someone can sign. A file is imported and checked, demand is forecast with the error the winning model was scored on, a purchase plan is built inside a spend budget and a storage limit, and the decision waits for a named person with the right role before anything is ordered.</p>
       <p>Every figure on the dashboard prints its own formula and the columns it was counted from, so a number can be traced back to the file rather than trusted. The interface runs in Arabic and English with a real right-to-left layout.</p>
       <div class="stack"><span>Python 3.10+</span><span>FastAPI</span><span>Pydantic v2</span><span>SQLAlchemy 2</span><span>Alembic</span><span>SQLite · PostgreSQL</span><span>Argon2id</span><span>pytest · GitHub Actions</span></div>
     </section>
-    <section id="problem"><h2>The problem it solves</h2>
+  
+  <section id="workflow"><h2>How a decision moves through it</h2>
+      <p>The product has one path, and every step of it is visible in the interface. Nothing skips a step, and nothing is ordered without the last one.</p>
+      <ol class="flow-steps">
+        <li><b>Upload</b><span>A CSV, XLSX or JSON file up to 25 MB and 200,000 rows, or a table read from an attached PostgreSQL or MySQL server.</span></li>
+        <li><b>Data quality</b><span>The import run reports rows accepted and rejected, missing cells, duplicate rows and the type detected per column, and keeps a score with the run that produced it.</span></li>
+        <li><b>Forecast</b><span>Five models are fitted and scored on months they never saw; the winner is chosen by measured error, with MAE and a low-to-high range shown beside it.</span></li>
+        <li><b>Optimisation</b><span>A linear programme builds the purchase plan inside a budget and a storage limit, and reports the constraint that stopped it and what ten percent more would buy.</span></li>
+        <li><b>Approval</b><span>The plan becomes a decision that moves through detect, propose, assign, approve, execute and revise. Only a role with approval rights can approve it, and no API key can.</span></li>
+      </ol>
+      <p class="fine">Each step is a screen in the live application, and each figure it prints carries the formula and the columns behind it.</p>
+  </section>
+
+  <section id="problem"><h2>The problem it solves</h2>
       <p>Most small operations run on a spreadsheet and a feeling. The spreadsheet holds the history, but it does not say what to order next month, how much of it, or who decided. A dashboard that only reports the past leaves the actual decision where it was: in a meeting, or in one person's head.</p>
       <p>The product is built around the decision instead of the chart: forecast, plan inside the real constraints, then record who approved it. That is why the plan names the constraint that stopped it, and why nothing is ordered until an approver accepts it.</p>
     </section>
@@ -190,7 +213,23 @@ footer a{color:var(--muted);text-decoration:none}
       <p>The purchase plan maximises planned margin inside a real spend budget and a storage limit. When the optimiser stops short, it names the binding constraint: the budget, the storage, or a product's own shelf life.</p>
       <p>Each line carries its planned spend, its planned margin and the arithmetic behind the reorder point, so a planner can disagree with the plan on its own terms instead of overriding a black box.</p>
     </section>
-    <section id="rbac"><h2>Role-based access control</h2>
+  
+  <section id="technical"><h2>Technical highlights</h2>
+      <p>What the product is built on, taken from its own repository and the jobs that prove it.</p>
+      <ul class="plain">
+        <li><b>Backend.</b> Python 3.10+ with FastAPI, Pydantic v2 and SQLAlchemy 2, with Alembic migrations that run before the process answers a request.</li>
+        <li><b>Database.</b> SQLite by default for a single machine; PostgreSQL for a server. PostgreSQL and MySQL can also be attached as read-only external sources.</li>
+        <li><b>No build step.</b> The interface is plain HTML, CSS and JavaScript served by the same FastAPI process. No Node.js, no bundler, nothing to compile before it runs.</li>
+        <li><b>Authentication.</b> Argon2id password hashing and server-side sessions, with sign-up, sign-in, reset, invitations and seven roles enforced on the server rather than in the page.</li>
+        <li><b>Tenancy.</b> Every tenant-owned row carries its organisation, and tests attempt cross-tenant reads to prove the boundary holds.</li>
+        <li><b>Record keeping.</b> An append-only audit trail records sign-ins, changes and refused actions, and refuses updates and deletes. API keys are shown once, scoped and revocable; webhooks are signed with a per-webhook secret.</li>
+        <li><b>Reports.</b> CSV, XLSX and PDF are written by this project's own code, so a frozen report needs no report library to stay readable.</li>
+        <li><b>Testing.</b> 785 test functions under pytest, a GitHub Actions matrix on Python 3.10, 3.11 and 3.12, plus four further jobs: a clean install, a lock-file check, a coverage run and live PostgreSQL tests.</li>
+        <li><b>Coverage.</b> 91% of the backend application, 8,455 statements with 776 missed, measured by the coverage job at commit 71ab47d.</li>
+      </ul>
+  </section>
+
+  <section id="rbac"><h2>Role-based access control</h2>
       <p>Seven roles are enforced on the server, not hidden in the interface. A role decides which pages open, which decisions a person can approve, and which rows they can read at all, and a cross-tenant isolation test suite proves that one organisation cannot read another's records.</p>
       <p>The approval record is part of the same model: a decision shows who accepted it, when, and under which role, which is what makes the trail worth keeping.</p>
     </section>
