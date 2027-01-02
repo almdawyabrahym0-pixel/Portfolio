@@ -32,24 +32,26 @@
     }, 2500);
   }
 
-  /* search --------------------------------------------------------------- */
+  /* search + combined filters -------------------------------------------- */
   function search() {
     var input = document.getElementById("workSearch");
     var grid = document.getElementById("workGrid");
     if (!input || !grid) return;
     var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
     var empty = document.getElementById("workEmpty");
-    var filters = Array.prototype.slice.call(document.querySelectorAll(".filter"));
-    var active = "all";
+    var clear = document.getElementById("workClear");
+    var filters = Array.prototype.slice.call(document.querySelectorAll(".filter[data-filter]"));
+    var active = [];
 
     function apply() {
       var q = input.value.trim().toLowerCase();
       var shown = 0;
       cards.forEach(function (card) {
+        var cat = " " + (card.getAttribute("data-cat") || "") + " ";
         var text = (card.innerText || "").toLowerCase();
-        var cat = (card.getAttribute("data-cat") || "").toLowerCase();
-        var catOk = active === "all" || cat.indexOf(active) !== -1;
-        var qOk = !q || text.indexOf(q) !== -1;
+        var findings = (card.getAttribute("data-findings") || "").toLowerCase();
+        var catOk = active.every(function (f) { return cat.indexOf(" " + f + " ") !== -1; });
+        var qOk = !q || text.indexOf(q) !== -1 || findings.indexOf(q) !== -1;
         var ok = catOk && qOk;
         card.hidden = !ok;
         if (ok) shown++;
@@ -60,10 +62,27 @@
     input.addEventListener("input", apply);
     filters.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        active = btn.getAttribute("data-filter") || "all";
+        var f = btn.getAttribute("data-filter");
+        if (f === "all") active = [];
+        else {
+          var i = active.indexOf(f);
+          if (i === -1) active.push(f); else active.splice(i, 1);
+        }
+        filters.forEach(function (o) {
+          var of = o.getAttribute("data-filter");
+          o.setAttribute("aria-pressed", String(of === "all" ? active.length === 0 : active.indexOf(of) !== -1));
+        });
         apply();
       });
     });
+    if (clear) clear.addEventListener("click", function () {
+      active = [];
+      filters.forEach(function (o) { o.setAttribute("aria-pressed", String(o.getAttribute("data-filter") === "all")); });
+      input.value = "";
+      apply();
+      input.focus();
+    });
+    apply();
   }
 
   function boot() {
