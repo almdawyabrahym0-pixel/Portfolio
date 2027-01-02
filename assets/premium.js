@@ -236,3 +236,19 @@
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   });
 })();
+
+/* V3.0: certificate category filter -------------------------------------- */
+(function () {
+  var btns = document.querySelectorAll(".cert-filter");
+  var groups = document.querySelectorAll("[data-cert-group]");
+  if (!btns.length || !groups.length) return;
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var want = b.getAttribute("data-cert");
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      groups.forEach(function (g) {
+        g.hidden = !(want === "all" || g.getAttribute("data-cert-group") === want);
+      });
+    });
+  });
+})();

@@ -499,3 +499,41 @@ html[data-intro2] .dh-cursor{opacity:0 !important}
   .card-kpis li{align-items:flex-start}
   .card-kpis b{min-width:66px; font-size:.92rem}
 }
+
+/* ---------- V3.0: recruiter panel ---------------------------------------- */
+.recruiter .recruiter-panel{
+  display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:start;
+  border:1px solid rgba(34,211,238,.22); border-radius:20px; padding:28px 30px;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(34,211,238,.09), transparent 58%),
+    linear-gradient(180deg, var(--surface) 0%, var(--bg-soft) 100%);
+  box-shadow:0 40px 90px -70px rgba(34,211,238,.5);
+}
+.recruiter h2{margin:10px 0 10px; font-size:clamp(1.5rem,2.6vw,2rem)}
+.recruiter-lead{margin:0; color:var(--muted); font-size:.98rem; max-width:60ch}
+.recruiter-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+.recruiter-facts{display:grid; gap:12px; margin:0; padding:0; align-content:start}
+.recruiter-facts div{border-top:1px solid var(--border); padding-top:10px}
+.recruiter-facts div:first-child{border-top:0; padding-top:0}
+.recruiter-facts dt{font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--titanium-2)}
+.recruiter-facts dd{margin:3px 0 0; font-size:.88rem; color:var(--text); font-weight:600; line-height:1.45}
+@media (max-width:860px){ .recruiter .recruiter-panel{grid-template-columns:1fr; gap:22px; padding:22px} }
+
+/* ---------- V3.0: timeline entry types ---------------------------------- */
+.tl-legend{display:flex; flex-wrap:wrap; gap:14px; margin:14px 0 0; padding:0; list-style:none;
+  font-size:.74rem; color:var(--titanium-2)}
+.tl-legend li{display:inline-flex; align-items:center; gap:7px}
+.tl-legend i{width:8px; height:8px; border-radius:50%; display:inline-block}
+.tl-legend .k-employment{background:#22D3EE}
+.tl-legend .k-training{background:#7C93B8}
+.tl-legend .k-independent{background:#5EEAD4}
+.tl-legend .k-education{background:#C9D4E2}
+.job[data-kind="employment"]{border-inline-start:2px solid rgba(34,211,238,.55)}
+.job[data-kind="training"]{border-inline-start:2px solid rgba(124,147,184,.55)}
+.job[data-kind="independent"]{border-inline-start:2px solid rgba(94,234,212,.55)}
+.edu{border-inline-start:2px solid rgba(201,212,226,.45); padding-inline-start:14px}
+
+/* ---------- V3.0: certificate category filter --------------------------- */
+.cert-filters{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 6px}
+.cert-filter{font-size:.78rem}
+.cert-group[hidden]{display:none}

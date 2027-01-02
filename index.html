@@ -770,6 +770,35 @@ html[data-intro2]{overflow:hidden}
   </section>
 
 
+
+<section class="section recruiter" id="recruiter">
+  <div class="wrap">
+    <div class="recruiter-panel">
+      <div class="recruiter-main">
+        <span class="eyebrow" data-en="For recruiters" data-ar="لأصحاب التوظيف">For recruiters</span>
+        <h2 data-en="The 30-second version" data-ar="النسخة في ٣٠ ثانية">The 30-second version</h2>
+        <p class="recruiter-lead" data-en="I take a raw file to a dashboard a business can act on: cleaning in Python, modelling in SQL Server, reporting in Power BI or Excel. Ten public projects with live dashboards, one product built end to end, and a Business Intelligence track at DEPI." data-ar="باخد الملف الخام لحد لوحة تحكم البيزنس يقدر يتصرف عليها: تنظيف بـPython، نمذجة في SQL Server، وتقرير في Power BI أو Excel. عشرة مشاريع عامة بداشبوردات شغالة، ومنتج واحد مبني من الأول للآخر، ومسار ذكاء أعمال في DEPI.">I take a raw file to a dashboard a business can act on: cleaning in Python, modelling in SQL Server, reporting in Power BI or Excel. Ten public projects with live dashboards, one product built end to end, and a Business Intelligence track at DEPI.</p>
+        <div class="recruiter-actions">
+          <a class="btn btn-primary" href="Ibrahim_Al-Maadawi_CV.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+            <span data-en="Download CV" data-ar="تحميل السيرة">Download CV</span>
+          </a>
+          <a class="btn btn-ghost" href="#contact"><span data-en="Hire me" data-ar="وظّفني">Hire me</span></a>
+          <a class="btn btn-ghost" href="mailto:almdawyabrahym0@gmail.com"><span data-en="Email me" data-ar="ابعت إيميل">Email me</span></a>
+        </div>
+      </div>
+      <dl class="recruiter-facts">
+        <div><dt data-en="Role" data-ar="الدور">Role</dt><dd data-en="Data Analyst · Business Intelligence" data-ar="محلل بيانات · ذكاء أعمال">Data Analyst · Business Intelligence</dd></div>
+        <div><dt data-en="Open to" data-ar="متاح لـ">Open to</dt><dd data-en="Data analyst roles, BI roles, dashboard work" data-ar="وظائف تحليل بيانات، ذكاء أعمال، وشغل داشبوردات">Data analyst roles, BI roles, dashboard work</dd></div>
+        <div><dt data-en="Based in" data-ar="الإقامة">Based in</dt><dd data-en="Tanta, Egypt" data-ar="طنطا، مصر">Tanta, Egypt</dd></div>
+        <div><dt data-en="Languages" data-ar="اللغات">Languages</dt><dd data-en="Arabic (native) · English (professional)" data-ar="عربي (أصلي) · إنجليزي (احترافي)">Arabic (native) · English (professional)</dd></div>
+        <div><dt data-en="Studying" data-ar="الدراسة">Studying</dt><dd data-en="Information Systems, Tanta · third year" data-ar="نظم المعلومات، طنطا · الفرقة التالتة">Information Systems, Tanta · third year</dd></div>
+        <div><dt data-en="Most recent" data-ar="الأحدث">Most recent</dt><dd data-en="Co-Founder &amp; CMO at LearnEra · BI track at DEPI" data-ar="المؤسس المشارك ومدير التسويق في LearnEra · مسار ذكاء أعمال في DEPI">Co-Founder &amp; CMO at LearnEra · BI track at DEPI</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
 <section class="section featured" id="featured">
   <div class="wrap">
     <div class="featured-panel">
@@ -1103,9 +1132,15 @@ html[data-intro2]{overflow:hidden}
   <div class="wrap">
     <span class="eyebrow" data-en="Experience" data-ar="الخبرة">Experience</span>
     <h2 data-en="Where I've worked" data-ar="أين عملت">Where I've worked</h2>
-    <div class="tl-years" role="group" aria-label="Jump to a year"><button class="tl-year" type="button" data-year="2025">2025</button><button class="tl-year" type="button" data-year="2026">2026</button></div><div class="timeline"><div class="tl-progress" aria-hidden="true"></div>
+    <div class="tl-years" role="group" aria-label="Jump to a year"><button class="tl-year" type="button" data-year="2025">2025</button><button class="tl-year" type="button" data-year="2026">2026</button></div>
+    <ul class="tl-legend" aria-label="Entry types">
+      <li><i class="k-employment"></i><span data-en="Employment" data-ar="توظيف">Employment</span></li>
+      <li><i class="k-training"></i><span data-en="Training" data-ar="تدريب">Training</span></li>
+      <li><i class="k-independent"></i><span data-en="Independent projects" data-ar="مشاريع مستقلة">Independent projects</span></li>
+      <li><i class="k-education"></i><span data-en="Education" data-ar="تعليم">Education</span></li>
+    </ul><div class="timeline"><div class="tl-progress" aria-hidden="true"></div>
 
-      <article class="job">
+      <article class="job" data-kind="independent">
         <div class="job-head">
           <div>
             <h3 data-en="Independent Data Projects" data-ar="مشاريع بيانات مستقلة">Independent Data Projects</h3>
@@ -1119,7 +1154,7 @@ html[data-intro2]{overflow:hidden}
         </ul>
       </article>
 
-      <article class="job">
+      <article class="job" data-kind="training">
         <div class="job-head">
           <div>
             <h3 data-en="Business Intelligence Intern" data-ar="متدرب ذكاء أعمال">Business Intelligence Intern</h3>
@@ -1133,7 +1168,7 @@ html[data-intro2]{overflow:hidden}
         </ul>
       </article>
 
-      <article class="job">
+      <article class="job" data-kind="employment">
         <div class="job-head">
           <div>
             <h3 data-en="Co-Founder &amp; Chief Marketing Officer" data-ar="المؤسس المشارك ومدير التسويق التنفيذي">Co-Founder &amp; Chief Marketing Officer</h3>
@@ -1184,7 +1219,12 @@ html[data-intro2]{overflow:hidden}
   <div class="wrap">
     <span class="eyebrow" data-en="Certificates" data-ar="الشهادات">Certificates</span>
     <h2 data-en="Tracks and certificates" data-ar="المسارات والشهادات">Tracks and certificates</h2>
-    <div class="cert-group">
+    <div class="cert-filters" role="group" aria-label="Filter certificates">
+      <button class="filter cert-filter" type="button" data-cert="all" aria-pressed="true" data-en="All" data-ar="الكل">All</button>
+      <button class="filter cert-filter" type="button" data-cert="data" aria-pressed="false" data-en="Data &amp; BI" data-ar="بيانات وذكاء أعمال">Data &amp; BI</button>
+      <button class="filter cert-filter" type="button" data-cert="professional" aria-pressed="false" data-en="Marketing &amp; professional skills" data-ar="تسويق ومهارات مهنية">Marketing &amp; professional skills</button>
+    </div>
+    <div class="cert-group" data-cert-group="data">
       <h3 class="cert-group-title" data-en="Data &amp; Business Intelligence" data-ar="تحليل البيانات وذكاء الأعمال">Data &amp; Business Intelligence</h3>
       <div class="cert-list">
       <div class="cert cert-track">
@@ -1235,7 +1275,7 @@ html[data-intro2]{overflow:hidden}
       </div>
       </div>
     </div>
-    <div class="cert-group">
+    <div class="cert-group" data-cert-group="professional">
       <h3 class="cert-group-title" data-en="Marketing &amp; Professional Skills" data-ar="التسويق والمهارات المهنية">Marketing &amp; Professional Skills</h3>
       <div class="cert-list">
       <div class="cert"><a class="cert-thumb" href="https://github.com/almdawyabrahym0-pixel/My-Certificates/blob/main/Marketing/LinkedIn_Content_and_Creative_Design_Certification_2026.pdf" target="_blank" rel="noopener" aria-label="Open the certificate document"><img src="assets/certs/linkedin-content-and-creative-design-certification-2026.jpg" alt="First page of the LinkedIn Content and Creative Design Certification certificate" loading="lazy" decoding="async"></a>
