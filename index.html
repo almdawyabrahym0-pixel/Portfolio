@@ -584,7 +584,7 @@ html,body{background:var(--bg,#050a12);color:var(--text,#eaf3ff)}
 html[data-intro2]{overflow:hidden}
 #i2-root.i2-light #i2-count,#i2-root.i2-light #i2-bar,#i2-root.i2-light #i2-vig,#i2-root.i2-light #i2-grain,#i2-root.i2-light #i2-skip{display:none}
 </style>
-<link rel="stylesheet" href="assets/intro/intro2.css">
+<link rel="stylesheet" href="assets/intro/intro2.css?v=2">
 <script>
 /* Intro bootstrap: paint a complete static intro first, then (only when this visit plays 3D)
    pull three.js + the character after the page is up. No black screen, ever. */
@@ -674,7 +674,7 @@ html[data-intro2]{overflow:hidden}
   };
   window.__i2bytes(0);
 
-  var files = ["assets/intro/meshopt_decoder.js", "assets/intro/three.min.js", "assets/intro/GLTFLoader.js", "assets/intro/intro2.js?v=3"];
+  var files = ["assets/intro/meshopt_decoder.js", "assets/intro/three.min.js", "assets/intro/GLTFLoader.js", "assets/intro/intro2.js?v=4"];
   var sizes = [25217, 607784, 103311, 24000];
   function next(i) {
     if (window.__i2abort || i >= files.length) return;
