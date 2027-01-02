@@ -320,8 +320,8 @@
     { t: 3.9,  p: [1.7, 1.90, 9.0],  l: [0.0, 1.30, 0.0] },
     { t: 6.3,  p: [0.0, 2.05, 9.4],  l: [0.0, 1.45, 0.0] },
     { t: 8.7,  p: [0.0, 2.40, 9.5],  l: [0.0, 1.80, 0.0] },
-    { t: 11.2, p: [0.0, 2.70, 9.8],  l: [0.0, 1.92, 0.0] },
-    { t: 13.2, p: [0.0, 2.66, 9.9],  l: [0.0, 1.88, 0.0] }
+    { t: 11.2, p: [0.0, 2.62, 9.3],  l: [0.0, 1.86, 0.0] },
+    { t: 13.2, p: [0.0, 2.58, 9.4],  l: [0.0, 1.82, 0.0] }
   ];
   function smooth(x) { return x * x * (3 - 2 * x); }
   function lerp(a, b, k) { return a + (b - a) * k; }
@@ -448,8 +448,8 @@
     var fieldDim = 1 - 0.7 * Math.min(1, Math.max(0, (t - 8.3) / 1.5));
     pMat.opacity = (0.28 + 0.55 * near) * fieldDim;
     // the figure steps back into the pool of light as the name takes the frame
-    figure.position.y = -0.85 * endFade;
-    figure.scale.setScalar(1.18 - 0.22 * endFade);
+    figure.position.y = -1.02 * endFade;
+    figure.scale.setScalar(1.18 - 0.10 * endFade);
     key.intensity = (0.22 + 1.1 * spot) * (1 - 0.62 * endFade);
     rim.intensity = (2.4 + 4.0 * Math.min(1, Math.max(0, (t - 5.2) / 2.0))) * (1 - 0.35 * endFade);
     back.intensity = 5.8 + 3.8 * Math.min(1, Math.max(0, (t - 3.6) / 1.8));

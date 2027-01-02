@@ -22,8 +22,8 @@ html[data-intro2="on"],html[data-intro2="on"] body{overflow:hidden!important;hei
   color:#eef4ff;text-shadow:0 0 34px rgba(90,200,255,.28)}
 .i2-cap .i2-s{display:block;margin-top:10px;font:400 clamp(12px,1.3vw,15px)/1.5 var(--font-body,sans-serif);color:#93a3bb;max-width:34ch}
 
-#i2-final{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:0;text-align:center;padding:0 6vw clamp(40px,8vh,90px);opacity:0;pointer-events:none;transition:opacity .7s ease}
+#i2-final{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:0;text-align:center;padding:13vh 6vw 0;opacity:0;pointer-events:none;transition:opacity .7s ease}
 #i2-final.on{opacity:1;pointer-events:auto}
 #i2-final .i2-eyebrow{font:600 10px/1 var(--font-body,sans-serif);letter-spacing:.42em;color:#7cc9e6;opacity:.9;margin-bottom:20px}
 #i2-final .i2-name{font:800 clamp(30px,6.4vw,74px)/.98 var(--font-display,sans-serif);letter-spacing:-.02em;margin:0;
@@ -45,7 +45,7 @@ html[data-intro2="on"],html[data-intro2="on"] body{overflow:hidden!important;hei
 #i2-final.marked .i2-cta{opacity:1;transform:none;transition-delay:.25s}
 #i2-final .i2-cta:hover{border-color:rgba(140,240,255,.9);transform:translateY(-1px)}
 #i2-final .i2-cta svg{width:13px;height:13px}
-#i2-final .i2-again{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,4vh);margin:0;background:none;border:0;cursor:pointer;color:#7f92aa;
+#i2-final .i2-again{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,4vh);margin:0;background:none;border:0;cursor:pointer;color:#9db0c8;text-shadow:0 1px 10px rgba(0,0,0,.95);
   font:500 11px/1 var(--font-body,sans-serif);letter-spacing:.22em;text-transform:uppercase;padding:8px;
   opacity:0;pointer-events:none;transition:opacity .4s ease}
 #i2-final.done .i2-again{opacity:1;pointer-events:auto}
