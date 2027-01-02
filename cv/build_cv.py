@@ -71,7 +71,7 @@ EXPERIENCE = [
         ],
     },
     {
-        "title": "Business Intelligence Intern",
+        "title": "Business Intelligence Trainee",
         "dates": "11/2025 \u2013 06/2026",
         "org": "Digital Egypt Pioneers Initiative | Cairo, Egypt",
         "bullets": [

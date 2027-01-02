@@ -537,3 +537,15 @@ html[data-intro2] .dh-cursor{opacity:0 !important}
 .cert-filters{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 6px}
 .cert-filter{font-size:.78rem}
 .cert-group[hidden]{display:none}
+
+/* ---------- V4.0: dataset-type badge + hero roles ------------------------ */
+.card-type{
+  font:600 .62rem/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em;
+  text-transform:uppercase; padding:4px 7px; border-radius:6px; white-space:nowrap;
+  border:1px solid rgba(201,212,226,.22); color:var(--titanium-2); background:rgba(201,212,226,.05);
+}
+.card-top{flex-wrap:wrap}
+.hero-roles{
+  margin:12px 0 0; font-size:.82rem; color:var(--titanium-2); letter-spacing:.01em;
+}
+.hero-roles b{color:var(--text); font-weight:600}
