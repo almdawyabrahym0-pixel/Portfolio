@@ -23,6 +23,13 @@
       el.style.transitionDelay = Math.min(i % 4, 3) * 45 + "ms";
       io.observe(el);
     });
+    // Safety net: if the observer never reports (an engine quirk, a blocked
+    // callback, a script error above), nothing stays invisible for long.
+    setTimeout(function () {
+      Array.prototype.forEach.call(targets, function (el) {
+        if (!el.classList.contains("is-in")) el.classList.add("is-in");
+      });
+    }, 2500);
   }
 
   /* search --------------------------------------------------------------- */
