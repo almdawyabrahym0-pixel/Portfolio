@@ -52,7 +52,7 @@ SUMMARY = (
     "Data Analyst with a strong foundation in Business Information Systems. Proven track "
     "record in transforming complex datasets into actionable insights using Python, SQL, and "
     "Power BI. Experienced in delivering end-to-end analytics solutions, from data cleaning to "
-    "building interactive dashboards, for 7 freelance clients and collaborative projects. "
+    "building interactive dashboards. "
     "Eleven projects are listed below: ten with a live dashboard and one with a live demo."
 )
 
@@ -80,7 +80,7 @@ EXPERIENCE = [
             "Developed the Gold Views that the team's Power BI dashboards and Streamlit "
             "self-service platform were built on, giving both one consistent reporting layer.",
             "Collaborated with a cross-functional team across the project lifecycle, from raw "
-            "data engineering to production, and defined 5+ core Key Performance Indicators "
+            "data engineering to production, and defined the core Key Performance Indicators "
             "(KPIs) aligned with business objectives.",
         ],
     },
@@ -89,12 +89,12 @@ EXPERIENCE = [
         "dates": "02/2026 \u2013 Present",
         "org": "Freelancer | Remote",
         "bullets": [
-            "Delivered end-to-end analytics for 7 clients, from raw files in Python to a Power "
-            "BI or Excel dashboard.",
+            "Delivered end-to-end analytics for freelance clients, from raw files in Python to a "
+            "Power BI or Excel dashboard.",
             "Wrote the T-SQL views behind them with multi-table joins, subqueries, CTEs and "
             "RANK() window functions, and optimized query performance.",
-            "Automated preprocessing in Python (Pandas) across 15,000+ rows of raw data, "
-            "replacing manual spreadsheet steps.",
+            "Automated preprocessing in Python (Pandas) on raw files that had been handled by "
+            "hand in spreadsheets, and replaced the manual steps.",
         ],
     },
 ]
@@ -113,17 +113,16 @@ EDUCATION = [
 
 SKILLS = [
     ("Programming &amp; Query Languages",
-     "Python (Pandas, NumPy, Matplotlib, Seaborn), SQL Server / T-SQL, MySQL, Oracle"),
+     "Python (Pandas, NumPy, Matplotlib, Seaborn), SQL Server / T-SQL, DuckDB"),
     ("Data Warehousing &amp; Modeling",
      "Data Warehouse Design, Schema Design, Gold Views, ETL"),
     ("Data Visualization &amp; BI",
-     "Power BI, Tableau, Advanced Excel (PivotTables, Pivot Charts, Power Query, "
+     "Power BI, Advanced Excel (PivotTables, Pivot Charts, Power Query, "
      "VLOOKUP/XLOOKUP, Slicers &amp; Timelines)"),
-    ("Tools &amp; Platforms", "Git, GitHub, Jupyter Notebooks, Nafezly, Khamsat, Mostaql"),
-    ("Cloud &amp; ETL", "AWS, Azure, Google Cloud, ETL Pipelines"),
+    ("Tools &amp; Platforms", "Git, GitHub, Jupyter Notebooks, Streamlit"),
     ("Core Competencies",
-     "Data Cleaning, Data Analysis, Exploratory Data Analysis (EDA), Statistical Analysis, "
-     "Requirements Gathering"),
+     "Data Cleaning, Data Analysis, Exploratory Data Analysis (EDA), Descriptive "
+     "Statistics, KPI Design"),
 ]
 
 PROJECTS = [
@@ -152,7 +151,8 @@ PROJECTS = [
         "title": "Spotify App Data Analysis",
         "tech": "Python, Data Wrangling",
         "bullet": "Cleaned and analyzed 100 Spotify tracks carrying 252.46bn streams, finding Pop "
-                  "on 17 of the 100 tracks and the US supplying 52 artists against the UK\u2019s 18.",
+                  "on 17 of the 100 tracks and 52 of the 100 coming from US artists against the "
+                  "UK\u2019s 18.",
         "link": "github.com/almdawyabrahym0-pixel/Spotify-application-data-analysis",
         "live": True,
     },
@@ -169,7 +169,7 @@ PROJECTS = [
         "title": "Chocolate Sales Analysis",
         "tech": "Excel, Power BI, Data Analytics",
         "bullet": "Analyzed the end-to-end sales lifecycle of a chocolate company using advanced "
-                  "Excel and Power BI, evaluating product profitability to support data-driven "
+                  "Excel and Power BI, evaluating product and channel revenue to support data-driven "
                   "sales strategies.",
         "link": "github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis",
         "live": True,
@@ -193,10 +193,11 @@ PROJECTS = [
     },
     {
         "title": "Social Pulse: Teen Mental Health Analytics",
-        "tech": "Social Media Data Analysis, Statistical Insight",
-        "bullet": "Delivered a correlational study examining how social media use relates to "
-                  "adolescent sleep, stress and academic performance, linking 1,200 records to "
-                  "behavioral patterns.",
+        "tech": "Social Media Data Analysis, Descriptive Statistics",
+        "bullet": "Ran a correlational study over 1,200 teenagers on how social media use relates to "
+                  "sleep, stress and academic performance, and reported what it found: the "
+                  "correlation is effectively zero (-0.01 to 0.03) and the deliverable is the "
+                  "comparison, not a causal claim.",
         "link": "github.com/almdawyabrahym0-pixel/Social-Pulse-Teen-Mental-Health-Analytics",
         "live": True,
     },
