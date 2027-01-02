@@ -12,7 +12,8 @@
   var mobile = Math.min(window.innerWidth, window.innerHeight) < 700;
   var lowPower = mobile || (navigator.hardwareConcurrency || 4) <= 4;
   var DUR = 13.2;                        // seconds of choreography before the CTA holds
-  var TS = 11.5 / 13.2;                  // play that choreography in 11.5s (brief: 8-12s)
+  var START = 6.25;                      // one beat, not six: open on the last world
+  var TS = 3.0 / (DUR - START);          // 3.0s from first frame to the CTA (was 11.5s)
   var host = document.getElementById("i2-root");
   var canvas = document.getElementById("i2-canvas");
   var bar = document.getElementById("i2-bar");
@@ -353,7 +354,7 @@
   var countIdx = countEl ? countEl.querySelector("b") : null;
   function syncCounter(t) {
     if (!countPct) return;
-    countPct.textContent = Math.round(Math.min(1, t / DUR) * 100) + "%";
+    countPct.textContent = Math.round(Math.max(0, Math.min(1, (t - START) / (DUR - START))) * 100) + "%";
     var scene = t < 3.2 ? "01" : t < 6.1 ? "02" : t < 8.5 ? "03" : t < 10.1 ? "04" : "05";
     if (countIdx.textContent !== scene) countIdx.textContent = scene;
   }
@@ -378,7 +379,7 @@
   }
 
   /* ---------- loop ---------- */
-  var elapsed = 0, last = 0, startAt = 0, pausedTotal = 0, hiddenAt = 0, lastDom = 0;
+  var elapsed = START, last = 0, startAt = 0, pausedTotal = 0, hiddenAt = 0, lastDom = 0;
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) hiddenAt = performance.now();
     else if (hiddenAt) { pausedTotal += performance.now() - hiddenAt; hiddenAt = 0; }
@@ -389,12 +390,12 @@
     if (!last) last = now;
     var dt = Math.min(1 / 30, (now - last) / 1000); last = now;
     // wall-clock timeline: the choreography keeps its real length on slow devices too
-    elapsed = (now - startAt - pausedTotal) / 1000 / TS;
+    elapsed = START + (now - startAt - pausedTotal) / 1000 / TS;
     if (finished) elapsed = DUR;
     var t = Math.min(elapsed, DUR + 0.001);
 
     cameraAt(t);
-    var p = Math.min(1, elapsed / DUR);
+    var p = Math.max(0, Math.min(1, (elapsed - START) / (DUR - START)));
     if (now - lastDom > 160) {
       lastDom = now;
       if (bar) bar.style.width = (p * 100).toFixed(1) + "%";
@@ -523,7 +524,7 @@
   var again = document.getElementById("i2-again");
   if (again) again.addEventListener("click", function (e) {
     e.preventDefault();
-    elapsed = 0; last = 0; startAt = performance.now(); pausedTotal = 0;
+    elapsed = START; last = 0; startAt = performance.now(); pausedTotal = 0;
     final.classList.remove("on"); final.classList.remove("marked"); final.classList.remove("done");
     finalDone = false;
     shown = [];
