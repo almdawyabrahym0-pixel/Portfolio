@@ -341,3 +341,53 @@ html[data-intro2] .dh-cursor{opacity:0 !important}
 }
 .cert.cert-track b{font-size:1rem}
 @media (max-width:560px){ .cert.cert-track{grid-template-areas:"text" "date"; gap:6px} }
+
+/* ---------- skills: interactive technology ecosystem --------------------- */
+.eco-lede{font-size:.92rem; color:var(--muted); margin-top:10px; max-width:60ch}
+.eco{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:24px}
+.eco-node{
+  --share:0%; position:relative; display:grid; gap:6px; align-content:start; text-align:start;
+  padding:16px 16px 14px; border-radius:14px; cursor:pointer; color:inherit;
+  border:1px solid var(--border); background:linear-gradient(180deg,rgba(34,211,238,.05),transparent 70%);
+  transition:border-color .2s, transform .2s, background .2s, box-shadow .25s;
+}
+.eco-node:hover{border-color:rgba(34,211,238,.45); transform:translateY(-2px); box-shadow:0 18px 36px -30px rgba(0,0,0,.95)}
+.eco-node:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.eco-node[aria-pressed="true"]{border-color:rgba(34,211,238,.85); background:linear-gradient(180deg,rgba(34,211,238,.16),rgba(34,211,238,.04) 70%); box-shadow:0 0 0 1px rgba(34,211,238,.25) inset}
+.eco-name{font:700 1rem/1.2 var(--font-display); letter-spacing:-.01em; color:var(--text)}
+.eco-meta{font:500 .74rem/1 var(--font-body); color:var(--titanium-2); font-variant-numeric:tabular-nums}
+.eco-meta b{color:var(--accent-ink); font-weight:700}
+.eco-bar{display:block; height:3px; border-radius:2px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:2px}
+.eco-bar i{display:block; height:100%; width:var(--share); border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),rgba(34,211,238,.35)); transform-origin:left; transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.eco-status{min-height:1.2em; margin-top:14px; font-size:.84rem; color:var(--accent-ink); font-weight:600}
+.eco-practice{margin-top:8px; font-size:.8rem; color:var(--titanium-2); max-width:70ch}
+.card.is-dim{opacity:.32; filter:saturate(.5)}
+.card.is-dim .thumb img{filter:grayscale(.5)}
+@media (prefers-reduced-motion:reduce){ .eco-bar i{transition:none} }
+
+/* ---------- experience: interactive timeline ---------------------------- */
+.tl-years{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px}
+.tl-year{
+  font:600 .74rem/1 var(--font-body); letter-spacing:.08em; text-transform:uppercase;
+  padding:8px 12px; border-radius:999px; cursor:pointer; color:var(--titanium);
+  border:1px solid var(--border); background:rgba(255,255,255,.02); transition:color .2s,border-color .2s,background .2s;
+}
+.tl-year:hover{border-color:rgba(34,211,238,.45); color:var(--accent-ink)}
+.tl-year[aria-pressed="true"]{border-color:rgba(34,211,238,.8); color:var(--accent-ink); background:rgba(34,211,238,.1)}
+.tl-progress{position:absolute; inset-inline-start:7px; top:10px; width:1px; height:0; background:linear-gradient(180deg,var(--accent),rgba(34,211,238,.15)); transition:height .2s linear}
+.job-toggle{
+  display:inline-flex; align-items:center; gap:6px; margin-inline-start:auto; cursor:pointer;
+  background:none; border:0; color:var(--titanium-2); font:600 .72rem/1 var(--font-body);
+  letter-spacing:.08em; text-transform:uppercase; padding:6px 2px; transition:color .2s;
+}
+.job-toggle:hover{color:var(--accent-ink)}
+.job-toggle svg{width:12px; height:12px; transition:transform .25s}
+.job.is-collapsed .job-toggle svg{transform:rotate(-90deg)}
+.job ul{overflow:hidden; transition:max-height .3s ease, opacity .25s ease, margin .25s}
+.job.is-collapsed ul{max-height:0 !important; opacity:0; margin:0}
+.job.is-collapsed{padding-bottom:14px}
+.job.is-match{border-color:rgba(34,211,238,.5)}
+.job.is-faded{opacity:.35}
+.eco-node.eco-major .eco-name{font-size:1.1rem}
+.eco-node.eco-major{padding:18px 18px 16px}

@@ -94,3 +94,90 @@
   }, { passive: true });
   document.addEventListener("pointerleave", function () { el.classList.remove("on"); });
 })();
+
+/* technology ecosystem: pick a tool, dim the projects that do not use it --- */
+(function () {
+  var eco = document.querySelector(".eco");
+  if (!eco) return;
+  var nodes = Array.prototype.slice.call(eco.querySelectorAll(".eco-node"));
+  var status = document.getElementById("ecoStatus");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#work .card"));
+  var current = null;
+  function apply(tool) {
+    var n = 0;
+    cards.forEach(function (c) {
+      var tags = Array.prototype.map.call(c.querySelectorAll(".tag"), function (t) { return t.textContent.trim(); });
+      var hit = !tool || tags.indexOf(tool) !== -1;
+      c.classList.toggle("is-dim", !!tool && !hit);
+      if (tool && hit) n++;
+    });
+    nodes.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tool === tool)); });
+    if (status) {
+      var ar = document.documentElement.getAttribute("lang") === "ar";
+      status.textContent = tool
+        ? (ar ? "بيعرض " + n + " من " + cards.length + " مشروع بيستخدموا " + tool + " — اضغط تاني تلغي الفلتر"
+              : "Showing " + n + " of " + cards.length + " projects that use " + tool + " — click again to clear")
+        : "";
+    }
+    current = tool;
+  }
+  nodes.forEach(function (b) {
+    b.addEventListener("click", function () { apply(current === b.dataset.tool ? null : b.dataset.tool); });
+  });
+})();
+
+/* timeline: collapse entries, jump by year, draw the rail as you scroll ----- */
+(function () {
+  var tl = document.querySelector("#experience .timeline");
+  if (!tl) return;
+  var jobs = Array.prototype.slice.call(tl.querySelectorAll(".job"));
+  jobs.forEach(function (job) {
+    var btn = job.querySelector(".job-toggle");
+    var list = job.querySelector("ul");
+    if (!btn || !list) return;
+    list.style.maxHeight = list.scrollHeight + "px";
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      job.classList.toggle("is-collapsed", open);
+      list.style.maxHeight = open ? "0px" : list.scrollHeight + "px";
+    });
+  });
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".tl-year"));
+  var yearOf = function (job) {
+    var w = job.querySelector(".when");
+    return w ? (w.textContent.match(/20\d\d/g) || []) : [];
+  };
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var y = chip.dataset.year;
+      var active = chip.getAttribute("aria-pressed") === "true";
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+      if (active) { jobs.forEach(function (j) { j.classList.remove("is-match", "is-faded"); }); return; }
+      chip.setAttribute("aria-pressed", "true");
+      var first = null;
+      jobs.forEach(function (j) {
+        var hit = yearOf(j).indexOf(y) !== -1;
+        j.classList.toggle("is-match", hit);
+        j.classList.toggle("is-faded", !hit);
+        if (hit && !first) first = j;
+      });
+      if (first) first.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
+  });
+  var bar = tl.querySelector(".tl-progress");
+  if (bar && !reduce()) {
+    var onScroll = function () {
+      var r = tl.getBoundingClientRect();
+      var total = r.height || 1;
+      var seen = Math.min(Math.max(window.innerHeight * 0.65 - r.top, 0), total);
+      bar.style.height = seen + "px";
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  }
+  function reduce() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+})();
