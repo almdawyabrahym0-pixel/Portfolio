@@ -68,6 +68,18 @@ article ul.plain li{margin:6px 0}
   background:linear-gradient(180deg,rgba(201,212,226,.05),rgba(201,212,226,.01));font-size:.72rem;color:var(--titanium-2)}
 .flow li::before{counter-increment:f;content:counter(f,decimal-leading-zero);display:block;font:700 .62rem/1 ui-monospace,monospace;letter-spacing:.14em;color:var(--accent);margin-bottom:6px}
 .flow b{display:block;font-size:.86rem;color:var(--text);font-weight:600;margin-bottom:3px}
+.diagram{margin:18px 0 6px}
+.diagram svg{width:100%; height:auto; display:block; border:1px solid var(--border); border-radius:14px;
+  background:radial-gradient(120% 100% at 0% 0%,rgba(34,211,238,.07),transparent 60%),#060B16}
+.diagram figcaption{margin-top:9px; font-size:.78rem; color:var(--titanium-2)}
+.ci-table{width:100%; border-collapse:collapse; margin:14px 0 8px; font-size:.82rem}
+.ci-table th{text-align:left; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--titanium-2);
+  padding:8px 10px; border-bottom:1px solid var(--border-strong); font-weight:600}
+.ci-table td{padding:9px 10px; border-bottom:1px solid var(--border); color:#B9C6D8; font-variant-numeric:tabular-nums}
+.ci-table td.ok{color:#5EEAD4; font-weight:600}
+.ci-table a{color:var(--accent-ink)}
+.fine{font-size:.76rem; color:var(--titanium-2); margin-top:6px}
+article ul.plain li b{color:var(--text)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:16px 0 4px}
 .gallery figure{margin:0}
 .gallery img{width:100%;height:auto;border-radius:12px;border:1px solid var(--border-strong);display:block}
@@ -112,7 +124,7 @@ footer a{color:var(--muted);text-decoration:none}
     <li><b>7</b><span>roles enforced on the server, with cross-tenant isolation tests</span></li>
     <li><b>0</b><span>paid APIs: every forecast and plan is fitted inside the app</span></li>
   </ul>
-  <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#overview">Product overview</a></li><li><a href="#problem">The problem it solves</a></li><li><a href="#architecture">System architecture</a></li><li><a href="#pipeline">Data processing pipeline</a></li><li><a href="#forecasting">AI forecasting</a></li><li><a href="#inventory">Inventory optimisation</a></li><li><a href="#rbac">Role-based access control</a></li><li><a href="#testing">Testing and validation</a></li><li><a href="#screens">The product screens</a></li><li><a href="#links">Live application and repository</a></li></ol></nav>
+  <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#overview">Product overview</a></li><li><a href="#problem">The problem it solves</a></li><li><a href="#architecture">System architecture</a></li><li><a href="#pipeline">Data processing pipeline</a></li><li><a href="#forecasting">AI forecasting</a></li><li><a href="#inventory">Inventory optimisation</a></li><li><a href="#rbac">Role-based access control</a></li><li><a href="#testing">Testing and validation</a></li><li><a href="#ci">CI history</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#screens">The product screens</a></li><li><a href="#links">Live application and repository</a></li></ol></nav>
   <article>
     <section id="overview"><h2>Product overview</h2>
       <p>DA.HEMA Intelligence turns a business's own operations file into a decision someone can sign. A file is imported and checked, demand is forecast with the error the winning model was scored on, a purchase plan is built inside a spend budget and a storage limit, and the decision waits for a named person with the right role before anything is ordered.</p>
@@ -125,12 +137,46 @@ footer a{color:var(--muted);text-decoration:none}
     </section>
     <section id="architecture"><h2>System architecture</h2>
       <p>A single FastAPI application serves the pages and the API. Requests are validated with Pydantic v2 before they reach a service layer, which talks to the database through SQLAlchemy 2 sessions. Alembic carries the schema migrations, passwords are hashed with Argon2id, and the same code runs on SQLite for a local install and PostgreSQL in deployment.</p>
-      <ol class="flow">
-        <li><b>Browser</b>Server-rendered pages, Arabic and English, real RTL</li>
-        <li><b>FastAPI app</b>Routes and request validation with Pydantic v2</li>
-        <li><b>Service layer</b>Forecasting, planning and approval rules in Python</li>
-        <li><b>Database</b>SQLAlchemy 2 sessions, Alembic migrations, SQLite or PostgreSQL</li>
-      </ol>
+      <figure class="diagram">
+        <svg viewBox="0 0 900 270" role="img" aria-label="Architecture: browser, FastAPI app, service layer, database, with Alembic migrations and the GitHub Actions test suite beside them">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#22D3EE"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#22D3EE" stroke-width="1.4" marker-end="url(#ar)">
+            <path d="M222 75 H268"/><path d="M452 75 H498"/><path d="M672 75 H718"/>
+          </g>
+          <g fill="#0A1120" stroke="#1D2E4A" stroke-width="1.4">
+            <rect x="40" y="40" width="182" height="70" rx="12"/>
+            <rect x="270" y="40" width="182" height="70" rx="12"/>
+            <rect x="500" y="40" width="172" height="70" rx="12"/>
+            <rect x="720" y="40" width="140" height="70" rx="12"/>
+            <rect x="270" y="170" width="182" height="62" rx="12"/>
+            <rect x="500" y="170" width="172" height="62" rx="12"/>
+          </g>
+          <g font-family="Outfit, system-ui, sans-serif" font-size="14" font-weight="600" fill="#E9EFF8">
+            <text x="58" y="70">Browser</text>
+            <text x="288" y="70">FastAPI app</text>
+            <text x="518" y="70">Service layer</text>
+            <text x="738" y="70">Database</text>
+            <text x="288" y="198">Alembic</text>
+            <text x="518" y="198">GitHub Actions</text>
+          </g>
+          <g font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" fill="#8FA0B8">
+            <text x="58" y="90">Pages, Arabic + English RTL</text>
+            <text x="288" y="90">Routes, Pydantic v2 validation</text>
+            <text x="518" y="90">Forecast, plan, approvals</text>
+            <text x="738" y="90">PostgreSQL / SQLite</text>
+            <text x="288" y="216">Schema migrations</text>
+            <text x="518" y="216">785 tests, Python 3.10–3.12</text>
+          </g>
+          <g fill="none" stroke="#2B3548" stroke-width="1.2" stroke-dasharray="4 4">
+            <path d="M361 112 V168"/><path d="M586 112 V168"/>
+          </g>
+        </svg>
+        <figcaption>One FastAPI application, a service layer that owns the calculations, and a database behind SQLAlchemy. The test suite runs in CI on every push.</figcaption>
+      </figure>
     </section>
     <section id="pipeline"><h2>Data processing pipeline</h2>
       <p>An operations file arrives as CSV, XLSX or JSON, up to 200,000 rows. Before anything is analysed the import runs a quality report: row and column counts, missing cells, duplicates, and the detected type of every column. The report is shown to the user, and a file that fails it is not carried into the forecast.</p>
@@ -152,6 +198,21 @@ footer a{color:var(--muted);text-decoration:none}
       <p>785 test functions run in CI on every push and pull request across Python 3.10, 3.11 and 3.12, with coverage measured on the same run. The suite covers the calculations behind the forecast and the plan, the permission matrix, the cross-tenant isolation rules and the API contract.</p>
       <p>A change that breaks a calculation fails before it ships, which is the only reason a number printed by this product can be treated as a number.</p>
     </section>
+    <section id="ci"><h2>CI history</h2>
+      <p>Every push runs the suite in GitHub Actions. The repository holds <b>263 workflow runs</b>; the most recent ones are below, and each row links to the run itself.</p>
+      <table class="ci-table">
+        <thead><tr><th>Run</th><th>Branch</th><th>Trigger</th><th>Result</th><th>Date (UTC)</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>#259</td><td>main</td><td>push</td><td class="ok">success</td><td>2027-01-02 11:13</td><td><a href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE/actions/runs/53289392414" target="_blank" rel="noopener">run</a></td></tr>
+          <tr><td>#258</td><td>main</td><td>push</td><td class="ok">success</td><td>2026-12-30 08:09</td><td><a href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE/actions/runs/52709078334" target="_blank" rel="noopener">run</a></td></tr>
+          <tr><td>#257</td><td>main</td><td>push</td><td class="ok">success</td><td>2026-12-30 08:00</td><td><a href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE/actions/runs/52707758961" target="_blank" rel="noopener">run</a></td></tr>
+          <tr><td>#256</td><td>main</td><td>push</td><td class="ok">success</td><td>2026-12-30 08:00</td><td><a href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE/actions/runs/52707736873" target="_blank" rel="noopener">run</a></td></tr>
+          <tr><td>#255</td><td>main</td><td>push</td><td class="ok">success</td><td>2026-12-30 07:58</td><td><a href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE/actions/runs/52707501046" target="_blank" rel="noopener">run</a></td></tr>
+          <tr><td>#254</td><td>main</td><td>push</td><td class="ok">success</td><td>2026-12-30 07:49</td><td><a href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE/actions/runs/52706207557" target="_blank" rel="noopener">run</a></td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Pulled from the repository's own Actions API on 2027-01-02. Nothing here is typed by hand.</p>
+    </section>
     <section id="screens"><h2>The product screens</h2>
       <p>Every screenshot below is the running product on a demo dataset, not a mockup.</p>
       <div class="gallery">
@@ -161,6 +222,16 @@ footer a{color:var(--muted);text-decoration:none}
         <figure><img src="../assets/featured/planning.jpg" alt="Planning screen: five models scored on holdout months, the winning model, forecast ranges and reorder points" width="1400" height="875" loading="lazy" decoding="async"><figcaption><b>Forecast, then plan</b>Five models scored on months they never saw; the winner prints its error.</figcaption></figure>
         <figure><img src="../assets/featured/decisions.jpg" alt="Decision screen: a purchase plan with planned margin, planned spend and the binding constraint, waiting for approval" width="1400" height="875" loading="lazy" decoding="async"><figcaption><b>Approvals, not opinions</b>The optimiser names the constraint, and nothing is ordered until a person accepts it.</figcaption></figure>
       </div>
+    </section>
+    <section id="roadmap"><h2>Roadmap</h2>
+      <p>Planned, not shipped. These are the next pieces of work on the product, listed so the direction is visible rather than implied.</p>
+      <ul class="plain">
+        <li><b>Exports.</b> A decision, its plan and its approval record as one PDF a manager can attach to an email.</li>
+        <li><b>Scheduled re-forecast.</b> Re-run the winning model on a cadence instead of on demand.</li>
+        <li><b>More history per product.</b> Let a product with a short history borrow strength from its category rather than falling back to a flat average.</li>
+        <li><b>Audit export.</b> The approval trail out of the database in a form an auditor can read.</li>
+        <li><b>Per-role dashboards.</b> The same numbers, cut to what each role is allowed to act on.</li>
+      </ul>
     </section>
     <section id="links"><h2>Live application and repository</h2>
       <p>The application runs on Railway. The repository holds the code, the migrations and the test suite; it is the same code that serves the screenshots above.</p>
