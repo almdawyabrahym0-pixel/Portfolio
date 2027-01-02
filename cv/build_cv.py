@@ -134,7 +134,7 @@ PROJECTS = [
                   "200,000 rows with a quality report, forecasts with the error it was scored on, "
                   "optimises purchase plans under a budget and a storage limit, and records every "
                   "decision until a named person approves it \u2014 SQLAlchemy 2 and Alembic over "
-                  "SQLite or PostgreSQL, seven server-enforced roles and 745 test functions.",
+                  "SQLite or PostgreSQL, seven server-enforced roles and 785 test functions.",
         "link": "github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE",
         "live": True,
         "live_label": "Live demo",
@@ -142,9 +142,9 @@ PROJECTS = [
     {
         "title": "Global BMW Sales Analysis",
         "tech": "Python (Pandas), Data Visualization",
-        "bullet": "Processed and analyzed 6+ years of global BMW car sales data (2018-2025) using "
-                  "Python (Pandas), extracting strategic growth patterns and identifying "
-                  "top-performing vehicle models.",
+        "bullet": "Processed and analyzed eight years of global BMW car sales data "
+                  "(2018-2025, 96 monthly records) using Python (Pandas), extracting strategic "
+                  "growth patterns and identifying top-performing vehicle models.",
         "link": "github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand",
         "live": True,
     },
@@ -158,10 +158,10 @@ PROJECTS = [
     },
     {
         "title": "International School Performance Dashboard",
-        "tech": "Power BI, Business Intelligence",
-        "bullet": "Designed and developed an interactive Power BI dashboard to track student and "
-                  "institutional performance metrics, translating complex educational data into "
-                  "5+ actionable key performance indicators (KPIs).",
+        "tech": "Excel, KPI Framework, HTML Dashboard",
+        "bullet": "Built a KPI framework in Excel over 13,485 assessment records across five "
+                  "campuses and twelve departments, and published the campus and subject "
+                  "comparisons as a filterable HTML dashboard.",
         "link": "github.com/almdawyabrahym0-pixel/School-Performance-KPI-Analysis",
         "live": True,
     },
@@ -236,15 +236,6 @@ LANGUAGES = [("Arabic", "Primary language"),
              ("English", "Professional Working Proficiency")]
 
 CERTIFICATIONS = [
-    {
-        "title": "Business Intelligence (BI) Professional Track",
-        "dates": "",
-        "org": "Digital Egypt Pioneers Initiative (DEPI)",
-        "bullets": [
-            "Completed an intensive training track focused on the business intelligence "
-            "lifecycle, from data engineering to deploying the &quot;Trek BI Portal&quot; project.",
-        ],
-    },
     {
         "title": "Business English Track, Round 4",
         "dates": "11/2025 \u2013 07/2026",
