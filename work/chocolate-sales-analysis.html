@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chocolate Sales Analysis — Ibrahim Al-Maadawi</title>
+<meta name="description" content="Cleaned in Excel, then a Power BI report on revenue, average order value, product, country and monthly trend. Australia and Brazil make up 77% of revenue, and 70% Dark Bar alone a ">
+<meta name="author" content="Ibrahim Al-Maadawi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Chocolate Sales Analysis — Ibrahim Al-Maadawi">
+<meta property="og:description" content="Cleaned in Excel, then a Power BI report on revenue, average order value, product, country and monthly trend. Australia and Brazil make up 77% of revenue, and 70% Dark Bar alone a ">
+<meta property="og:image" content="https://almdawyabrahym0-pixel.github.io/Portfolio/assets/projects/chocolate.jpg">
+<link rel="canonical" href="https://almdawyabrahym0-pixel.github.io/Portfolio/work/chocolate-sales-analysis.html">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/premium.css">
+<style>
+:root{--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--font-display:'Outfit',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;
+  background-image:radial-gradient(120% 70% at 50% -10%,rgba(34,211,238,.10),transparent 60%)}
+a{color:var(--accent-ink)}
+.wrap{width:min(980px,calc(100% - 40px));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand img{height:26px;width:auto;display:block}
+.back{font-size:.86rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.back:hover{color:var(--accent-ink)}
+main{padding:56px 0 80px}
+.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);box-shadow:0 0 12px rgba(34,211,238,.7)}
+h1{font-family:var(--font-display);font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;letter-spacing:-.035em;margin:16px 0 10px;
+  background:linear-gradient(180deg,#fff,#9FB2CC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:var(--titanium-2);font-size:.84rem;margin:0 0 26px}
+.meta .pill{border:1px solid var(--border-strong);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.shot{width:100%;border-radius:16px;border:1px solid var(--border-strong);display:block;margin:0 0 30px;
+  box-shadow:0 30px 80px -60px rgba(0,0,0,.95)}
+.summary{font-size:1.06rem;color:#C7D3E3;max-width:70ch}
+article h2{font-family:var(--font-display);font-size:1.06rem;letter-spacing:.02em;text-transform:uppercase;
+  color:var(--accent-ink);margin:34px 0 6px;font-weight:700}
+article p{margin:0;color:#B9C6D8;max-width:74ch}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:26px;border-top:1px solid var(--border)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;text-decoration:none;
+  font-size:.9rem;font-weight:600;border:1px solid var(--border-strong);color:var(--text)}
+.btn-primary{background:linear-gradient(180deg,#3EE0F4,#12B6D0);color:#04121A;border-color:rgba(125,233,251,.55)}
+.btn:hover{transform:translateY(-1px)}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--titanium-2);font-size:.82rem}
+footer a{color:var(--muted);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html#top" aria-label="Ibrahim Al-Maadawi, home"><img src="../assets/logo-dahema-white.png" alt="DA.HEMA" width="336" height="84"></a>
+  <a class="back" href="../index.html#work"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All work</a>
+</div></header>
+<main><div class="wrap">
+  <span class="eyebrow">Power BI · Excel</span>
+  <h1>Chocolate Sales Analysis</h1>
+  <div class="meta"><span class="pill">2026</span><a class="pill" href="https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis" target="_blank" rel="noopener">Repository</a> <a class="pill" href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/" target="_blank" rel="noopener">Live dashboard</a></div>
+  <img class="shot" src="../assets/projects/chocolate.jpg" alt="Chocolate Sales Analysis dashboard" width="1600" height="900" loading="lazy">
+  <p class="summary">Cleaned in Excel, then a Power BI report on revenue, average order value, product, country and monthly trend. Australia and Brazil make up 77% of revenue, and 70% Dark Bar alone a quarter of it.</p>
+  <article>
+    <h2>The question</h2>
+    <p>Which markets, products and channels carry the revenue, and what had to be fixed before any total could be trusted?</p>
+    <h2>The data</h2>
+    <p>200,000 orders from January 2022 to December 2023 across five countries, three channels, twelve products and 25 salespeople. Missing money fields were filled with medians and 437 unreadable dates dropped, leaving 199,563 orders.</p>
+    <h2>What I found</h2>
+    <p>Australia (41.4%) and Brazil (35.7%) together make 77% of the $102.3M revenue, and 70% Dark Bar alone is 25.7% of it. Retail is the largest channel at 116,241 of those orders.</p>
+    <h2>What it means</h2>
+    <p>Two markets and one product carry most of the money, and the figures are the recorded Amount, not net of discount or marketing spend.</p>
+    <h2>The decision</h2>
+    <p>Move the India budget behind Brazil: India holds $1.67M of the $19.0M marketing spend, 8.8% of it, and returns $3.9 of revenue per dollar against Brazil's $7.2 on $5.05M. On the same spend at Brazil's return, India would be $12.0M of revenue instead of $6.5M.</p>
+  </article>
+  <div class="links">
+    <a class="btn btn-primary" href="https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis" target="_blank" rel="noopener">Repository</a>
+    <a class="btn" href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/" target="_blank" rel="noopener">Live dashboard</a>
+    <a class="btn" href="../index.html#contact">Get in touch</a>
+  </div>
+</div></main>
+<footer><div class="wrap">Ibrahim Al-Maadawi · DA.HEMA — <a href="../index.html#contact">get in touch</a></div></footer>
+</body>
+</html>

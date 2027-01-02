@@ -46,21 +46,21 @@
   renderer.toneMappingExposure = 1.06;
 
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x03060c);
-  scene.fog = new THREE.FogExp2(0x03060c, 0.052);
+  scene.background = new THREE.Color(0x04070E);
+  scene.fog = new THREE.FogExp2(0x04070E, 0.052);
   camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 220);
 
   /* ---------- lights ---------- */
   scene.add(new THREE.HemisphereLight(0x22344f, 0x04060b, 0.55));
-  var key = new THREE.SpotLight(0xcfeaff, 1.15, 26, 0.72, 0.55, 1.4);
+  var key = new THREE.SpotLight(0xCFEFFF, 1.15, 26, 0.72, 0.55, 1.4);
   key.position.set(1.6, 7.2, 3.2);
   key.target.position.set(0, 1.1, 0);
   scene.add(key); scene.add(key.target);
-  var rim = new THREE.PointLight(0x54e2ff, 5.2, 20, 2);
+  var rim = new THREE.PointLight(0x22D3EE, 5.2, 20, 2);
   rim.position.set(2.2, 2.1, -2.4); scene.add(rim);
   var fill = new THREE.PointLight(0x14314f, 1.6, 20, 2);
   fill.position.set(3.4, 1.4, 2.2); scene.add(fill);
-  var back = new THREE.SpotLight(0xbfeeff, 7.0, 20, 0.95, 0.9, 1.1);
+  var back = new THREE.SpotLight(0x9BE9F8, 7.0, 20, 0.95, 0.9, 1.1);
   back.position.set(-1.1, 4.2, -3.6);
   back.target.position.set(0, 1.2, 0);
   scene.add(back); scene.add(back.target);
@@ -82,17 +82,17 @@
   }
   var pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  var pMat = new THREE.PointsMaterial({ color: 0x9fe6ff, size: 0.055, sizeAttenuation: true, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending });
+  var pMat = new THREE.PointsMaterial({ color: 0x7DE9FB, size: 0.055, sizeAttenuation: true, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending });
   var points = new THREE.Points(pGeo, pMat); data.add(points);
 
   var scan = new THREE.Mesh(
     new THREE.PlaneGeometry(64, 0.09),
-    new THREE.MeshBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })
+    new THREE.MeshBasicMaterial({ color: 0x7DE9FB, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })
   );
   scan.rotation.x = -Math.PI / 2; scan.position.y = 0.03; data.add(scan);
   var scan2 = new THREE.Mesh(
     new THREE.PlaneGeometry(0.09, 64),
-    new THREE.MeshBasicMaterial({ color: 0x6ad4ff, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false })
+    new THREE.MeshBasicMaterial({ color: 0x22D3EE, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false })
   );
   scan2.rotation.x = -Math.PI / 2; scan2.position.y = 0.03; data.add(scan2);
 
@@ -101,7 +101,7 @@
   for (var c = 0; c < colCount; c++) {
     var h = 1.2 + Math.random() * 6.5;
     var g = new THREE.BoxGeometry(0.045, h, 0.045);
-    var m = new THREE.MeshBasicMaterial({ color: 0x37c8f0, transparent: true, opacity: 0.16 + Math.random() * 0.3 });
+    var m = new THREE.MeshBasicMaterial({ color: 0x22D3EE, transparent: true, opacity: 0.16 + Math.random() * 0.3 });
     var bar1 = new THREE.Mesh(g, m);
     var ang = Math.random() * Math.PI * 2, rad = 2.6 + Math.random() * 13;
     bar1.position.set(Math.cos(ang) * rad, h / 2, Math.sin(ang) * rad);
@@ -115,7 +115,7 @@
 
   var cone = new THREE.Mesh(
     new THREE.ConeGeometry(2.35, 7.4, 44, 1, true),
-    new THREE.MeshBasicMaterial({ color: 0x7fdcff, transparent: true, opacity: 0.038, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })
+    new THREE.MeshBasicMaterial({ color: 0x7DE9FB, transparent: true, opacity: 0.038, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })
   );
   cone.position.set(0, 3.7, 0); figure.add(cone);
 
