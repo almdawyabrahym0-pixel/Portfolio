@@ -391,3 +391,99 @@ html[data-intro2] .dh-cursor{opacity:0 !important}
 .job.is-faded{opacity:.35}
 .eco-node.eco-major .eco-name{font-size:1.1rem}
 .eco-node.eco-major{padding:18px 18px 16px}
+
+/* ==========================================================================
+   V2.0 pass: scroll progress, back-to-top, smart header, card KPIs, product
+   architecture block. Everything here is progressive: with JavaScript off the
+   page reads exactly as before.
+   ========================================================================== */
+
+/* ---------- reading progress -------------------------------------------- */
+.scroll-progress{
+  position:fixed; inset-block-start:0; inset-inline:0; height:2px; z-index:1200;
+  pointer-events:none; background:transparent;
+}
+.scroll-progress i{
+  display:block; height:100%; width:0;
+  background:linear-gradient(90deg,#12B6D0,#3EE0F4 60%,#7DE9FB);
+  box-shadow:0 0 14px rgba(34,211,238,.55);
+  transition:width .12s linear;
+}
+@media (prefers-reduced-motion:reduce){ .scroll-progress i{transition:none} }
+
+/* ---------- back to top -------------------------------------------------- */
+.to-top{
+  position:fixed; inset-inline-end:22px; inset-block-end:22px;
+  width:46px; height:46px; border-radius:50%; display:grid; place-items:center;
+  cursor:pointer; z-index:900; color:var(--text);
+  border:1px solid var(--border-strong);
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  opacity:0; transform:translateY(10px); pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease, border-color .2s, box-shadow .25s;
+}
+.to-top.on{opacity:1; transform:none; pointer-events:auto}
+.to-top:hover,.to-top:focus-visible{border-color:var(--accent); box-shadow:var(--cyan-glow)}
+.to-top svg{width:18px; height:18px}
+@media (max-width:560px){ .to-top{inset-inline-end:14px; inset-block-end:14px; width:42px; height:42px} }
+
+/* ---------- smart header ------------------------------------------------- */
+.site-header{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.site-header.is-hidden{transform:translateY(-102%)}
+@media (prefers-reduced-motion:reduce){ .site-header{transition:none} }
+
+/* ---------- project card: business problem + three KPIs ------------------ */
+.card-problem{
+  font-size:.92rem !important; line-height:1.5 !important; color:var(--text) !important;
+  -webkit-line-clamp:4 !important; margin:0;
+}
+.card-kpis{
+  list-style:none; margin:2px 0 4px; padding:12px 0 0;
+  border-top:1px solid var(--border);
+  display:grid; gap:7px;
+}
+.card-kpis li{display:flex; align-items:baseline; gap:10px; font-size:.78rem; color:var(--titanium-2); line-height:1.35}
+.card-kpis b{
+  flex:0 0 auto; min-width:74px;
+  font-family:var(--font-display); font-size:.96rem; font-weight:700; letter-spacing:-.02em;
+  color:var(--accent-ink); font-variant-numeric:tabular-nums;
+}
+.card-kpis span{display:block}
+
+/* ---------- flagship: how the product is built --------------------------- */
+.product-arch{margin-top:34px; padding-top:32px; border-top:1px solid var(--border)}
+.arch-title{
+  font-family:var(--font-display); font-size:.74rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--accent-ink); margin:0 0 16px; font-weight:700;
+}
+.arch-flow{
+  display:grid; grid-template-columns:repeat(5,1fr); gap:10px;
+  margin:0 0 26px; padding:0; list-style:none; counter-reset:flow;
+}
+.arch-flow li{
+  position:relative; padding:13px 14px 13px 16px; border-radius:12px;
+  border:1px solid var(--border);
+  background:linear-gradient(180deg, rgba(201,212,226,.05), rgba(201,212,226,.01));
+  font-size:.72rem; color:var(--titanium-2);
+}
+.arch-flow li::before{
+  counter-increment:flow; content:counter(flow,decimal-leading-zero);
+  display:block; font:700 .62rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.14em; color:var(--accent); margin-bottom:6px;
+}
+.arch-flow b{display:block; font-size:.86rem; color:var(--text); font-weight:600; letter-spacing:-.01em; margin-bottom:3px}
+.arch-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px}
+.arch-card{
+  border:1px solid var(--border); border-radius:14px; padding:16px 18px 18px;
+  background:linear-gradient(180deg, rgba(34,211,238,.045), transparent 72%);
+  transition:border-color .2s, transform .2s;
+}
+.arch-card:hover{border-color:rgba(34,211,238,.4); transform:translateY(-2px)}
+.arch-card h4{
+  margin:0 0 6px; font-family:var(--font-display); font-size:.98rem; letter-spacing:-.015em;
+  color:var(--text); font-weight:700;
+}
+.arch-card p{margin:0; font-size:.84rem; line-height:1.6; color:var(--titanium-2)}
+.arch-links{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+@media (max-width:900px){ .arch-flow{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ .arch-flow{grid-template-columns:1fr} }

@@ -202,3 +202,37 @@
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 })();
+
+/* V2.0: reading progress, back-to-top, smart header ---------------------- */
+(function () {
+  "use strict";
+  var bar = document.querySelector(".scroll-progress i");
+  var top = document.getElementById("toTop");
+  var header = document.querySelector(".site-header");
+  var lastY = window.pageYOffset || 0;
+  var ticking = false;
+
+  function paint() {
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0).toFixed(2) + "%";
+    if (top) top.classList.toggle("on", y > 700);
+    if (header) {
+      var menuOpen = document.querySelector(".nav-links.is-open");
+      if (menuOpen || y < 240) header.classList.remove("is-hidden");
+      else if (y > lastY + 6) header.classList.add("is-hidden");
+      else if (y < lastY - 6) header.classList.remove("is-hidden");
+    }
+    lastY = y;
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", paint);
+  paint();
+
+  if (top) top.addEventListener("click", function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+})();

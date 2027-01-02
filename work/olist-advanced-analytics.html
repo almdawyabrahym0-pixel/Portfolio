@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Olist Marketplace Analytics — Ibrahim Al-Maadawi</title>
-<meta name="description" content="99,441 orders from the Olist Brazilian marketplace between September 2016 and October 2018: 112,650 items, 96,096 customers and 3,095 sellers loaded into DuckDB, modelled in dbt ac">
+<meta name="description" content="Where does a marketplace that grew 23 times in two years actually fail: the parcel, the seller, or the promise made at checkout?">
 <meta name="author" content="Ibrahim Al-Maadawi">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Olist Marketplace Analytics — Ibrahim Al-Maadawi">
-<meta property="og:description" content="99,441 orders from the Olist Brazilian marketplace between September 2016 and October 2018: 112,650 items, 96,096 customers and 3,095 sellers loaded into DuckDB, modelled in dbt ac">
+<meta property="og:description" content="Where does a marketplace that grew 23 times in two years actually fail: the parcel, the seller, or the promise made at checkout?">
 <meta property="og:image" content="https://almdawyabrahym0-pixel.github.io/Portfolio/assets/projects/olist.jpg">
 <link rel="canonical" href="https://almdawyabrahym0-pixel.github.io/Portfolio/work/olist-advanced-analytics.html">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
@@ -16,13 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/premium.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Olist Marketplace Analytics","author":{"@type":"Person","name":"Ibrahim Al-Maadawi"},"about":"Data analytics case study","isPartOf":{"@type":"WebSite","name":"Ibrahim Al-Maadawi — DA.HEMA","url":"https://almdawyabrahym0-pixel.github.io/Portfolio/"}}
+</script>
 <style>
 :root{--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--font-display:'Outfit',system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;
   background-image:radial-gradient(120% 70% at 50% -10%,rgba(34,211,238,.10),transparent 60%)}
 a{color:var(--accent-ink)}
-.wrap{width:min(980px,calc(100% - 40px));margin-inline:auto}
+.wrap{width:min(1020px,calc(100% - 40px));margin-inline:auto}
 .site-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
@@ -30,25 +33,52 @@ a{color:var(--accent-ink)}
 .back{font-size:.86rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .back:hover{color:var(--accent-ink)}
 main{padding:56px 0 80px}
-.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);box-shadow:0 0 12px rgba(34,211,238,.7)}
 h1{font-family:var(--font-display);font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;letter-spacing:-.035em;margin:16px 0 10px;
   background:linear-gradient(180deg,#fff,#9FB2CC);-webkit-background-clip:text;background-clip:text;color:transparent}
 .meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:var(--titanium-2);font-size:.84rem;margin:0 0 26px}
-.meta .pill{border:1px solid var(--border-strong);border-radius:999px;padding:4px 12px;color:var(--muted)}
-.shot{width:100%;border-radius:16px;border:1px solid var(--border-strong);display:block;margin:0 0 30px;
+.meta .pill{border:1px solid var(--border-strong);border-radius:999px;padding:4px 12px;color:var(--muted);text-decoration:none}
+.meta .pill:hover{border-color:var(--accent);color:var(--accent-ink)}
+.shot{width:100%;border-radius:16px;border:1px solid var(--border-strong);display:block;margin:0 0 26px;
   box-shadow:0 30px 80px -60px rgba(0,0,0,.95)}
 .summary{font-size:1.06rem;color:#C7D3E3;max-width:70ch}
-article h2{font-family:var(--font-display);font-size:1.06rem;letter-spacing:.02em;text-transform:uppercase;
-  color:var(--accent-ink);margin:34px 0 6px;font-weight:700}
-article p{margin:0;color:#B9C6D8;max-width:74ch}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:26px;border-top:1px solid var(--border)}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 10px;padding:0;list-style:none}
+.kpi-row li{border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,rgba(34,211,238,.06),transparent 70%)}
+.kpi-row b{display:block;font-family:var(--font-display);font-size:1.5rem;letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums}
+.kpi-row span{display:block;margin-top:4px;font-size:.8rem;color:var(--titanium-2);line-height:1.45}
+.toc{margin:34px 0 8px;padding:18px 20px;border:1px solid var(--border);border-radius:14px;background:rgba(201,212,226,.03)}
+.toc b{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px}
+.toc ol{margin:0;padding-inline-start:18px;columns:2;column-gap:28px;font-size:.86rem;color:var(--muted)}
+.toc li{margin:3px 0;break-inside:avoid}
+.toc a{color:var(--titanium);text-decoration:none}
+.toc a:hover{color:var(--accent-ink)}
+article{counter-reset:cs;margin-top:34px}
+article section{padding:26px 0;border-top:1px solid var(--border)}
+article section:first-child{border-top:0}
+article h2{font-family:var(--font-display);font-size:1.02rem;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--accent-ink);margin:0 0 10px;font-weight:700;display:flex;align-items:baseline;gap:12px}
+article h2::before{counter-increment:cs;content:counter(cs,decimal-leading-zero);font-size:.72rem;letter-spacing:.12em;color:var(--titanium-2);font-variant-numeric:tabular-nums}
+article p{margin:0 0 12px;color:#B9C6D8;max-width:74ch}
+article p:last-child{margin-bottom:0}
+article .aside{border-inline-start:2px solid var(--border-strong);padding-inline-start:16px;color:var(--titanium-2);font-size:.92rem}
+.case-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;text-decoration:none;
   font-size:.9rem;font-weight:600;border:1px solid var(--border-strong);color:var(--text)}
 .btn-primary{background:linear-gradient(180deg,#3EE0F4,#12B6D0);color:#04121A;border-color:rgba(125,233,251,.55)}
 .btn:hover{transform:translateY(-1px)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px;padding-top:26px;border-top:1px solid var(--border)}
+.pager a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text);
+  background:linear-gradient(180deg,rgba(201,212,226,.045),transparent 70%);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:rgba(34,211,238,.45);transform:translateY(-2px)}
+.pager span{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--titanium-2);margin-bottom:4px}
+.pager .next{text-align:end}
 footer{border-top:1px solid var(--border);padding:26px 0;color:var(--titanium-2);font-size:.82rem}
 footer a{color:var(--muted);text-decoration:none}
+@media (max-width:720px){
+  .kpi-row{grid-template-columns:1fr}
+  .toc ol{columns:1}
+  .pager{grid-template-columns:1fr}
+  .pager .next{text-align:start}
+}
 </style>
 </head>
 <body>
@@ -59,26 +89,25 @@ footer a{color:var(--muted);text-decoration:none}
 <main><div class="wrap">
   <span class="eyebrow">Python · dbt · DuckDB · Plotly</span>
   <h1>Olist Marketplace Analytics</h1>
-  <div class="meta"><span class="pill">2026</span><a class="pill" href="https://github.com/almdawyabrahym0-pixel/olist-advanced-analytics" target="_blank" rel="noopener">Repository</a> <a class="pill" href="https://almdawyabrahym0-pixel.github.io/olist-advanced-analytics/" target="_blank" rel="noopener">Live dashboard</a></div>
-  <img class="shot" src="../assets/projects/olist.jpg" alt="Olist Marketplace Analytics dashboard" width="1187" height="675" loading="lazy">
+  <div class="meta"><span class="pill">2026</span><a class="pill" href="https://github.com/almdawyabrahym0-pixel/olist-advanced-analytics" target="_blank" rel="noopener">Repository</a><a class="pill" href="https://almdawyabrahym0-pixel.github.io/olist-advanced-analytics/" target="_blank" rel="noopener">Live dashboard</a></div>
+  <img class="shot" src="../assets/projects/olist.jpg" alt="Olist Marketplace Analytics dashboard" width="1187" height="675" loading="eager" decoding="async">
   <p class="summary">99,441 orders from the Olist Brazilian marketplace between September 2016 and October 2018: 112,650 items, 96,096 customers and 3,095 sellers loaded into DuckDB, modelled in dbt across staging, intermediate and mart layers with tests on every key, analysed in five notebooks and reported through a six-page Streamlit app and a static Plotly dashboard. R$13.22m of product revenue on 96,478 delivered orders, a 4.09 average review score, and 8.11% of delivered orders late.</p>
+  <ul class="kpi-row"><li><b>R$13.22m</b><span>product revenue on 96,478 delivered orders</span></li><li><b>8.11%</b><span>of delivered orders arrived late</span></li><li><b>96.9%</b><span>of customers bought once and never returned</span></li></ul>
+  <nav class="toc" aria-label="In this case study"><b>In this case study</b><ol><li><a href="#context">Business context</a></li><li><a href="#problem">Problem definition</a></li><li><a href="#dataset">Dataset overview</a></li><li><a href="#cleaning">Data cleaning</a></li><li><a href="#modeling">Data modeling</a></li><li><a href="#approach">Analytical approach</a></li><li><a href="#findings">Key findings</a></li><li><a href="#recommendations">Business recommendations</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#links">Repository and demo</a></li></ol></nav>
   <article>
-    <h2>The question</h2>
-    <p>How big is a marketplace that grew from 324 orders a month to 7,544, what sells, which customers are worth keeping, and where does the operation actually fail: in the parcel, the seller or the promise made at checkout?</p>
-    <h2>The data</h2>
-    <p>Nine CSVs from the public Olist dataset: 99,441 orders, 112,650 items, 99,224 reviews, 3,095 sellers and 96,096 customers, from September 2016 to October 2018. The CSVs and the built warehouse stay out of the repository; everything needed to rebuild them is in it.</p>
-    <h2>What I found</h2>
-    <p>R$13,591,643.70 of item value across all orders, of which R$13,221,498.11 sits on delivered orders and R$15,422,461.77 was actually paid once freight is counted. Health and beauty leads with R$1.26m, São Paulo state places 42.0% of the orders, and 292 sellers of 3,095 hold 66.27% of seller sales. 96.9% of customers bought once and never returned. 8.11% of delivered orders arrived late, but the rate swings from 1.36% in June 2018 to 21.36% in March 2018, and the late-delivery model built to predict it scores a ROC-AUC of 0.4193, worse than random.</p>
-    <h2>What it means</h2>
-    <p>The business is a one-purchase marketplace with a concentrated seller base, and its service failure is episodic rather than spread across orders: the bad months cluster, which points at capacity and carrier operations, not at order-level features. A model trained on checkout attributes cannot see that, and saying so is more useful than shipping it.</p>
-    <h2>The decision</h2>
-    <p>Keep the three money measures apart everywhere: item value, delivered product revenue, and customer payments. Report the failed classifier as a negative result with its numbers instead of tuning it quietly. Put retention effort on the 11,198 At Risk customers who have already spent R$1.86m, and treat the late months as an operations review, not a scoring problem.</p>
+    <section id="context"><h2>Business context</h2><p>A marketplace that went from 324 orders a month to 7,544 between 2016 and 2018 has to know where its operation breaks before it can grow any further. The public Olist export is the record of that growth, and it is big enough to separate the three money measures a marketplace mixes together: item value, delivered product revenue, and what customers actually paid once freight is counted.</p></section>
+    <section id="problem"><h2>Problem definition</h2><p>How big is a marketplace that grew from 324 orders a month to 7,544, what sells, which customers are worth keeping, and where does the operation actually fail: in the parcel, the seller or the promise made at checkout?</p></section>
+    <section id="dataset"><h2>Dataset overview</h2><p>Nine CSVs from the public Olist dataset: 99,441 orders, 112,650 items, 99,224 reviews, 3,095 sellers and 96,096 customers, from September 2016 to October 2018. The CSVs and the built warehouse stay out of the repository; everything needed to rebuild them is in it.</p></section>
+    <section id="cleaning"><h2>Data cleaning</h2><p>Nine CSVs are loaded as-is into DuckDB by ingestion/load_to_duckdb.py, which checks that all nine files exist before anything is written. Casting, renaming and trimming happen in dbt staging rather than in the raw load, so the source stays untouched. Seven singular tests cover composite-key uniqueness on order items and payments, and check that every item, payment and review points at an existing order. Sixty-three schema tests (not null, unique, relationships, accepted values) run across staging, intermediate and marts on every dbt build, so a broken join fails the pipeline instead of quietly changing a number.</p></section>
+    <section id="modeling"><h2>Data modeling</h2><p>dbt-duckdb builds the warehouse in three layers: nine staging models that cast, rename and trim, four intermediate models that aggregate to the order grain, and marts made of three dimensions, four facts and five reporting models with schema tests. Raw data and the built warehouse stay out of the repository, so what ships is the pipeline that rebuilds them.</p></section>
+    <section id="approach"><h2>Analytical approach</h2><p>Five notebooks answer the business questions in pandas and numpy, and the late-delivery classifier is scikit-learn trained on 19,294 holdout orders. The results ship twice: a six-page Streamlit app for exploring, and a static Plotly page that stays readable without a server.</p></section>
+    <section id="findings"><h2>Key findings</h2><p>R$13,591,643.70 of item value across all orders, of which R$13,221,498.11 sits on delivered orders and R$15,422,461.77 was actually paid once freight is counted. Health and beauty leads with R$1.26m, São Paulo state places 42.0% of the orders, and 292 sellers of 3,095 hold 66.27% of seller sales. 96.9% of customers bought once and never returned. 8.11% of delivered orders arrived late, but the rate swings from 1.36% in June 2018 to 21.36% in March 2018, and the late-delivery model built to predict it scores a ROC-AUC of 0.4193, worse than random.</p><p class="aside">The business is a one-purchase marketplace with a concentrated seller base, and its service failure is episodic rather than spread across orders: the bad months cluster, which points at capacity and carrier operations, not at order-level features. A model trained on checkout attributes cannot see that, and saying so is more useful than shipping it.</p></section>
+    <section id="recommendations"><h2>Business recommendations</h2><p>Keep the three money measures apart everywhere: item value, delivered product revenue, and customer payments. Report the failed classifier as a negative result with its numbers instead of tuning it quietly. Put retention effort on the 11,198 At Risk customers who have already spent R$1.86m, and treat the late months as an operations review, not a scoring problem.</p></section>
+    <section id="dashboard"><h2>Dashboard</h2><p>A six-page Streamlit app and a static Plotly dashboard over the same DuckDB warehouse. The page above is the dashboard itself, not a mockup.</p></section>
+    <section id="links"><h2>Repository and demo</h2><p>The code, the queries and the documentation behind every number on this page live in the repository. The dashboard runs on its own page.</p>
+      <div class="case-links"><a class="btn btn-primary" href="https://github.com/almdawyabrahym0-pixel/olist-advanced-analytics" target="_blank" rel="noopener">Repository</a><a class="btn " href="https://almdawyabrahym0-pixel.github.io/olist-advanced-analytics/" target="_blank" rel="noopener">Live dashboard</a></div></section>
   </article>
-  <div class="links">
-    <a class="btn btn-primary" href="https://github.com/almdawyabrahym0-pixel/olist-advanced-analytics" target="_blank" rel="noopener">Repository</a>
-    <a class="btn" href="https://almdawyabrahym0-pixel.github.io/olist-advanced-analytics/" target="_blank" rel="noopener">Live dashboard</a>
-    <a class="btn" href="../index.html#contact">Get in touch</a>
-  </div>
+  <nav class="pager" aria-label="Case studies"><a class="prev" href="ai-tools-market-analysis.html"><span>Previous case study</span>AI Tools Market Analysis</a><a class="next" href="blaban-bi-analysis.html"><span>Next case study</span>B.Laban Business Intelligence</a></nav>
 </div></main>
 <footer><div class="wrap">Ibrahim Al-Maadawi · DA.HEMA — <a href="../index.html#contact">get in touch</a></div></footer>
 </body>

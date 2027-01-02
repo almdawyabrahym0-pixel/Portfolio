@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Global BMW Sales Analysis — Ibrahim Al-Maadawi</title>
-<meta name="description" content="3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018">
+<meta name="description" content="Did BMW&#x27;s revenue growth since 2018 come from selling more cars, or from charging more for each one?">
 <meta name="author" content="Ibrahim Al-Maadawi">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Global BMW Sales Analysis — Ibrahim Al-Maadawi">
-<meta property="og:description" content="3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018">
+<meta property="og:description" content="Did BMW&#x27;s revenue growth since 2018 come from selling more cars, or from charging more for each one?">
 <meta property="og:image" content="https://almdawyabrahym0-pixel.github.io/Portfolio/assets/projects/bmw.jpg">
 <link rel="canonical" href="https://almdawyabrahym0-pixel.github.io/Portfolio/work/data-analysis-for-the-bmw-brand.html">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
@@ -16,13 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/premium.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Global BMW Sales Analysis","author":{"@type":"Person","name":"Ibrahim Al-Maadawi"},"about":"Data analytics case study","isPartOf":{"@type":"WebSite","name":"Ibrahim Al-Maadawi — DA.HEMA","url":"https://almdawyabrahym0-pixel.github.io/Portfolio/"}}
+</script>
 <style>
 :root{--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--font-display:'Outfit',system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;
   background-image:radial-gradient(120% 70% at 50% -10%,rgba(34,211,238,.10),transparent 60%)}
 a{color:var(--accent-ink)}
-.wrap{width:min(980px,calc(100% - 40px));margin-inline:auto}
+.wrap{width:min(1020px,calc(100% - 40px));margin-inline:auto}
 .site-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
@@ -30,25 +33,52 @@ a{color:var(--accent-ink)}
 .back{font-size:.86rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .back:hover{color:var(--accent-ink)}
 main{padding:56px 0 80px}
-.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);box-shadow:0 0 12px rgba(34,211,238,.7)}
 h1{font-family:var(--font-display);font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;letter-spacing:-.035em;margin:16px 0 10px;
   background:linear-gradient(180deg,#fff,#9FB2CC);-webkit-background-clip:text;background-clip:text;color:transparent}
 .meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:var(--titanium-2);font-size:.84rem;margin:0 0 26px}
-.meta .pill{border:1px solid var(--border-strong);border-radius:999px;padding:4px 12px;color:var(--muted)}
-.shot{width:100%;border-radius:16px;border:1px solid var(--border-strong);display:block;margin:0 0 30px;
+.meta .pill{border:1px solid var(--border-strong);border-radius:999px;padding:4px 12px;color:var(--muted);text-decoration:none}
+.meta .pill:hover{border-color:var(--accent);color:var(--accent-ink)}
+.shot{width:100%;border-radius:16px;border:1px solid var(--border-strong);display:block;margin:0 0 26px;
   box-shadow:0 30px 80px -60px rgba(0,0,0,.95)}
 .summary{font-size:1.06rem;color:#C7D3E3;max-width:70ch}
-article h2{font-family:var(--font-display);font-size:1.06rem;letter-spacing:.02em;text-transform:uppercase;
-  color:var(--accent-ink);margin:34px 0 6px;font-weight:700}
-article p{margin:0;color:#B9C6D8;max-width:74ch}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:26px;border-top:1px solid var(--border)}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 10px;padding:0;list-style:none}
+.kpi-row li{border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,rgba(34,211,238,.06),transparent 70%)}
+.kpi-row b{display:block;font-family:var(--font-display);font-size:1.5rem;letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums}
+.kpi-row span{display:block;margin-top:4px;font-size:.8rem;color:var(--titanium-2);line-height:1.45}
+.toc{margin:34px 0 8px;padding:18px 20px;border:1px solid var(--border);border-radius:14px;background:rgba(201,212,226,.03)}
+.toc b{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px}
+.toc ol{margin:0;padding-inline-start:18px;columns:2;column-gap:28px;font-size:.86rem;color:var(--muted)}
+.toc li{margin:3px 0;break-inside:avoid}
+.toc a{color:var(--titanium);text-decoration:none}
+.toc a:hover{color:var(--accent-ink)}
+article{counter-reset:cs;margin-top:34px}
+article section{padding:26px 0;border-top:1px solid var(--border)}
+article section:first-child{border-top:0}
+article h2{font-family:var(--font-display);font-size:1.02rem;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--accent-ink);margin:0 0 10px;font-weight:700;display:flex;align-items:baseline;gap:12px}
+article h2::before{counter-increment:cs;content:counter(cs,decimal-leading-zero);font-size:.72rem;letter-spacing:.12em;color:var(--titanium-2);font-variant-numeric:tabular-nums}
+article p{margin:0 0 12px;color:#B9C6D8;max-width:74ch}
+article p:last-child{margin-bottom:0}
+article .aside{border-inline-start:2px solid var(--border-strong);padding-inline-start:16px;color:var(--titanium-2);font-size:.92rem}
+.case-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;text-decoration:none;
   font-size:.9rem;font-weight:600;border:1px solid var(--border-strong);color:var(--text)}
 .btn-primary{background:linear-gradient(180deg,#3EE0F4,#12B6D0);color:#04121A;border-color:rgba(125,233,251,.55)}
 .btn:hover{transform:translateY(-1px)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px;padding-top:26px;border-top:1px solid var(--border)}
+.pager a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text);
+  background:linear-gradient(180deg,rgba(201,212,226,.045),transparent 70%);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:rgba(34,211,238,.45);transform:translateY(-2px)}
+.pager span{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--titanium-2);margin-bottom:4px}
+.pager .next{text-align:end}
 footer{border-top:1px solid var(--border);padding:26px 0;color:var(--titanium-2);font-size:.82rem}
 footer a{color:var(--muted);text-decoration:none}
+@media (max-width:720px){
+  .kpi-row{grid-template-columns:1fr}
+  .toc ol{columns:1}
+  .pager{grid-template-columns:1fr}
+  .pager .next{text-align:start}
+}
 </style>
 </head>
 <body>
@@ -59,26 +89,25 @@ footer a{color:var(--muted);text-decoration:none}
 <main><div class="wrap">
   <span class="eyebrow">Python · SQL Server · Excel</span>
   <h1>Global BMW Sales Analysis</h1>
-  <div class="meta"><span class="pill">2026</span><a class="pill" href="https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand" target="_blank" rel="noopener">Repository</a> <a class="pill" href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/" target="_blank" rel="noopener">Live dashboard</a></div>
-  <img class="shot" src="../assets/projects/bmw.jpg" alt="Global BMW Sales Analysis dashboard" width="1200" height="675" loading="lazy">
+  <div class="meta"><span class="pill">2026</span><a class="pill" href="https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand" target="_blank" rel="noopener">Repository</a><a class="pill" href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/" target="_blank" rel="noopener">Live dashboard</a></div>
+  <img class="shot" src="../assets/projects/bmw.jpg" alt="Global BMW Sales Analysis dashboard" width="1187" height="675" loading="eager" decoding="async">
   <p class="summary">3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment.</p>
+  <ul class="kpi-row"><li><b>EUR 215.6bn</b><span>2025 revenue, up from EUR 176.8bn in 2018</span></li><li><b>57.9%</b><span>of revenue comes from SUVs</span></li><li><b>1%</b><span>band the average selling price stayed inside every year</span></li></ul>
+  <nav class="toc" aria-label="In this case study"><b>In this case study</b><ol><li><a href="#context">Business context</a></li><li><a href="#problem">Problem definition</a></li><li><a href="#dataset">Dataset overview</a></li><li><a href="#cleaning">Data cleaning</a></li><li><a href="#modeling">Data modeling</a></li><li><a href="#approach">Analytical approach</a></li><li><a href="#findings">Key findings</a></li><li><a href="#recommendations">Business recommendations</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#links">Repository and demo</a></li></ol></nav>
   <article>
-    <h2>The question</h2>
-    <p>Did BMW's revenue growth since 2018 come from selling more cars, or from charging more for each one?</p>
-    <h2>The data</h2>
-    <p>3,072 monthly rows: 8 years by 12 months by 4 regions by 8 models. Revenue is exactly units times price in every row, so this is a modelled dataset, not BMW's reported financials.</p>
-    <h2>What I found</h2>
-    <p>Revenue runs from EUR 176.8bn in 2018 to EUR 215.6bn in 2025, with 2019 the only down year at EUR 176.6bn. SUVs are 57.9% of revenue, the X7 earns most of any model at EUR 286.4bn, and the iX sells most units at 3,136,912.</p>
-    <h2>What it means</h2>
-    <p>Average selling price stays inside 1% of about EUR 64,000 every year, so the growth is volume, not price.</p>
-    <h2>The decision</h2>
-    <p>Hold the price line and put the next unit of volume behind the X7 rather than the MINI: the estimated margin is 15.0% on every model, so only the price per car moves profit. On 2025's 3,362,777 units, EUR 1,000 on the average selling price is EUR 3.36bn of revenue and about EUR 504m of estimated profit, and one unit moved from the MINI (EUR 6,307 estimated profit) to the X7 (EUR 13,806) is worth EUR 7,499.</p>
+    <section id="context"><h2>Business context</h2><p>Eight years of monthly sales across four regions and eight models is a clean dataset, which makes it a good place to answer one question precisely: when revenue grows, is it volume or price? The two imply completely different plans, and a revenue chart on its own cannot tell them apart.</p></section>
+    <section id="problem"><h2>Problem definition</h2><p>Did BMW's revenue growth since 2018 come from selling more cars, or from charging more for each one?</p></section>
+    <section id="dataset"><h2>Dataset overview</h2><p>3,072 monthly rows: 8 years by 12 months by 4 regions by 8 models. Revenue is exactly units times price in every row, so this is a modelled dataset, not BMW's reported financials.</p></section>
+    <section id="cleaning"><h2>Data cleaning</h2><p>Scripts/Code_BMW.ipynb reads the raw CSV, adds Date, Category and Estimated_Profit_EUR, and writes Data/clean_Data.csv with 14 fields. The checks hold on both files: 3,072 rows, no duplicate rows and no duplicate month-region-model key, no missing cells, and Units_Sold multiplied by Avg_Price_EUR equals Revenue_EUR in every row. Nine rows carry a negative BEV share; they are left as supplied and excluded from the headline figures.</p></section>
+    <section id="modeling"><h2>Data modeling</h2><p>Scripts/Query_BMW.sql builds the SQL Server views that aggregate the cleaned file by year, region, model and category, so every chart on the dashboard reads a view rather than a hand-built pivot.</p></section>
+    <section id="approach"><h2>Analytical approach</h2><p>The Excel dashboard uses slicers for year, model and category, the static page is Plotly, and the README charts are matplotlib. GDP growth and the fuel price index are set per region and month, the same for all eight models, so they carry 384 distinct values rather than 3,072 and are used only in the correlation view.</p></section>
+    <section id="findings"><h2>Key findings</h2><p>Revenue runs from EUR 176.8bn in 2018 to EUR 215.6bn in 2025, with 2019 the only down year at EUR 176.6bn. SUVs are 57.9% of revenue, the X7 earns most of any model at EUR 286.4bn, and the iX sells most units at 3,136,912.</p><p class="aside">Average selling price stays inside 1% of about EUR 64,000 every year, so the growth is volume, not price.</p></section>
+    <section id="recommendations"><h2>Business recommendations</h2><p>Hold the price line and put the next unit of volume behind the X7 rather than the MINI: the estimated margin is 15.0% on every model, so only the price per car moves profit. On 2025's 3,362,777 units, EUR 1,000 on the average selling price is EUR 3.36bn of revenue and about EUR 504m of estimated profit, and one unit moved from the MINI (EUR 6,307 estimated profit) to the X7 (EUR 13,806) is worth EUR 7,499.</p></section>
+    <section id="dashboard"><h2>Dashboard</h2><p>An Excel dashboard with slicers by year, model and category, and a Plotly page for the web version.</p></section>
+    <section id="links"><h2>Repository and demo</h2><p>The code, the queries and the documentation behind every number on this page live in the repository. The dashboard runs on its own page.</p>
+      <div class="case-links"><a class="btn btn-primary" href="https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand" target="_blank" rel="noopener">Repository</a><a class="btn " href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/" target="_blank" rel="noopener">Live dashboard</a></div></section>
   </article>
-  <div class="links">
-    <a class="btn btn-primary" href="https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand" target="_blank" rel="noopener">Repository</a>
-    <a class="btn" href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/" target="_blank" rel="noopener">Live dashboard</a>
-    <a class="btn" href="../index.html#contact">Get in touch</a>
-  </div>
+  <nav class="pager" aria-label="Case studies"><a class="prev" href="chocolate-sales-analysis.html"><span>Previous case study</span>Chocolate Sales Analysis</a><a class="next" href="school-performance-kpi-analysis.html"><span>Next case study</span>International School Performance Dashboard</a></nav>
 </div></main>
 <footer><div class="wrap">Ibrahim Al-Maadawi · DA.HEMA — <a href="../index.html#contact">get in touch</a></div></footer>
 </body>

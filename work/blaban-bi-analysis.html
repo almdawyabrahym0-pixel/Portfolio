@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>B.Laban Business Intelligence — Ibrahim Al-Maadawi</title>
-<meta name="description" content="A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on ">
+<meta name="description" content="Which product and which branch actually earn the margin, and how much of a year&#x27;s sales never became revenue?">
 <meta name="author" content="Ibrahim Al-Maadawi">
 <meta property="og:type" content="article">
 <meta property="og:title" content="B.Laban Business Intelligence — Ibrahim Al-Maadawi">
-<meta property="og:description" content="A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on ">
+<meta property="og:description" content="Which product and which branch actually earn the margin, and how much of a year&#x27;s sales never became revenue?">
 <meta property="og:image" content="https://almdawyabrahym0-pixel.github.io/Portfolio/assets/projects/blaban.jpg">
 <link rel="canonical" href="https://almdawyabrahym0-pixel.github.io/Portfolio/work/blaban-bi-analysis.html">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
@@ -16,13 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/premium.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"B.Laban Business Intelligence","author":{"@type":"Person","name":"Ibrahim Al-Maadawi"},"about":"Data analytics case study","isPartOf":{"@type":"WebSite","name":"Ibrahim Al-Maadawi — DA.HEMA","url":"https://almdawyabrahym0-pixel.github.io/Portfolio/"}}
+</script>
 <style>
 :root{--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--font-display:'Outfit',system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;
   background-image:radial-gradient(120% 70% at 50% -10%,rgba(34,211,238,.10),transparent 60%)}
 a{color:var(--accent-ink)}
-.wrap{width:min(980px,calc(100% - 40px));margin-inline:auto}
+.wrap{width:min(1020px,calc(100% - 40px));margin-inline:auto}
 .site-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
@@ -30,25 +33,52 @@ a{color:var(--accent-ink)}
 .back{font-size:.86rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .back:hover{color:var(--accent-ink)}
 main{padding:56px 0 80px}
-.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);box-shadow:0 0 12px rgba(34,211,238,.7)}
 h1{font-family:var(--font-display);font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;letter-spacing:-.035em;margin:16px 0 10px;
   background:linear-gradient(180deg,#fff,#9FB2CC);-webkit-background-clip:text;background-clip:text;color:transparent}
 .meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:var(--titanium-2);font-size:.84rem;margin:0 0 26px}
-.meta .pill{border:1px solid var(--border-strong);border-radius:999px;padding:4px 12px;color:var(--muted)}
-.shot{width:100%;border-radius:16px;border:1px solid var(--border-strong);display:block;margin:0 0 30px;
+.meta .pill{border:1px solid var(--border-strong);border-radius:999px;padding:4px 12px;color:var(--muted);text-decoration:none}
+.meta .pill:hover{border-color:var(--accent);color:var(--accent-ink)}
+.shot{width:100%;border-radius:16px;border:1px solid var(--border-strong);display:block;margin:0 0 26px;
   box-shadow:0 30px 80px -60px rgba(0,0,0,.95)}
 .summary{font-size:1.06rem;color:#C7D3E3;max-width:70ch}
-article h2{font-family:var(--font-display);font-size:1.06rem;letter-spacing:.02em;text-transform:uppercase;
-  color:var(--accent-ink);margin:34px 0 6px;font-weight:700}
-article p{margin:0;color:#B9C6D8;max-width:74ch}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:26px;border-top:1px solid var(--border)}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 10px;padding:0;list-style:none}
+.kpi-row li{border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,rgba(34,211,238,.06),transparent 70%)}
+.kpi-row b{display:block;font-family:var(--font-display);font-size:1.5rem;letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums}
+.kpi-row span{display:block;margin-top:4px;font-size:.8rem;color:var(--titanium-2);line-height:1.45}
+.toc{margin:34px 0 8px;padding:18px 20px;border:1px solid var(--border);border-radius:14px;background:rgba(201,212,226,.03)}
+.toc b{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px}
+.toc ol{margin:0;padding-inline-start:18px;columns:2;column-gap:28px;font-size:.86rem;color:var(--muted)}
+.toc li{margin:3px 0;break-inside:avoid}
+.toc a{color:var(--titanium);text-decoration:none}
+.toc a:hover{color:var(--accent-ink)}
+article{counter-reset:cs;margin-top:34px}
+article section{padding:26px 0;border-top:1px solid var(--border)}
+article section:first-child{border-top:0}
+article h2{font-family:var(--font-display);font-size:1.02rem;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--accent-ink);margin:0 0 10px;font-weight:700;display:flex;align-items:baseline;gap:12px}
+article h2::before{counter-increment:cs;content:counter(cs,decimal-leading-zero);font-size:.72rem;letter-spacing:.12em;color:var(--titanium-2);font-variant-numeric:tabular-nums}
+article p{margin:0 0 12px;color:#B9C6D8;max-width:74ch}
+article p:last-child{margin-bottom:0}
+article .aside{border-inline-start:2px solid var(--border-strong);padding-inline-start:16px;color:var(--titanium-2);font-size:.92rem}
+.case-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;text-decoration:none;
   font-size:.9rem;font-weight:600;border:1px solid var(--border-strong);color:var(--text)}
 .btn-primary{background:linear-gradient(180deg,#3EE0F4,#12B6D0);color:#04121A;border-color:rgba(125,233,251,.55)}
 .btn:hover{transform:translateY(-1px)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px;padding-top:26px;border-top:1px solid var(--border)}
+.pager a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text);
+  background:linear-gradient(180deg,rgba(201,212,226,.045),transparent 70%);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:rgba(34,211,238,.45);transform:translateY(-2px)}
+.pager span{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--titanium-2);margin-bottom:4px}
+.pager .next{text-align:end}
 footer{border-top:1px solid var(--border);padding:26px 0;color:var(--titanium-2);font-size:.82rem}
 footer a{color:var(--muted);text-decoration:none}
+@media (max-width:720px){
+  .kpi-row{grid-template-columns:1fr}
+  .toc ol{columns:1}
+  .pager{grid-template-columns:1fr}
+  .pager .next{text-align:start}
+}
 </style>
 </head>
 <body>
@@ -59,26 +89,25 @@ footer a{color:var(--muted);text-decoration:none}
 <main><div class="wrap">
   <span class="eyebrow">Python · SQL Server · Power BI</span>
   <h1>B.Laban Business Intelligence</h1>
-  <div class="meta"><span class="pill">2026</span><a class="pill" href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis" target="_blank" rel="noopener">Repository</a> <a class="pill" href="https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/" target="_blank" rel="noopener">Live dashboard</a></div>
-  <img class="shot" src="../assets/projects/blaban.jpg" alt="B.Laban Business Intelligence dashboard" width="1265" height="720" loading="lazy">
+  <div class="meta"><span class="pill">2026</span><a class="pill" href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis" target="_blank" rel="noopener">Repository</a><a class="pill" href="https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/" target="_blank" rel="noopener">Live dashboard</a></div>
+  <img class="shot" src="../assets/projects/blaban.jpg" alt="B.Laban Business Intelligence dashboard" width="1187" height="675" loading="eager" decoding="async">
   <p class="summary">A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on GitHub Pages. EGP 9.4m net sales on 36,937 completed orders across 30 branches, at a 55.7% gross margin.</p>
+  <ul class="kpi-row"><li><b>EGP 9.4m</b><span>net sales on 36,937 completed orders</span></li><li><b>55.7%</b><span>gross margin across 30 branches</span></li><li><b>9.6%</b><span>of line value sits on cancelled and refunded orders</span></li></ul>
+  <nav class="toc" aria-label="In this case study"><b>In this case study</b><ol><li><a href="#context">Business context</a></li><li><a href="#problem">Problem definition</a></li><li><a href="#dataset">Dataset overview</a></li><li><a href="#cleaning">Data cleaning</a></li><li><a href="#modeling">Data modeling</a></li><li><a href="#approach">Analytical approach</a></li><li><a href="#findings">Key findings</a></li><li><a href="#recommendations">Business recommendations</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#links">Repository and demo</a></li></ol></nav>
   <article>
-    <h2>The question</h2>
-    <p>Which product and which branch actually earn the margin, and how much of the year's sales never became revenue?</p>
-    <h2>The data</h2>
-    <p>131,742 rows in a 15-sheet workbook, exported to 14 model-ready tables: 80,830 sales lines on 40,000 orders across 30 branches, 7 regions and 5 channels. The dataset is synthetic; the product names and categories follow B.Laban's public menu.</p>
-    <h2>What I found</h2>
-    <p>Net sales EGP 9,395,719 on 36,937 completed orders, gross profit EGP 5,231,685 at 55.68%, average order value EGP 254.37. A further EGP 992,428 (9.6%) of line value sits on cancelled and refunded orders and is held out of revenue by rule. Qashtota is 36.5% of net sales, and Rice Pudding earns the highest margin at 61.71% on 8.26% of revenue.</p>
-    <h2>What it means</h2>
-    <p>Margin barely moves: 55.64% to 55.72% across the seven regions and 0.3 points across the branches, so location is not the lever, product mix is. Delivery is the weak link: 91.4% on time by status but only 39.2% inside a 45-minute target, with transit at 72% of the elapsed time.</p>
-    <h2>The decision</h2>
-    <p>Report the 9.6% cancelled and refunded value separately instead of letting it flatter the sales line, and put the margin work behind Rice Pudding and Qashtota in the channels where the on-time rate costs repeat orders, not behind a branch plan that would move margin by three tenths of a point.</p>
+    <section id="context"><h2>Business context</h2><p>A dessert chain with thirty branches and five sales channels needs two answers before it can plan: which product earns the margin, and how much of what the tills record never turns into revenue. Both live in the same order lines, and mixing them is how a sales report ends up flattering a business that is losing money on cancellations.</p></section>
+    <section id="problem"><h2>Problem definition</h2><p>Which product and which branch actually earn the margin, and how much of the year's sales never became revenue?</p></section>
+    <section id="dataset"><h2>Dataset overview</h2><p>131,742 rows in a 15-sheet workbook, exported to 14 model-ready tables: 80,830 sales lines on 40,000 orders across 30 branches, 7 regions and 5 channels. The dataset is synthetic; the product names and categories follow B.Laban's public menu.</p></section>
+    <section id="cleaning"><h2>Data cleaning</h2><p>80,830 sales lines are cleaned in Pandas into fourteen model-ready CSVs, and every export carries a manifest recording its row count, column count, byte size and SHA-256 hash. The manifest is the contract: if a table changes, its hash changes. Typed casting and every exclusion rule are written down in Docs/ETL_DOCUMENTATION.md, and 109 data-quality checks are documented in Docs/DATA_QUALITY_CHECKS.md.</p></section>
+    <section id="modeling"><h2>Data modeling</h2><p>The model is a star schema in SQL Server: Fact_Sales at one row per order line, plus Fact_Delivery, Fact_Inventory, Fact_Promotions and Fact_Branch_Operations, joined to dimensions for product, branch, date, customer, employee, promotion, channel and payment. An RLS_UserAccess table carries the report's row-level security, so a branch manager sees their own branch.</p></section>
+    <section id="approach"><h2>Analytical approach</h2><p>The report is a six-page Power BI project (131 visuals in a PBIP definition) with 80 DAX measures, backed by a Streamlit app and a static Plotly page on GitHub Pages. Cancelled and refunded value is held out of revenue by rule rather than netted quietly into the sales line, which is why the 9.6% is reported as its own number.</p></section>
+    <section id="findings"><h2>Key findings</h2><p>Net sales EGP 9,395,719 on 36,937 completed orders, gross profit EGP 5,231,685 at 55.68%, average order value EGP 254.37. A further EGP 992,428 (9.6%) of line value sits on cancelled and refunded orders and is held out of revenue by rule. Qashtota is 36.5% of net sales, and Rice Pudding earns the highest margin at 61.71% on 8.26% of revenue.</p><p class="aside">Margin barely moves: 55.64% to 55.72% across the seven regions and 0.3 points across the branches, so location is not the lever, product mix is. Delivery is the weak link: 91.4% on time by status but only 39.2% inside a 45-minute target, with transit at 72% of the elapsed time.</p></section>
+    <section id="recommendations"><h2>Business recommendations</h2><p>Report the 9.6% cancelled and refunded value separately instead of letting it flatter the sales line, and put the margin work behind Rice Pudding and Qashtota in the channels where the on-time rate costs repeat orders, not behind a branch plan that would move margin by three tenths of a point.</p></section>
+    <section id="dashboard"><h2>Dashboard</h2><p>A six-page Power BI report with 80 DAX measures, plus a Streamlit app and a static Plotly page over the same star schema.</p></section>
+    <section id="links"><h2>Repository and demo</h2><p>The code, the queries and the documentation behind every number on this page live in the repository. The dashboard runs on its own page.</p>
+      <div class="case-links"><a class="btn btn-primary" href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis" target="_blank" rel="noopener">Repository</a><a class="btn " href="https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/" target="_blank" rel="noopener">Live dashboard</a></div></section>
   </article>
-  <div class="links">
-    <a class="btn btn-primary" href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis" target="_blank" rel="noopener">Repository</a>
-    <a class="btn" href="https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/" target="_blank" rel="noopener">Live dashboard</a>
-    <a class="btn" href="../index.html#contact">Get in touch</a>
-  </div>
+  <nav class="pager" aria-label="Case studies"><a class="prev" href="olist-advanced-analytics.html"><span>Previous case study</span>Olist Marketplace Analytics</a><a class="next" href="linkedin-data-analysis.html"><span>Next case study</span>LinkedIn Job Market Analysis</a></nav>
 </div></main>
 <footer><div class="wrap">Ibrahim Al-Maadawi · DA.HEMA — <a href="../index.html#contact">get in touch</a></div></footer>
 </body>
