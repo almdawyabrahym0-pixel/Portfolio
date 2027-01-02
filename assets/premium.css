@@ -288,6 +288,7 @@ a.cert:hover{border-color:rgba(34,211,238,.45); transform:translateY(-2px)}
 .cert b{display:block; font-size:.92rem; line-height:1.35; color:var(--text); font-weight:600}
 .cert span{display:block; margin-top:4px; font-size:.78rem; color:var(--titanium-2)}
 .cert .date{white-space:nowrap; font-size:.74rem; color:var(--titanium-2); font-variant-numeric:tabular-nums}
+.cert .date.date-long{white-space:normal; text-align:end; max-width:15ch; line-height:1.35}
 .cert::after{content:"↗"; color:var(--accent-ink); font-size:.8rem; opacity:0}
 a.cert:hover::after{opacity:1}
 @media (max-width:560px){ .cert-list{grid-template-columns:1fr} }
