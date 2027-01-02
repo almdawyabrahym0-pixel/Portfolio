@@ -60,7 +60,7 @@ PORTFOLIO_LINE = "Portfolio: almdawyabrahym0-pixel.github.io/Portfolio"
 
 EXPERIENCE = [
     {
-        "title": "Coordinator & Chief Marketing Officer",
+        "title": "Co-Founder & Chief Marketing Officer",
         "dates": "Current",
         "org": "LearnEra",
         "bullets": [
@@ -85,12 +85,12 @@ EXPERIENCE = [
         ],
     },
     {
-        "title": "Data Analyst",
-        "dates": "02/2026 \u2013 Present",
-        "org": "Freelancer | Remote",
+        "title": "Independent Data Projects",
+        "dates": "2026 \u2013 Present",
+        "org": "Personal projects and training",
         "bullets": [
-            "Delivered end-to-end analytics for freelance clients, from raw files in Python to a "
-            "Power BI or Excel dashboard.",
+            "Built end-to-end analytics on my own projects and training datasets, from raw files "
+            "in Python to a Power BI or Excel dashboard.",
             "Wrote the T-SQL views behind them with multi-table joins, subqueries, CTEs and "
             "RANK() window functions, and optimized query performance.",
             "Automated preprocessing in Python (Pandas) on raw files that had been handled by "
@@ -101,11 +101,11 @@ EXPERIENCE = [
 
 EDUCATION = [
     {
-        "title": "BSc Business Information Systems",
+        "title": "Information Systems",
         "dates": "09/2024 \u2013 Present",
-        "org": "High Institute for Computers and Management Information Systems (HICMIS)",
+        "org": "Institute of Information Systems, Tanta",
         "bullets": [
-            "Relevant Coursework: Data Analysis, Database Management, Marketing Principles, "
+            "Third year. Coursework: Data Analysis, Database Management, Marketing Principles, "
             "Information Systems",
         ],
     },

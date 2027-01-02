@@ -17,7 +17,7 @@ My personal portfolio site: a one-page, bilingual (English / Arabic) showcase of
 
 - **Home**: name, role and a short pitch
 - **About**: background, studies and what I do at LearnEra
-- **LearnEra**: my role there as Coordinator and CMO
+- **LearnEra**: my role there as Co-Founder and CMO
 - **Tools**: Power BI, Python, SQL Server, Excel, Tableau
 - **Services**: BI and dashboard design, marketing analytics, SQL architecture, exploratory analysis
 - **Works**: project cards with filters (All / Power BI / Python & EDA / SQL & Excel) and a details modal per project
