@@ -66,3 +66,30 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* pointer glow ------------------------------------------------------------ */
+(function () {
+  if (reduce) return;
+  if (!window.matchMedia || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  var el = document.createElement("div");
+  el.className = "dh-cursor";
+  el.setAttribute("aria-hidden", "true");
+  document.body.appendChild(el);
+  var tx = 0, ty = 0, x = 0, y = 0, live = false, raf = 0;
+  function loop() {
+    x += (tx - x) * 0.18; y += (ty - y) * 0.18;
+    el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
+    raf = Math.abs(tx - x) > 0.4 || Math.abs(ty - y) > 0.4 ? requestAnimationFrame(loop) : 0;
+  }
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    tx = e.clientX; ty = e.clientY;
+    if (!live) { live = true; x = tx; y = ty; el.classList.add("on"); }
+    if (!raf) raf = requestAnimationFrame(loop);
+  }, { passive: true });
+  document.addEventListener("pointerover", function (e) {
+    var hot = e.target && e.target.closest && e.target.closest("a,button,.card,.thumb,.tag,.cert-thumb");
+    el.classList.toggle("hot", !!hot);
+  }, { passive: true });
+  document.addEventListener("pointerleave", function () { el.classList.remove("on"); });
+})();

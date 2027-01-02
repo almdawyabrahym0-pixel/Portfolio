@@ -82,7 +82,7 @@
   }
   var pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  var pMat = new THREE.PointsMaterial({ color: 0x7DE9FB, size: 0.055, sizeAttenuation: true, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending });
+  var pMat = new THREE.PointsMaterial({ color: 0x7DE9FB, size: 0.085, sizeAttenuation: true, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending });
   var points = new THREE.Points(pGeo, pMat); data.add(points);
 
   var scan = new THREE.Mesh(
@@ -166,8 +166,8 @@
           mm.roughness = isJacket ? 0.62 : 1.0;
           if ('specularIntensity' in mm) mm.specularIntensity = isJacket ? 0.3 : 0.15;
           if ('clearcoat' in mm) mm.clearcoat = 0;
-          if (mm.color) mm.color.setHex(isJacket ? 0x0a1424 : 0x04070b);
-          if (mm.emissive) { mm.emissive.setHex(0x000000); mm.emissiveIntensity = 0; }
+          if (mm.color) mm.color.setHex(isJacket ? 0x0d1a2c : 0x060a10);
+          if (mm.emissive) { mm.emissive.setHex(isJacket ? 0x0a2b38 : 0x03151d); mm.emissiveIntensity = isJacket ? 0.5 : 0.35; }
           mm.needsUpdate = true;
         });
       }
@@ -417,7 +417,7 @@
 
     var near = 1 - Math.min(1, Math.max(0, (t - 3.0) / 2.2));
     grid.material.opacity = (0.12 + 0.38 * near) * (1 - 0.7 * Math.min(1, Math.max(0, (t - 8.3) / 1.5)));
-    pMat.opacity = 0.42 + 0.42 * near;
+    pMat.opacity = 0.55 + 0.4 * near;
 
     var spot = Math.min(1, Math.max(0, (t - 0.55) / 1.5));
     cone.material.opacity = 0.038 * spot;
