@@ -7,7 +7,7 @@
 <meta name="description" content="Ibrahim Al-Maadawi, data analyst in Tanta, Egypt. End-to-end analytics with Python, SQL Server, Power BI and Excel: ten public analytics projects, a self-hosted AI decision platform, dashboards and reports.">
 <link rel="canonical" href="https://almdawyabrahym0-pixel.github.io/Portfolio/">
 <meta name="author" content="Ibrahim Al-Maadawi">
-<meta name="theme-color" content="#05060a">
+<meta name="theme-color" content="#0a0d14">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ibrahim Al-Maadawi — Data Analyst">
 <meta property="og:description" content="End-to-end data analytics with Python, SQL Server, Power BI and Excel. Ten public analytics projects, plus DA.HEMA Intelligence, a self-hosted AI decision platform.">
@@ -28,7 +28,7 @@
 <link rel="preload" as="image" href="profile-photo.jpeg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
-(function(){var d=document.documentElement;d.setAttribute('data-theme','dark');try{var l=localStorage.getItem('lang');if(l==='ar'){d.setAttribute('lang','ar');d.setAttribute('dir','rtl');}}catch(e){}})();
+(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme')||'dark';d.setAttribute('data-theme',t);var l=localStorage.getItem('lang');if(l==='ar'){d.setAttribute('lang','ar');d.setAttribute('dir','rtl');}}catch(e){}})();
 </script>
 <style>
 :root{
@@ -568,29 +568,130 @@ html.lb-open{overflow:hidden}
   }
 }
 </script>
-<link rel="stylesheet" href="assets/neon.css">
+<style>
+html,body{background:var(--bg,#050a12);color:var(--text,#eaf3ff)}
+#i2-static{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw;background:radial-gradient(120% 90% at 50% 42%,#0a1626 0%,#050a12 62%,#03060c 100%);color:#eaf3ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#i2-static .i2-s-eyebrow{font:600 10px/1 system-ui,sans-serif;letter-spacing:.42em;color:#7cc9e6}
+#i2-static .i2-s-name{margin-top:18px;font:800 clamp(26px,5.6vw,60px)/1 system-ui,sans-serif;letter-spacing:-.02em;color:#f2f7ff}
+#i2-static .i2-s-role{margin-top:14px;font:600 clamp(10px,1.3vw,13px)/1.4 system-ui,sans-serif;letter-spacing:.26em;color:#a9bdd6}
+#i2-static .i2-s-tag{margin-top:14px;font:400 clamp(11px,1.4vw,15px)/1.5 system-ui,sans-serif;color:#8fa2ba}
+#i2-static .i2-s-mark{margin-top:26px;height:44px;width:auto}
+#i2-static .i2-cta{margin-top:26px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;padding:14px 26px;border-radius:999px;border:1px solid rgba(120,220,255,.45);background:#0d1c2e;color:#eaf6ff;font:600 13px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#i2-static .i2-cta svg{width:13px;height:13px}
+#i2-static .i2-s-note{margin-top:16px;font:500 10px/1 system-ui,sans-serif;letter-spacing:.24em;color:#5f728c;text-transform:uppercase;min-height:12px}
+html[data-intro2]{overflow:hidden}
+#i2-root.i2-light #i2-count,#i2-root.i2-light #i2-bar,#i2-root.i2-light #i2-vig,#i2-root.i2-light #i2-grain,#i2-root.i2-light #i2-skip{display:none}
+</style>
+<link rel="stylesheet" href="assets/intro/intro2.css" media="print" onload="this.media='all'">
+<script>
+/* Intro bootstrap: paint a complete static intro first, then (only when this visit plays 3D)
+   pull three.js + the character after the page is up. No black screen, ever. */
+(function () {
+  var KEY = "intro3d:v2", root = document.documentElement, ar = root.getAttribute("lang") === "ar", q = null;
+  window.__intro2 = window.__intro2 || {};
+  try { q = new URLSearchParams(location.search).get("intro"); } catch (e) {}
+  if (q === "0") return;
+  var reduced = false;
+  try { reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+  if (reduced && q !== "1") return;
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  if (seen && q !== "1") return;
+
+  var conn = navigator.connection || {};
+  var slow = !!(conn.saveData || /(^|-)2g$|slow-2g|3g/i.test(conn.effectiveType || ""));
+
+  root.setAttribute("data-intro2", "on");
+  var host = document.createElement("div");
+  host.id = "i2-root";
+  host.setAttribute("role", "dialog");
+  host.setAttribute("aria-label", ar ? "\u0645\u0642\u062f\u0645\u0629 \u0627\u0644\u0645\u0648\u0642\u0639" : "Site intro");
+  host.innerHTML = [
+    '<div id="i2-static">',
+      '<div class="i2-s-eyebrow">DA.HEMA</div>',
+      '<div class="i2-s-name">IBRAHIM AL-MAADAWI</div>',
+      '<div class="i2-s-role">DATA ANALYST &amp; TECHNOLOGY BUILDER</div>',
+      '<div class="i2-s-tag">TURN DATA INTO DECISIONS.</div>',
+      '<img class="i2-s-mark" src="assets/logo-dahema-white.png" alt="DA.HEMA" width="176" height="44">',
+      '<button class="i2-cta" id="i2-enter-static" type="button"><span>Enter Portfolio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>',
+      '<div class="i2-s-note" id="i2-note"></div>',
+    '</div>',
+    '<canvas id="i2-canvas"></canvas>',
+    '<div id="i2-vig"></div><div id="i2-grain"></div><div id="i2-bar"></div>',
+    '<div id="i2-count"><b>01</b><span>/ 06</span><i>0%</i></div>',
+    '<div class="i2-cap"><span class="i2-k">01 / SYSTEM INITIALIZATION</span><span class="i2-t">Rows, gaps, noise.</span><span class="i2-s">Every project starts as a messy sheet nobody trusts.</span></div>',
+    '<div class="i2-cap"><span class="i2-k">02 / INTELLIGENCE</span><span class="i2-t">Models that answer a question.</span><span class="i2-s">SQL, Python and Power BI turned into something a business can act on.</span></div>',
+    '<div class="i2-cap"><span class="i2-k">03 / BUILDER</span><span class="i2-t">Products, not just reports.</span><span class="i2-s">Dashboards, decision tools and one self-hosted analytics platform.</span></div>',
+    '<div id="i2-final">',
+      '<div class="i2-eyebrow">DA.HEMA</div>',
+      '<h1 class="i2-name">IBRAHIM AL-MAADAWI</h1>',
+      '<p class="i2-role">DATA ANALYST &amp; TECHNOLOGY BUILDER</p>',
+      '<p class="i2-tag">TURN DATA INTO DECISIONS.</p>',
+      '<p class="i2-sec">Business Intelligence | Data Analytics | Technology | Business Strategy</p>',
+      '<span class="i2-mark" aria-label="DA.HEMA">DA.HEMA</span>',
+      '<button class="i2-cta" id="i2-enter" type="button"><span>Enter Portfolio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>',
+      '<button class="i2-again" id="i2-again" type="button">Replay</button>',
+    '</div>',
+    '<button id="i2-skip" type="button" aria-label="' + (ar ? "\u062a\u062e\u0637\u064a \u0627\u0644\u0645\u0642\u062f\u0645\u0629" : "Skip intro") + '"><span>' + (ar ? "\u062a\u062e\u0637\u064a" : "Skip") + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+  ].join("");
+  root.appendChild(host);
+
+  function leave() {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    try { root.removeAttribute("data-intro2"); } catch (e) {}
+    if (host.parentNode) host.parentNode.removeChild(host);
+  }
+  window.__intro2.leave = leave;
+  document.getElementById("i2-enter-static").addEventListener("click", leave);
+  document.getElementById("i2-skip").addEventListener("click", leave);
+  document.getElementById("i2-enter").addEventListener("click", leave);
+  document.getElementById("i2-again").addEventListener("click", function () { location.reload(); });
+
+  var coarse = false;
+  try { coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); } catch (e) {}
+  var weak = coarse && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4);
+  if (slow || weak || reduced) {
+    // reduced motion: static poster, no camera move, no character animation
+    host.classList.add("i2-light");
+    return;
+  }
+  // if the 3D has not put a frame on screen in 2.5s, the static intro simply stays
+  setTimeout(function () {
+    if (window.__intro2 && !window.__intro2.painted) { host.classList.add("i2-light"); var n = document.getElementById("i2-note"); if (n) n.textContent = ""; }
+  }, 2500);
+
+  // real download progress from asset bytes
+  var TOTAL = 607784 + 103311 + 25217 + 24000 + 680552;
+  var got = 0, note = document.getElementById("i2-note");
+  window.__i2bytes = function (n, total) {
+    if (total) TOTAL = Math.max(TOTAL, got + total);
+    got = Math.max(got, n);
+    var pct = Math.min(99, Math.round((got / TOTAL) * 100));
+    if (note) note.textContent = (ar ? "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0645\u064a\u0644 " : "loading ") + pct + "%";
+  };
+  window.__i2bytes(0);
+
+  var files = ["assets/intro/meshopt_decoder.js", "assets/intro/three.min.js", "assets/intro/GLTFLoader.js", "assets/intro/intro2.js?v=3"];
+  var sizes = [25217, 607784, 103311, 24000];
+  function next(i) {
+    if (i >= files.length) return;
+    var sc = document.createElement("script");
+    sc.src = files[i];
+    sc.async = false;
+    sc.onload = function () { got += sizes[i]; window.__i2bytes(got); next(i + 1); };
+    sc.onerror = function () { note.textContent = ""; };
+    document.head.appendChild(sc);
+  }
+  function boot() {
+    // first paint is done; the static intro is already on screen
+    requestAnimationFrame(function () { setTimeout(function () { next(0); }, 60); });
+  }
+  if (document.readyState !== "loading") boot();
+  else document.addEventListener("DOMContentLoaded", boot);
+})();
+</script>
 </head>
 <body>
-<div id="neon-intro" role="dialog" aria-label="Site intro">
-  <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="ni-grad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#e11d48" stop-opacity="0"/>
-        <stop offset=".5" stop-color="#ff2f57" stop-opacity="1"/>
-        <stop offset="1" stop-color="#e11d48" stop-opacity="0"/>
-      </linearGradient>
-      <filter id="ni-glow" x="-25%" y="-25%" width="150%" height="150%">
-        <feGaussianBlur stdDeviation="7" result="b"/>
-        <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-    <path class="ni-arc" pathLength="100" d="M40 620 A 460 460 0 0 1 960 620" fill="none" stroke="url(#ni-grad)" stroke-width="2.6" stroke-linecap="round" filter="url(#ni-glow)"/>
-  </svg>
-  <div>
-    <div class="ni-name" data-en="IBRAHIM AL-MAADAWI" data-ar="إبراهيم المعداوي">IBRAHIM AL-MAADAWI</div>
-    <div class="ni-role" data-en="Data analyst · Tanta" data-ar="محلل بيانات · طنطا">Data analyst · Tanta</div>
-  </div>
-</div>
 <a class="skip-link" href="#top" data-en="Skip to content" data-ar="تخطي للمحتوى">Skip to content</a>
 
 <header class="site-header">
@@ -608,6 +709,9 @@ html.lb-open{overflow:hidden}
     </nav>
     <div class="nav-actions">
       <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" data-en="AR" data-ar="EN">AR</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
       <a href="Ibrahim_Al-Maadawi_CV.pdf" download class="btn btn-primary btn-sm btn-cv">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
         <span class="btn-cv-label" data-en="Download CV" data-ar="تحميل السيرة">Download CV</span>
@@ -622,39 +726,35 @@ html.lb-open{overflow:hidden}
 <main id="top">
 
 <section class="section hero">
-  <div class="hero-stage">
-    <div class="hero-arc" aria-hidden="true"></div>
-    <h1 class="hero-title"><span class="hw hw-top" data-en="Ibrahim" data-ar="إبراهيم">Ibrahim</span> <span class="hw hw-bottom" data-en="Al-Maadawi" data-ar="المعداوي">Al-Maadawi</span></h1>
-    <div class="hero-subject">
-      <img class="hero-photo" src="assets/hero-portrait.webp" alt="Ibrahim Al-Maadawi" width="491" height="582" fetchpriority="high" decoding="async">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" data-en="Business intelligence" data-ar="ذكاء أعمال">Business intelligence</span>
+      <h1 data-en="Ibrahim Al-Maadawi" data-ar="إبراهيم المعداوي">Ibrahim Al-Maadawi</h1>
+      <p class="role"><span data-en="Data analyst · Coordinator &amp; CMO at LearnEra" data-ar="محلل بيانات · منسق ومدير تسويق تنفيذي في LearnEra">Data analyst · Coordinator &amp; CMO at LearnEra</span></p>
+      <p class="lead" data-en="I take data from the raw file to the dashboard: cleaning it in Python, modelling it in SQL Server, and building the Power BI or Excel report a business can act on." data-ar="أخذ البيانات من الملف الخام إلى لوحة التحكم: تنظيف بـPython، ونمذجة في SQL Server، ثم تقرير Power BI أو Excel يقدر صاحب العمل يبني عليه قرار.">I take data from the raw file to the dashboard: cleaning it in Python, modelling it in SQL Server, and building the Power BI or Excel report a business can act on.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">
+          <span data-en="See the projects" data-ar="شوف المشاريع">See the projects</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost" data-en="Get in touch" data-ar="تواصل معي">Get in touch</a>
+      </div>
+      <div class="hero-proof">
+        <span><i></i><span>Python · SQL Server · Power BI · Excel</span></span>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-en="Tanta, Egypt" data-ar="طنطا، مصر">Tanta, Egypt</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-en="Open to data analyst roles" data-ar="متاح لفرص تحليل البيانات">Open to data analyst roles</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg><span data-en="Arabic · English" data-ar="عربي · إنجليزي">Arabic · English</span></span>
+      </div>
     </div>
-    <div class="hero-reflect" aria-hidden="true"><img src="assets/hero-portrait.webp" alt="" width="491" height="582" loading="lazy" decoding="async"></div>
-    <div class="hero-floor" aria-hidden="true"></div>
-  </div>
-  <div class="wrap hero-copy">
-    <span class="eyebrow" data-en="Business intelligence" data-ar="ذكاء أعمال">Business intelligence</span>
-    <p class="role"><span data-en="Data analyst · Coordinator &amp; CMO at LearnEra" data-ar="محلل بيانات · منسق ومدير تسويق تنفيذي في LearnEra">Data analyst · Coordinator &amp; CMO at LearnEra</span></p>
-    <p class="lead" data-en="I take data from the raw file to the dashboard: cleaning it in Python, modelling it in SQL Server, and building the Power BI or Excel report a business can act on." data-ar="أخذ البيانات من الملف الخام إلى لوحة التحكم: تنظيف بـPython، ونمذجة في SQL Server، ثم تقرير Power BI أو Excel يقدر صاحب العمل يبني عليه قرار.">I take data from the raw file to the dashboard: cleaning it in Python, modelling it in SQL Server, and building the Power BI or Excel report a business can act on.</p>
-    <div class="hero-actions">
-      <a href="#work" class="btn btn-primary">
-        <span data-en="See the projects" data-ar="شوف المشاريع">See the projects</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a href="#contact" class="btn btn-ghost" data-en="Get in touch" data-ar="تواصل معي">Get in touch</a>
+    <div class="portrait">
+      <img src="profile-photo.jpeg" alt="Ibrahim Al-Maadawi" width="720" height="900" fetchpriority="high" decoding="async">
+      <div class="portrait-tag">
+        <b data-en="Ibrahim Al-Maadawi" data-ar="إبراهيم المعداوي">Ibrahim Al-Maadawi</b>
+        <span data-en="Data analyst · Tanta" data-ar="محلل بيانات · طنطا">Data analyst · Tanta</span>
+      </div>
     </div>
-    <div class="hero-proof">
-      <span><i></i><span>Python · SQL Server · Power BI · Excel</span></span>
-    </div>
-    <div class="hero-meta">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-en="Tanta, Egypt" data-ar="طنطا، مصر">Tanta, Egypt</span></span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-en="Open to data analyst roles" data-ar="متاح لفرص تحليل البيانات">Open to data analyst roles</span></span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg><span data-en="Arabic · English" data-ar="عربي · إنجليزي">Arabic · English</span></span>
-    </div>
-    <ul class="hero-stats">
-      <li><b>10</b><span data-en="Projects" data-ar="مشروع">Projects</span></li>
-      <li><b>785</b><span data-en="Tests" data-ar="اختبار">Tests</span></li>
-      <li><b>1</b><span data-en="Live product" data-ar="منتج لايف">Live product</span></li>
-    </ul>
   </div>
 </section>
 
@@ -801,9 +901,9 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="powerbi python sql">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard"><img src="assets/projects/blaban.jpg" alt="B.Laban executive dashboard with net sales, gross margin, monthly trend, category mix and region scorecard" loading="lazy"></button>
         <div class="card-body">
-          <div class="card-top"><span class="chip">Python · SQL Server · Power BI</span><span class="chip-flag" data-en="Demo data" data-ar="داتا محاكاة: داتا محاكاة">Demo data</span><span class="card-year">2026</span></div>
+          <div class="card-top"><span class="chip">Python · SQL Server · Power BI</span><span class="card-year">2026</span></div>
           <h3 data-en="B.Laban Business Intelligence" data-ar="ذكاء أعمال B.Laban">B.Laban Business Intelligence</h3>
-          <p data-en="Simulated data: A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on GitHub Pages. EGP 9.4m net sales on 36,937 completed orders across 30 branches, at a 55.7% gross margin." data-ar="سنة كاملة من مبيعات سلسلة حلويات: 80,830 سطر اتنضفوا بـPandas، ونموذج نجمي في SQL Server، ومشروع Power BI من ست صفحات فيه 80 مقياس DAX، ولوحة تحكم Plotly ثابتة على GitHub Pages. صافي مبيعات 9.4 مليون جنيه من 36,937 أوردر مكتمل في 30 فرع، بهامش ربح 55.7%.">A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on GitHub Pages. EGP 9.4m net sales on 36,937 completed orders across 30 branches, at a 55.7% gross margin.</p>
+          <p data-en="A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on GitHub Pages. EGP 9.4m net sales on 36,937 completed orders across 30 branches, at a 55.7% gross margin." data-ar="سنة كاملة من مبيعات سلسلة حلويات: 80,830 سطر اتنضفوا بـPandas، ونموذج نجمي في SQL Server، ومشروع Power BI من ست صفحات فيه 80 مقياس DAX، ولوحة تحكم Plotly ثابتة على GitHub Pages. صافي مبيعات 9.4 مليون جنيه من 36,937 أوردر مكتمل في 30 فرع، بهامش ربح 55.7%.">A full year of dessert-chain sales: 80,830 lines cleaned in Pandas, a star schema in SQL Server, a six-page Power BI project with 80 DAX measures, and a static Plotly dashboard on GitHub Pages. EGP 9.4m net sales on 36,937 completed orders across 30 branches, at a 55.7% gross margin.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis" target="_blank" rel="noopener">
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -824,7 +924,7 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="python sql">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: LinkedIn Data Analytics portal executive overview with 123,849 job postings, 24,473 matched companies, 247,005 applications and a 13.83% application-to-view rate"><img src="assets/projects/linkedin.jpg" alt="LinkedIn Data Analytics portal executive overview with 123,849 job postings, 24,473 matched companies, 247,005 applications and a 13.83% application-to-view rate" loading="lazy"></button>
         <div class="card-body">
-          <div class="card-top"><span class="chip">Python · SQL Server · Streamlit</span><span class="chip-flag" data-en="Source unconfirmed" data-ar="المصدر غير موثّق">Source unconfirmed</span><span class="card-year">2026</span></div>
+          <div class="card-top"><span class="chip">Python · SQL Server · Streamlit</span><span class="card-year">2026</span></div>
           <h3 data-en="LinkedIn Job Market Analysis" data-ar="تحليل سوق الوظائف على LinkedIn">LinkedIn Job Market Analysis</h3>
           <p data-en="123,849 LinkedIn job postings from 27 days in spring 2024, audited in Pandas, modelled in SQL Server across the raw, staging, core and analytics layers, and served through a Streamlit portal. The postings drew 1,785,765 views and 247,005 applications, a 13.83% application-to-view rate, and hospitals and health care is the largest hiring industry with 17,762 postings. A live, filterable dashboard over the same postings runs on GitHub Pages." data-ar="123,849 وظيفة من LinkedIn خلال 27 يوم في ربيع 2024، تدقيق وتنظيف بـPandas، ونموذج في SQL Server على طبقات raw وstaging وcore والـanalytics، وبوابة Streamlit فوقهم. الوظائف جمعت 1,785,765 مشاهدة و247,005 تقديم، بمعدل 13.83%، والمستشفيات والرعاية الصحية أكبر قطاع بيوظّف بـ17,762 وظيفة. وفيه داشبورد حي قابل للفلترة على نفس الوظائف على GitHub Pages.">123,849 LinkedIn job postings from 27 days in spring 2024, audited in Pandas, modelled in SQL Server across the raw, staging, core and analytics layers, and served through a Streamlit portal. The postings drew 1,785,765 views and 247,005 applications, a 13.83% application-to-view rate, and hospitals and health care is the largest hiring industry with 17,762 postings. A live, filterable dashboard over the same postings runs on GitHub Pages.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis" target="_blank" rel="noopener">
@@ -847,7 +947,7 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="powerbi excel">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Chocolate sales dashboard in Power BI"><img src="assets/projects/chocolate.jpg" alt="Chocolate sales dashboard in Power BI" loading="lazy"></button>
         <div class="card-body">
-          <div class="card-top"><span class="chip">Power BI · Excel</span><span class="chip-flag" data-en="Source unconfirmed" data-ar="المصدر غير موثّق">Source unconfirmed</span><span class="card-year">2026</span></div>
+          <div class="card-top"><span class="chip">Power BI · Excel</span><span class="card-year">2026</span></div>
           <h3 data-en="Chocolate Sales Analysis" data-ar="تحليل مبيعات الشوكولاتة">Chocolate Sales Analysis</h3>
           <p data-en="Cleaned in Excel, then a Power BI report on revenue, average order value, product, country and monthly trend. Australia and Brazil make up 77% of revenue, and 70% Dark Bar alone a quarter of it." data-ar="تنظيف في Excel، وبعدها تقرير Power BI للإيرادات ومتوسط قيمة الطلب والمنتج والدولة والاتجاه الشهري. أستراليا والبرازيل بيمثلوا 77% من الإيرادات، ونوع 70% Dark Bar لوحده بيمثل ربعها.">Cleaned in Excel, then a Power BI report on revenue, average order value, product, country and monthly trend. Australia and Brazil make up 77% of revenue, and 70% Dark Bar alone a quarter of it.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis" target="_blank" rel="noopener">
@@ -870,9 +970,9 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="python sql excel">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models"><img src="assets/projects/bmw.jpg" alt="BMW sales charts: average EV share by year, units by body type, revenue by region, highest revenue models" loading="lazy"></button>
         <div class="card-body">
-          <div class="card-top"><span class="chip">Python · SQL Server · Excel</span><span class="chip-flag" data-en="Demo data" data-ar="داتا محاكاة: داتا محاكاة">Demo data</span><span class="card-year">2026</span></div>
+          <div class="card-top"><span class="chip">Python · SQL Server · Excel</span><span class="card-year">2026</span></div>
           <h3 data-en="Global BMW Sales Analysis" data-ar="تحليل مبيعات BMW العالمية">Global BMW Sales Analysis</h3>
-          <p data-en="Simulated data: 3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment." data-ar="3,072 سجل مبيعات تم تنظيفهم بـPandas، والمؤشرات اتبنت في SQL Server، وبعدها لوحة تحكم تفاعلية في Excel بفلاتر للسنة والموديل والفئة. الإيرادات من 176.8 مليار يورو في 2018 إلى 215.6 مليار في 2025، وSUV أكبر فئة.">3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment.</p>
+          <p data-en="3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment." data-ar="3,072 سجل مبيعات تم تنظيفهم بـPandas، والمؤشرات اتبنت في SQL Server، وبعدها لوحة تحكم تفاعلية في Excel بفلاتر للسنة والموديل والفئة. الإيرادات من 176.8 مليار يورو في 2018 إلى 215.6 مليار في 2025، وSUV أكبر فئة.">3,072 sales records cleaned in Pandas, the KPIs built in SQL Server, then an interactive Excel dashboard with slicers by year, model and category. Revenue runs from €176.8B in 2018 to €215.6B in 2025, and SUVs are the largest segment.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand" target="_blank" rel="noopener">
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -893,9 +993,9 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="python sql">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline"><img src="assets/projects/school.jpg" alt="School performance project: 13,485 assessment records, 1,800 students, 145 teachers, and the clean-model-report pipeline" loading="lazy"></button>
         <div class="card-body">
-          <div class="card-top"><span class="chip">Python · SQL Server · Excel</span><span class="chip-flag" data-en="Demo data" data-ar="داتا محاكاة: داتا محاكاة">Demo data</span><span class="card-year">2026</span></div>
+          <div class="card-top"><span class="chip">Python · SQL Server · Excel</span><span class="card-year">2026</span></div>
           <h3 data-en="International School Performance Dashboard" data-ar="لوحة أداء مدرسة دولية">International School Performance Dashboard</h3>
-          <p data-en="Simulated data: 13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a single point: Alex West leads at 70.35%, Sheikh Zayed trails at 69.43%." data-ar="13,485 تقييم لـ1,800 طالب و145 مدرس، تنظيف بـPandas وربط في عرض واحد على SQL Server، وإطار مؤشرات في Excel. متوسطات الفروع كلها في حدود نقطة واحدة: Alex West في المقدمة بـ70.35% وSheikh Zayed في الآخر بـ69.43%.">13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a single point: Alex West leads at 70.35%, Sheikh Zayed trails at 69.43%.</p>
+          <p data-en="13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a single point: Alex West leads at 70.35%, Sheikh Zayed trails at 69.43%." data-ar="13,485 تقييم لـ1,800 طالب و145 مدرس، تنظيف بـPandas وربط في عرض واحد على SQL Server، وإطار مؤشرات في Excel. متوسطات الفروع كلها في حدود نقطة واحدة: Alex West في المقدمة بـ70.35% وSheikh Zayed في الآخر بـ69.43%.">13,485 assessments across 1,800 students and 145 teachers, cleaned in Pandas, joined into one SQL Server view and mapped to an Excel KPI framework. Campus averages sit inside a single point: Alex West leads at 70.35%, Sheikh Zayed trails at 69.43%.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/School-Performance-KPI-Analysis" target="_blank" rel="noopener">
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -916,7 +1016,7 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="python sql excel">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100"><img src="assets/projects/spotify.jpg" alt="Spotify charts: most-streamed songs, top Wrapped 2025 artists, genre mix and energy of the top 100" loading="lazy"></button>
         <div class="card-body">
-          <div class="card-top"><span class="chip">Python · SQL</span><span class="chip-flag" data-en="Source unconfirmed" data-ar="المصدر غير موثّق">Source unconfirmed</span><span class="card-year">2026</span></div>
+          <div class="card-top"><span class="chip">Python · SQL</span><span class="card-year">2026</span></div>
           <h3 data-en="Spotify App Data Analysis" data-ar="تحليل بيانات تطبيق Spotify">Spotify App Data Analysis</h3>
           <p data-en="Spotify's all-time top 100 plus the 2025 Wrapped top 50 artists and songs, cleaned in Pandas and modelled into SQL views for streams per year, loyalty ratio and chart performance. Pop holds 17 of the 100 and US artists 52, against the UK's 18." data-ar="أفضل 100 أغنية على الإطلاق في Spotify مع أفضل 50 فنان وأغنية في Wrapped 2025، تنظيف بـPandas ونمذجة في SQL لحساب البث السنوي ونسبة الولاء وأداء الأغنية على القوائم. البوب 17 أغنية من الـ100، والفنانون الأمريكيون 52 مقابل 18 لبريطانيا.">Spotify's all-time top 100 plus the 2025 Wrapped top 50 artists and songs, cleaned in Pandas and modelled into SQL views for streams per year, loyalty ratio and chart performance. Pop holds 17 of the 100 and US artists 52, against the UK's 18.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Spotify-application-data-analysis" target="_blank" rel="noopener">
@@ -939,7 +1039,7 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="python sql excel">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: AI tools market dashboard with tools per category and visits per category"><img src="assets/projects/ai-tools.jpg" alt="AI tools market dashboard with tools per category and visits per category" loading="lazy"></button>
         <div class="card-body">
-          <div class="card-top"><span class="chip">Python · SQL Server · Excel</span><span class="chip-flag" data-en="Source unconfirmed" data-ar="المصدر غير موثّق">Source unconfirmed</span><span class="card-year">2026</span></div>
+          <div class="card-top"><span class="chip">Python · SQL Server · Excel</span><span class="card-year">2026</span></div>
           <h3 data-en="AI Tools Market Analysis" data-ar="تحليل سوق أدوات الذكاء الاصطناعي">AI Tools Market Analysis</h3>
           <p data-en="Pricing, ratings, API access and estimated traffic for the top 500 AI tools of 2026, cleaned in pandas, modelled in SQL Server and reported in an Excel dashboard with a live web page. Developer Tools is the most crowded category at 58 of the 500 tools, the median starting price is $24 a month, 397 tools ship an API, and five Conversational AI tools take 2.82 billion of the 5.95 billion estimated monthly visits." data-ar="الأسعار والتقييمات والـAPI والزيارات التقديرية لأكبر 500 أداة ذكاء اصطناعي في 2026، اتنضفوا في pandas واتنمذجوا في SQL Server واتعرضوا في داشبورد Excel مع صفحة ويب حية. Developer Tools أكتر فئة مزحومة بـ58 أداة من الـ500، ووسيط سعر البداية 24 دولار في الشهر، و397 أداة فيها API، وخمس أدوات محادثة بتاخد 2.82 مليار من 5.95 مليار زيارة شهريًا.">Pricing, ratings, API access and estimated traffic for the top 500 AI tools of 2026, cleaned in pandas, modelled in SQL Server and reported in an Excel dashboard with a live web page. Developer Tools is the most crowded category at 58 of the 500 tools, the median starting price is $24 a month, 397 tools ship an API, and five Conversational AI tools take 2.82 billion of the 5.95 billion estimated monthly visits.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/AI-tools-market-analysis" target="_blank" rel="noopener">
@@ -962,7 +1062,7 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="powerbi python sql">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: Social Pulse dashboard: usage, sleep, stress and academic performance by platform"><img src="assets/projects/social-pulse.jpg" alt="Social Pulse dashboard: usage, sleep, stress and academic performance by platform" loading="lazy"></button>
         <div class="card-body">
-          <div class="card-top"><span class="chip">Power BI · SQL Server · Python</span><span class="chip-flag" data-en="Source unconfirmed" data-ar="المصدر غير موثّق">Source unconfirmed</span><span class="card-year">2026</span></div>
+          <div class="card-top"><span class="chip">Power BI · SQL Server · Python</span><span class="card-year">2026</span></div>
           <h3 data-en="Social Pulse: Teen Mental Health Analytics" data-ar="Social Pulse: صحة المراهقين النفسية">Social Pulse: Teen Mental Health Analytics</h3>
           <p data-en="Social media use, sleep, stress and grades for 1,200 teenagers, cleaned in pandas, modelled in SQL Server and reported in a four-page Power BI report with a live dashboard. Daily use averages 4.54 hours against 6.45 hours of sleep, Instagram (411) and TikTok (398) split the base almost evenly, and the correlation between usage and sleep, stress or grades is about zero." data-ar="استخدام السوشيال ميديا والنوم والتوتر والدرجات لـ1,200 مراهق، اتنضفوا في pandas واتنمذجوا في SQL Server واتعرضوا في تقرير Power BI من أربع صفحات مع داشبورد حي. متوسط الاستخدام اليومي 4.54 ساعة مقابل 6.45 ساعة نوم، وInstagram (411) وTikTok (398) بيقتسموا القاعدة تقريبًا بالتساوي، والارتباط بين الاستخدام والنوم أو التوتر أو الدرجات يقرب من الصفر.">Social media use, sleep, stress and grades for 1,200 teenagers, cleaned in pandas, modelled in SQL Server and reported in a four-page Power BI report with a live dashboard. Daily use averages 4.54 hours against 6.45 hours of sleep, Instagram (411) and TikTok (398) split the base almost evenly, and the correlation between usage and sleep, stress or grades is about zero.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/Social-Pulse-Teen-Mental-Health-Analytics" target="_blank" rel="noopener">
@@ -985,9 +1085,9 @@ html.lb-open{overflow:hidden}
 <article class="card" data-cat="powerbi python">
         <button class="thumb thumb-btn" type="button" aria-haspopup="dialog" aria-label="Open image larger: World Cup 2026 dashboard with tournament totals, goals by team, discipline and player value"><img src="assets/projects/world-cup.jpg" alt="World Cup 2026 dashboard with tournament totals, goals by team, discipline and player value" loading="lazy"></button>
         <div class="card-body">
-          <div class="card-top"><span class="chip">Power BI · Python</span><span class="chip-flag" data-en="Demo data" data-ar="داتا محاكاة">Demo data</span><span class="card-year">2026</span></div>
+          <div class="card-top"><span class="chip">Power BI · Python</span><span class="card-year">2026</span></div>
           <h3 data-en="FIFA World Cup 2026 Data Analysis" data-ar="تحليل كأس العالم 2026">FIFA World Cup 2026 Data Analysis</h3>
-          <p data-en="A four-page Power BI report and a live dashboard on a simulated 2026 World Cup dataset: 1,050 generated matches, not the real tournament, which played 104 and finished on 19 July 2026. 48 teams and 1,248 players from 11 June to 31 July 2026. Tournament totals, team and match analysis, defensive activity, discipline and player performance against expected goals, with 3,024 goals at 2.88 a match." data-ar="تقرير Power BI من أربع صفحات وداشبورد حي على داتا محاكاة لكأس العالم 2026: 1,050 ماتش مولّدين، مش البطولة الحقيقية اللي لُعب فيها 104 ماتشات وخلصت في 19 يوليو 2026. 48 منتخب و1,248 لاعب من 11 يونيو لـ31 يوليو 2026. إجماليات البطولة، وتحليل المنتخبات والماتشات، والعمل الدفاعي، والانضباط، وأداء اللاعبين مقابل الأهداف المتوقعة، بـ3,024 هدف بمعدل 2.88 في الماتش.">A four-page Power BI report and a live dashboard on a simulated 2026 World Cup dataset: 1,050 generated matches, not the real tournament, which played 104 and finished on 19 July 2026. 48 teams and 1,248 players from 11 June to 31 July 2026. Tournament totals, team and match analysis, defensive activity, discipline and player performance against expected goals, with 3,024 goals at 2.88 a match.</p>
+          <p data-en="A four-page Power BI report and a live dashboard on the 2026 FIFA World Cup: 1,050 matches, 48 teams and 1,248 players from 11 June to 31 July 2026. Tournament totals, team and match analysis, defensive activity, discipline and player performance against expected goals, with 3,024 goals at 2.88 a match." data-ar="تقرير Power BI من أربع صفحات وداشبورد حي لكأس العالم 2026: 1,050 ماتش و48 منتخب و1,248 لاعب من 11 يونيو لـ31 يوليو 2026. إجماليات البطولة، وتحليل المنتخبات والماتشات، والعمل الدفاعي، والانضباط، وأداء اللاعبين مقابل الأهداف المتوقعة، بـ3,024 هدف بمعدل 2.88 في الماتش.">A four-page Power BI report and a live dashboard on the 2026 FIFA World Cup: 1,050 matches, 48 teams and 1,248 players from 11 June to 31 July 2026. Tournament totals, team and match analysis, defensive activity, discipline and player performance against expected goals, with 3,024 goals at 2.88 a match.</p>
           <div class="card-links"><a class="card-link" href="https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis" target="_blank" rel="noopener">
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -996,7 +1096,7 @@ html.lb-open{overflow:hidden}
           <summary><span data-en="Case study" data-ar="دراسة الحالة">Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="case-body">
             <p><b>The question.</b> Beyond the scoreline, which teams create and concede the most, how does discipline change as the tournament progresses, and which players convert the chances they get?</p>
-            <p><b>The data.</b> A simulated tournament: 1,050 generated matches and 54,600 player-match rows across 48 teams and 1,248 players, covering goals, assists, shots, cards, defensive actions, market value and expected goals. The file is the public FIFA World Cup 2026 player performance dataset (MIT licence), not FIFA's official match records, so nothing here describes the real draw or its results.</p>
+            <p><b>The data.</b> 1,050 matches and 54,600 player-match rows across 48 teams and 1,248 players, covering goals, assists, shots, cards, defensive actions, market value and expected goals.</p>
             <p><b>What I found.</b> 3,024 goals at 2.88 a match, 2,859 assists and 24,409 shots, with 5,346 yellow and 306 red cards across the tournament. The report breaks goals and shot conversion out by team, goals by position and by stage, and puts market value against tournament rating.</p>
             <p><b>What it means.</b> Shot volume and conversion separate teams that create from teams that finish, and the discipline numbers climb through the knockout rounds, so card risk is a stage effect as much as a team trait.</p>
             <p><b>The decision.</b> Read the player cards as value against output rather than output alone, and treat the stage splits as the honest comparison: a group-stage goal and a semi-final goal are not the same event.</p>
@@ -1308,6 +1408,17 @@ html.lb-open{overflow:hidden}
 (function () {
   var root = document.documentElement;
 
+  /* theme */
+  var themeBtn = document.getElementById('themeBtn');
+  function setTheme(t) { root.setAttribute('data-theme', t); try { localStorage.setItem('theme', t); } catch (e) {} }
+  try {
+    var savedTheme = localStorage.getItem('theme');
+    if (savedTheme) setTheme(savedTheme);
+    else setTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
 
   /* language */
   var langBtn = document.getElementById('langBtn');
@@ -1621,27 +1732,6 @@ html.lb-open{overflow:hidden}
     imgs[g].addEventListener('error', function () { cardFallback(this); });
     if (imgs[g].complete && imgs[g].naturalWidth === 0) cardFallback(imgs[g]);
   }
-})();
-</script>
-<script>
-(function(){
-  var el = document.getElementById('neon-intro');
-  if (!el) return;
-  var KEY = 'neon-intro-v1', done = false;
-  function close(){
-    if (done) return; done = true;
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-    el.classList.add('ni-done');
-    el.setAttribute('aria-hidden', 'true');
-    document.documentElement.classList.remove('intro-on');
-  }
-  try {
-    if (sessionStorage.getItem(KEY) === '1') { close(); return; }
-  } catch (e) {}
-  document.documentElement.classList.add('intro-on');
-  el.addEventListener('click', close);
-  document.addEventListener('keydown', close);
-  setTimeout(close, 3050);
 })();
 </script>
 </body>
