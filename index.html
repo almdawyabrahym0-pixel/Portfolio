@@ -894,16 +894,6 @@ html[data-intro2]{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/olist-advanced-analytics/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span data-en="Case study" data-ar="دراسة الحالة">Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> How big is a marketplace that grew from 324 orders a month to 7,544, what sells, which customers are worth keeping, and where does the operation actually fail: in the parcel, the seller or the promise made at checkout?</p>
-            <p><b>The data.</b> Nine CSVs from the public Olist dataset: 99,441 orders, 112,650 items, 99,224 reviews, 3,095 sellers and 96,096 customers, from September 2016 to October 2018. The CSVs and the built warehouse stay out of the repository; everything needed to rebuild them is in it.</p>
-            <p><b>What I found.</b> R$13,591,643.70 of item value across all orders, of which R$13,221,498.11 sits on delivered orders and R$15,422,461.77 was actually paid once freight is counted. Health and beauty leads with R$1.26m, São Paulo state places 42.0% of the orders, and 292 sellers of 3,095 hold 66.27% of seller sales. 96.9% of customers bought once and never returned. 8.11% of delivered orders arrived late, but the rate swings from 1.36% in June 2018 to 21.36% in March 2018, and the late-delivery model built to predict it scores a ROC-AUC of 0.4193, worse than random.</p>
-            <p><b>What it means.</b> The business is a one-purchase marketplace with a concentrated seller base, and its service failure is episodic rather than spread across orders: the bad months cluster, which points at capacity and carrier operations, not at order-level features. A model trained on checkout attributes cannot see that, and saying so is more useful than shipping it.</p>
-            <p><b>The decision.</b> Keep the three money measures apart everywhere: item value, delivered product revenue, and customer payments. Report the failed classifier as a negative result with its numbers instead of tuning it quietly. Put retention effort on the 11,198 At Risk customers who have already spent R$1.86m, and treat the late months as an operations review, not a scoring problem.</p>
-          </div>
-        </details>
         </div>
       </article>
 
@@ -917,16 +907,6 @@ html[data-intro2]{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span data-en="Case study" data-ar="دراسة الحالة">Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Which product and which branch actually earn the margin, and how much of the year's sales never became revenue?</p>
-            <p><b>The data.</b> 131,742 rows in a 15-sheet workbook, exported to 14 model-ready tables: 80,830 sales lines on 40,000 orders across 30 branches, 7 regions and 5 channels. The dataset is synthetic; the product names and categories follow B.Laban's public menu.</p>
-            <p><b>What I found.</b> Net sales EGP 9,395,719 on 36,937 completed orders, gross profit EGP 5,231,685 at 55.68%, average order value EGP 254.37. A further EGP 992,428 (9.6%) of line value sits on cancelled and refunded orders and is held out of revenue by rule. Qashtota is 36.5% of net sales, and Rice Pudding earns the highest margin at 61.71% on 8.26% of revenue.</p>
-            <p><b>What it means.</b> Margin barely moves: 55.64% to 55.72% across the seven regions and 0.3 points across the branches, so location is not the lever, product mix is. Delivery is the weak link: 91.4% on time by status but only 39.2% inside a 45-minute target, with transit at 72% of the elapsed time.</p>
-            <p><b>The decision.</b> Report the 9.6% cancelled and refunded value separately instead of letting it flatter the sales line, and put the margin work behind Rice Pudding and Qashtota in the channels where the on-time rate costs repeat orders, not behind a branch plan that would move margin by three tenths of a point.</p>
-          </div>
-        </details>
         </div>
       </article>
 
@@ -940,16 +920,6 @@ html[data-intro2]{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span data-en="Case study" data-ar="دراسة الحالة">Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Which industries and employers are hiring, which skills keep coming up, what the pay looks like, and how many views a posting takes to turn into an application, across eleven tables with no enforced relationships and salaries recorded in mixed currencies and pay periods.</p>
-            <p><b>The data.</b> 123,849 postings, 24,473 companies, 40,785 salary rows, 213,768 job-skill rows, 164,808 job-industry rows and 67,943 benefit rows, covering 24 March to 20 April 2024.</p>
-            <p><b>What I found.</b> Hospitals and Health Care leads with 17,762 postings, then Retail (10,731), IT Services and IT Consulting (10,039) and Staffing and Recruiting (8,261). Information Technology is the most requested skill, on 25,256 postings, ahead of Sales (21,193) and Management (20,385). 98,814 postings are full time and 15,246 allow remote work, 12.3%. Only 36,073 postings state pay, 20,628 of them yearly and 14,741 hourly, so the raw amounts are not comparable.</p>
-            <p><b>What it means.</b> In this window the hiring is concentrated in health care and retail, with IT as the common skill demand, and the 13.83% conversion is a ratio of totals rather than an average of per-posting rates. 1,717 postings carry no company ID and 21,097 bridge rows are orphans, so a company or skill number only means something once it says which join it used.</p>
-            <p><b>The decision.</b> Keep the orphan rows in an exceptions layer and audit them instead of deleting them, publish the pay mix rather than a single average until currencies and periods are normalised, and present the 27 days as a snapshot with no seasonal claim.</p>
-          </div>
-        </details>
         </div>
       </article>
 
@@ -963,16 +933,6 @@ html[data-intro2]{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span data-en="Case study" data-ar="دراسة الحالة">Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Which markets, products and channels carry the revenue, and what had to be fixed before any total could be trusted?</p>
-            <p><b>The data.</b> 200,000 orders from January 2022 to December 2023 across five countries, three channels, twelve products and 25 salespeople. Missing money fields were filled with medians and 437 unreadable dates dropped, leaving 199,563 orders.</p>
-            <p><b>What I found.</b> Australia (41.4%) and Brazil (35.7%) together make 77% of the $102.3M revenue, and 70% Dark Bar alone is 25.7% of it. Retail is the largest channel at 116,241 of those orders.</p>
-            <p><b>What it means.</b> Two markets and one product carry most of the money, and the figures are the recorded Amount, not net of discount or marketing spend.</p>
-            <p><b>The decision.</b> Move the India budget behind Brazil: India holds $1.67M of the $19.0M marketing spend, 8.8% of it, and returns $3.9 of revenue per dollar against Brazil's $7.2 on $5.05M. On the same spend at Brazil's return, India would be $12.0M of revenue instead of $6.5M.</p>
-          </div>
-        </details>
         </div>
       </article>
 
@@ -986,16 +946,6 @@ html[data-intro2]{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span data-en="Case study" data-ar="دراسة الحالة">Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Did BMW's revenue growth since 2018 come from selling more cars, or from charging more for each one?</p>
-            <p><b>The data.</b> 3,072 monthly rows: 8 years by 12 months by 4 regions by 8 models. Revenue is exactly units times price in every row, so this is a modelled dataset, not BMW's reported financials.</p>
-            <p><b>What I found.</b> Revenue runs from EUR 176.8bn in 2018 to EUR 215.6bn in 2025, with 2019 the only down year at EUR 176.6bn. SUVs are 57.9% of revenue, the X7 earns most of any model at EUR 286.4bn, and the iX sells most units at 3,136,912.</p>
-            <p><b>What it means.</b> Average selling price stays inside 1% of about EUR 64,000 every year, so the growth is volume, not price.</p>
-            <p><b>The decision.</b> Hold the price line and put the next unit of volume behind the X7 rather than the MINI: the estimated margin is 15.0% on every model, so only the price per car moves profit. On 2025's 3,362,777 units, EUR 1,000 on the average selling price is EUR 3.36bn of revenue and about EUR 504m of estimated profit, and one unit moved from the MINI (EUR 6,307 estimated profit) to the X7 (EUR 13,806) is worth EUR 7,499.</p>
-          </div>
-        </details>
         </div>
       </article>
 
@@ -1009,16 +959,6 @@ html[data-intro2]{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/School-Performance-KPI-Analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span data-en="Case study" data-ar="دراسة الحالة">Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Which campus, department and assessment type scores highest, and is the gap big enough to act on?</p>
-            <p><b>The data.</b> 13,485 assessments from a nine-table workbook: 1,800 students, 145 teachers, five campuses, twelve departments, exams sat in 2024 and 2025. The workbook's own README calls it a practice dataset, so these are the file's numbers.</p>
-            <p><b>What I found.</b> The overall average is 69.83%. Alex West leads the campuses at 70.35% and Sheikh Zayed trails at 69.43%; Arts leads departments at 70.86% against Social Studies at 69.00%, and midterms are the lowest assessment type at 69.15%.</p>
-            <p><b>What it means.</b> All five campuses sit within one point of each other, so the dashboard catches a department slipping rather than ranking schools.</p>
-            <p><b>The decision.</b> Set the target per department and stop using the school-wide average as the KPI: Social Studies is 1.86 points under Arts on 635 scored records, 4.7% of the 13,485, so a full catch-up lifts the school average from 69.83% to 69.92%. Do not fund an attendance drive on this file either: the 1,064 absent records average 70.32, above the 69.89 of the records marked present.</p>
-          </div>
-        </details>
         </div>
       </article>
 
@@ -1032,16 +972,6 @@ html[data-intro2]{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Spotify-application-data-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span data-en="Case study" data-ar="دراسة الحالة">Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> What does the all-time top 100 say about the chart, and does the 2025 Wrapped top 50 look the same?</p>
-            <p><b>The data.</b> Three files: the all-time top 100, the Wrapped top 50 songs and the top 50 artists, cleaned in Pandas into three SQL views with streams per year and a loyalty ratio.</p>
-            <p><b>What I found.</b> Pop holds 17 of the 100 and Indie Pop 12, and US artists hold 52 tracks against the UK's 18. Ed Sheeran's five entries total 15.62bn of the 252.46bn streams, and The Weeknd leads the 2025 artists at 110.4m monthly listeners.</p>
-            <p><b>What it means.</b> Chart presence concentrates by genre and country, and since the all-time list counts career streams while Wrapped counts 2025 only, I compare them side by side instead of adding them.</p>
-            <p><b>The decision.</b> Build the playlists on the eight genre labels that hold three or more tracks and fold the rest into them: those eight carry 61.0% of the 252.46bn streams, while the 24 labels with a single track carry 25.3% between them. The number that moves is pages per genre, from 39 down to 8.</p>
-          </div>
-        </details>
         </div>
       </article>
 
@@ -1055,16 +985,6 @@ html[data-intro2]{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/AI-tools-market-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span data-en="Case study" data-ar="دراسة الحالة">Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Where is the AI tool market actually crowded, what does it charge, and does shipping an API show up in the price a buyer pays?</p>
-            <p><b>The data.</b> A 500-tool dataset of the top AI tools of 2026: category, pricing model, starting price, rating, API availability and estimated monthly traffic.</p>
-            <p><b>What I found.</b> Developer Tools leads with 58 of the 500 tools, ahead of Marketing (35) and Image Generation (33). The median starting price is $24 a month, and the market splits into 252 paid plans, 207 freemium and the rest free or pay-per-use. 397 of the 500 ship an API. Estimated traffic totals 5.95 billion visits a month, and five Conversational AI tools hold 2.82 billion of it, so attention is more concentrated than the product list suggests.</p>
-            <p><b>What it means.</b> The category a tool sits in predicts its price better than its feature list, and API access is close to table stakes rather than a premium: four tools in five have one. Traffic is a winner-takes-most measure, which is why the top five matter more than the next hundred.</p>
-            <p><b>The decision.</b> Benchmark a new tool against its own category median, not the market average, and treat API access as a requirement rather than an upsell. The traffic numbers are estimates, so they rank attention, not revenue.</p>
-          </div>
-        </details>
         </div>
       </article>
 
@@ -1078,16 +998,6 @@ html[data-intro2]{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span data-en="Case study" data-ar="دراسة الحالة">Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Does the amount of time teenagers spend on social media show up in their sleep, their stress and their grades, and does the platform matter?</p>
-            <p><b>The data.</b> 1,200 records covering daily social media hours, sleep hours, stress and anxiety levels, platform and academic performance, cleaned in Python and loaded into SQL Server through a per-platform view.</p>
-            <p><b>What I found.</b> Daily use averages 4.54 hours and sleep 6.45 hours. Instagram is the most common single platform (411 teens), TikTok close behind (398), and 391 use both. The correlations are effectively zero: -0.01 with sleep, 0.03 with stress, 0.01 with academic performance.</p>
-            <p><b>What it means.</b> In this dataset the amount of time does not explain the outcomes, so the honest deliverable is the comparison, not a causal claim. Reporting a near-zero correlation as a finding is more useful than dressing it up as a relationship.</p>
-            <p><b>The decision.</b> Show sleep, stress and anxiety broken out by platform and by social interaction level, and label the report as correlational. Anyone reading it can see the differences that do exist without being told a story the data cannot support.</p>
-          </div>
-        </details>
         </div>
       </article>
 
@@ -1101,16 +1011,6 @@ html[data-intro2]{overflow:hidden}
             <span data-en="Repository" data-ar="المستودع">Repository</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a><a class="card-link" href="https://almdawyabrahym0-pixel.github.io/world-cup-2026-data-analysis/" target="_blank" rel="noopener"><span data-en="Live dashboard" data-ar="داشبورد حي">Live dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <details class="case" dir="ltr">
-          <summary><span data-en="Case study" data-ar="دراسة الحالة">Case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="case-body">
-            <p><b>The question.</b> Beyond the scoreline, which teams create and concede the most, how does discipline change as the tournament progresses, and which players convert the chances they get?</p>
-            <p><b>The data.</b> 1,050 matches and 54,600 player-match rows across 48 teams and 1,248 players, covering goals, assists, shots, cards, defensive actions, market value and expected goals.</p>
-            <p><b>What I found.</b> 3,024 goals at 2.88 a match, 2,859 assists and 24,409 shots, with 5,346 yellow and 306 red cards across the tournament. The report breaks goals and shot conversion out by team, goals by position and by stage, and puts market value against tournament rating.</p>
-            <p><b>What it means.</b> Shot volume and conversion separate teams that create from teams that finish, and the discipline numbers climb through the knockout rounds, so card risk is a stage effect as much as a team trait.</p>
-            <p><b>The decision.</b> Read the player cards as value against output rather than output alone, and treat the stage splits as the honest comparison: a group-stage goal and a semi-final goal are not the same event.</p>
-          </div>
-        </details>
         </div>
       </article>
 
