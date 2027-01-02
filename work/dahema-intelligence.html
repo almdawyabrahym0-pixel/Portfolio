@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DA.HEMA Intelligence — Ibrahim Al-Maadawi</title>
-<meta name="description" content="A self-hosted AI decision platform, built end to end. It reads a business&#x27;s own operations files, forecasts with the error the model was scored on, plans purchases inside a real bu">
+<title>DA.HEMA Intelligence — flagship product · Ibrahim Al-Maadawi</title>
+<meta name="description" content="DA.HEMA Intelligence: a self-hosted AI decision platform. Operations files in, a quality report, five forecast models scored on months they never saw, a purchase plan inside a real budget and storage limit, and an approval from a named role before anything is ordered.">
 <meta name="author" content="Ibrahim Al-Maadawi">
 <meta property="og:type" content="article">
-<meta property="og:title" content="DA.HEMA Intelligence — Ibrahim Al-Maadawi">
-<meta property="og:description" content="A self-hosted AI decision platform, built end to end. It reads a business&#x27;s own operations files, forecasts with the error the model was scored on, plans purchases inside a real bu">
+<meta property="og:title" content="DA.HEMA Intelligence — flagship product">
+<meta property="og:description" content="A self-hosted AI decision platform: forecasting scored on holdout months, inventory planning inside real constraints, seven server-enforced roles and 785 test functions in CI.">
 <meta property="og:image" content="https://almdawyabrahym0-pixel.github.io/Portfolio/assets/featured/hero.jpg">
 <link rel="canonical" href="https://almdawyabrahym0-pixel.github.io/Portfolio/work/dahema-intelligence.html">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
@@ -16,13 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/premium.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DA.HEMA Intelligence","applicationCategory":"BusinessApplication","operatingSystem":"Web","author":{"@type":"Person","name":"Ibrahim Al-Maadawi"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
 <style>
 :root{--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--font-display:'Outfit',system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;
   background-image:radial-gradient(120% 70% at 50% -10%,rgba(34,211,238,.10),transparent 60%)}
 a{color:var(--accent-ink)}
-.wrap{width:min(980px,calc(100% - 40px));margin-inline:auto}
+.wrap{width:min(1020px,calc(100% - 40px));margin-inline:auto}
 .site-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
@@ -30,76 +33,148 @@ a{color:var(--accent-ink)}
 .back{font-size:.86rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .back:hover{color:var(--accent-ink)}
 main{padding:56px 0 80px}
-.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);box-shadow:0 0 12px rgba(34,211,238,.7)}
 h1{font-family:var(--font-display);font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;letter-spacing:-.035em;margin:16px 0 10px;
   background:linear-gradient(180deg,#fff,#9FB2CC);-webkit-background-clip:text;background-clip:text;color:transparent}
 .meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:var(--titanium-2);font-size:.84rem;margin:0 0 26px}
-.meta .pill{border:1px solid var(--border-strong);border-radius:999px;padding:4px 12px;color:var(--muted)}
-.shot{width:100%;border-radius:16px;border:1px solid var(--border-strong);display:block;margin:0 0 30px;
+.meta .pill{border:1px solid var(--border-strong);border-radius:999px;padding:4px 12px;color:var(--muted);text-decoration:none}
+.meta .pill:hover{border-color:var(--accent);color:var(--accent-ink)}
+.shot{width:100%;height:auto;border-radius:16px;border:1px solid var(--border-strong);display:block;margin:0 0 26px;
   box-shadow:0 30px 80px -60px rgba(0,0,0,.95)}
 .summary{font-size:1.06rem;color:#C7D3E3;max-width:70ch}
-article h2{font-family:var(--font-display);font-size:1.06rem;letter-spacing:.02em;text-transform:uppercase;
-  color:var(--accent-ink);margin:34px 0 6px;font-weight:700}
-article p{margin:0;color:#B9C6D8;max-width:74ch}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:26px;border-top:1px solid var(--border)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 10px;padding:0;list-style:none}
+.kpi-row li{border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,rgba(34,211,238,.06),transparent 70%)}
+.kpi-row b{display:block;font-family:var(--font-display);font-size:1.5rem;letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums}
+.kpi-row span{display:block;margin-top:4px;font-size:.8rem;color:var(--titanium-2);line-height:1.45}
+.toc{margin:34px 0 8px;padding:18px 20px;border:1px solid var(--border);border-radius:14px;background:rgba(201,212,226,.03)}
+.toc b{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px}
+.toc ol{margin:0;padding-inline-start:18px;columns:2;column-gap:28px;font-size:.86rem;color:var(--muted)}
+.toc li{margin:3px 0;break-inside:avoid}
+.toc a{color:var(--titanium);text-decoration:none}
+.toc a:hover{color:var(--accent-ink)}
+article{counter-reset:cs;margin-top:34px}
+article section{padding:26px 0;border-top:1px solid var(--border)}
+article section:first-child{border-top:0}
+article h2{font-family:var(--font-display);font-size:1.02rem;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--accent-ink);margin:0 0 10px;font-weight:700;display:flex;align-items:baseline;gap:12px}
+article h2::before{counter-increment:cs;content:counter(cs,decimal-leading-zero);font-size:.72rem;letter-spacing:.12em;color:var(--titanium-2);font-variant-numeric:tabular-nums}
+article p{margin:0 0 12px;color:#B9C6D8;max-width:74ch}
+article p:last-child{margin-bottom:0}
+article ul.plain{margin:0;padding-inline-start:20px;color:#B9C6D8;max-width:74ch}
+article ul.plain li{margin:6px 0}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stack span{border:1px solid rgba(34,211,238,.22);background:rgba(34,211,238,.07);color:var(--accent-ink);border-radius:8px;padding:6px 11px;font-size:.76rem;font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px;padding:0;list-style:none;counter-reset:f}
+.flow li{position:relative;padding:13px 14px 13px 16px;border-radius:12px;border:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(201,212,226,.05),rgba(201,212,226,.01));font-size:.72rem;color:var(--titanium-2)}
+.flow li::before{counter-increment:f;content:counter(f,decimal-leading-zero);display:block;font:700 .62rem/1 ui-monospace,monospace;letter-spacing:.14em;color:var(--accent);margin-bottom:6px}
+.flow b{display:block;font-size:.86rem;color:var(--text);font-weight:600;margin-bottom:3px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:16px 0 4px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;border-radius:12px;border:1px solid var(--border-strong);display:block}
+.gallery figcaption{margin-top:9px;font-size:.8rem;color:var(--titanium-2)}
+.gallery figcaption b{display:block;color:var(--text);font-size:.86rem;font-weight:600;margin-bottom:2px}
+.case-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;text-decoration:none;
   font-size:.9rem;font-weight:600;border:1px solid var(--border-strong);color:var(--text)}
 .btn-primary{background:linear-gradient(180deg,#3EE0F4,#12B6D0);color:#04121A;border-color:rgba(125,233,251,.55)}
 .btn:hover{transform:translateY(-1px)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px;padding-top:26px;border-top:1px solid var(--border)}
+.pager a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text);
+  background:linear-gradient(180deg,rgba(201,212,226,.045),transparent 70%);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:rgba(34,211,238,.45);transform:translateY(-2px)}
+.pager span{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--titanium-2);margin-bottom:4px}
+.pager .next{text-align:end}
 footer{border-top:1px solid var(--border);padding:26px 0;color:var(--titanium-2);font-size:.82rem}
 footer a{color:var(--muted);text-decoration:none}
-.dh-stats{list-style:none;padding:0;margin:18px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.dh-stats li{border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,rgba(34,211,238,.05),transparent)}
-.dh-stats b{display:block;font-family:var(--font-display);font-size:1.9rem;line-height:1;color:var(--accent-ink);margin-bottom:8px}
-.dh-stats span{font-size:.82rem;color:var(--titanium-2)}
-.dh-stack{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.dh-stack span{border:1px solid rgba(34,211,238,.22);background:rgba(34,211,238,.07);color:var(--accent-ink);border-radius:8px;padding:6px 11px;font-size:.76rem;font-weight:600}
-.dh-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin:18px 0 4px}
-.dh-gallery figure{margin:0}
-.dh-gallery img{width:100%;border-radius:12px;border:1px solid var(--border-strong);display:block}
-.dh-gallery figcaption{margin-top:10px;font-size:.8rem;color:var(--titanium-2)}
-.shot{max-height:560px;object-fit:cover;object-position:top}
+@media (max-width:720px){
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .toc ol{columns:1}
+  .pager{grid-template-columns:1fr}
+  .pager .next{text-align:start}
+  .flow{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="../index.html#top" aria-label="Ibrahim Al-Maadawi, home"><img src="../assets/logo-dahema-white.png" alt="DA.HEMA" width="336" height="84"></a>
-  <a class="back" href="../index.html#work"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All work</a>
+  <a class="back" href="../index.html#featured"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back to the portfolio</a>
 </div></header>
 <main><div class="wrap">
   <span class="eyebrow">Featured product · AI decision platform</span>
   <h1>DA.HEMA Intelligence</h1>
   <div class="meta"><span class="pill">Live product</span><a class="pill" href="https://dahema-intelligence-production.up.railway.app/" target="_blank" rel="noopener">Open the live product</a><a class="pill" href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE" target="_blank" rel="noopener">Repository</a></div>
-  <p class="summary">A self-hosted AI decision platform, built end to end. It reads a business&#x27;s own operations files, forecasts with the error the model was scored on, plans purchases inside a real budget and a storage limit, and carries each decision to a named person who approves it. This one is a product, not an analysis project.</p>
-    <article>
-    <h2>The numbers it prints</h2>
-    <ul class="dh-stats">
-      <li><b>5</b><span>forecast models scored on months they never saw; the lowest error wins</span></li>
-      <li><b>785</b><span>test functions run by CI on Python 3.10, 3.11 and 3.12</span></li>
-      <li><b>7</b><span>roles enforced on the server, with a cross-tenant isolation test suite</span></li>
-      <li><b>0</b><span>paid APIs: every forecast and plan is fitted inside the app</span></li>
-    </ul>
-    <h2>Stack</h2>
-    <div class="dh-stack"><span>Python 3.10+</span> <span>FastAPI</span> <span>Pydantic v2</span> <span>SQLAlchemy 2</span> <span>Alembic</span> <span>SQLite · PostgreSQL</span> <span>Argon2id</span> <span>pytest · GitHub Actions</span></div>
-    <h2>What it does</h2>
-    <p>It imports a business's own operations files (CSV, XLSX, JSON up to 200,000 rows) behind a quality report, forecasts demand with the error the model was scored on, plans purchases inside a budget and a storage limit, and carries each decision to a named person who approves it. Every figure on the dashboard prints the formula and the columns it was counted from.</p>
-    <h2>The screens</h2>
-    <div class="dh-gallery">
-      <figure><img src="../assets/featured/hero.jpg" alt="Executive dashboard Every figure prints its own formula and the columns it was counted fro" loading="lazy"><figcaption>Executive dashboard Every figure prints its own formula and the columns it was counted from.</figcaption></figure>
-      <figure><img src="../assets/featured/arabic.jpg" alt="Arabic interface The same dashboard right-to-left, with the same formulas printed under ev" loading="lazy"><figcaption>Arabic interface The same dashboard right-to-left, with the same formulas printed under every figure.</figcaption></figure>
-      <figure><img src="../assets/featured/import.jpg" alt="Import with a quality report A file is checked before anything is analysed: rows, missing " loading="lazy"><figcaption>Import with a quality report A file is checked before anything is analysed: rows, missing cells, duplicates and the detected type of each column.</figcaption></figure>
-      <figure><img src="../assets/featured/planning.jpg" alt="Forecast, then plan Five models are scored on months they never saw; the winner prints its" loading="lazy"><figcaption>Forecast, then plan Five models are scored on months they never saw; the winner prints its error beside a low and a high value.</figcaption></figure>
-      <figure><img src="../assets/featured/decisions.jpg" alt="Approvals, not opinions The optimiser names the constraint that stopped it, and nothing is" loading="lazy"><figcaption>Approvals, not opinions The optimiser names the constraint that stopped it, and nothing is ordered until a person with approval rights accepts it.</figcaption></figure>
-    </div>
-    <h2>What it does not claim</h2>
-    <p>The screenshots are the running product on a demo dataset, not a client deployment. The forecast models are scored on months they never saw, and the app prints the winner's error beside a low and a high value rather than a single confident number.</p>
+  <img class="shot" src="../assets/featured/hero.jpg" alt="DA.HEMA Intelligence executive dashboard: nine KPI cards, each printing its definition, formula and source columns" width="1400" height="787" loading="eager" decoding="async">
+  <p class="summary">A self-hosted AI decision platform, built end to end. It reads a business's own operations files, forecasts with the error the model was scored on, plans purchases inside a real budget and a storage limit, and carries each decision to a named person who approves it. This one is a product, not an analysis project.</p>
+  <ul class="kpi-row">
+    <li><b>5</b><span>forecast models scored on months they never saw</span></li>
+    <li><b>785</b><span>test functions in CI on Python 3.10, 3.11 and 3.12</span></li>
+    <li><b>7</b><span>roles enforced on the server, with cross-tenant isolation tests</span></li>
+    <li><b>0</b><span>paid APIs: every forecast and plan is fitted inside the app</span></li>
+  </ul>
+  <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#overview">Product overview</a></li><li><a href="#problem">The problem it solves</a></li><li><a href="#architecture">System architecture</a></li><li><a href="#pipeline">Data processing pipeline</a></li><li><a href="#forecasting">AI forecasting</a></li><li><a href="#inventory">Inventory optimisation</a></li><li><a href="#rbac">Role-based access control</a></li><li><a href="#testing">Testing and validation</a></li><li><a href="#screens">The product screens</a></li><li><a href="#links">Live application and repository</a></li></ol></nav>
+  <article>
+    <section id="overview"><h2>Product overview</h2>
+      <p>DA.HEMA Intelligence turns a business's own operations file into a decision someone can sign. A file is imported and checked, demand is forecast with the error the winning model was scored on, a purchase plan is built inside a spend budget and a storage limit, and the decision waits for a named person with the right role before anything is ordered.</p>
+      <p>Every figure on the dashboard prints its own formula and the columns it was counted from, so a number can be traced back to the file rather than trusted. The interface runs in Arabic and English with a real right-to-left layout.</p>
+      <div class="stack"><span>Python 3.10+</span><span>FastAPI</span><span>Pydantic v2</span><span>SQLAlchemy 2</span><span>Alembic</span><span>SQLite · PostgreSQL</span><span>Argon2id</span><span>pytest · GitHub Actions</span></div>
+    </section>
+    <section id="problem"><h2>The problem it solves</h2>
+      <p>Most small operations run on a spreadsheet and a feeling. The spreadsheet holds the history, but it does not say what to order next month, how much of it, or who decided. A dashboard that only reports the past leaves the actual decision where it was: in a meeting, or in one person's head.</p>
+      <p>The product is built around the decision instead of the chart: forecast, plan inside the real constraints, then record who approved it. That is why the plan names the constraint that stopped it, and why nothing is ordered until an approver accepts it.</p>
+    </section>
+    <section id="architecture"><h2>System architecture</h2>
+      <p>A single FastAPI application serves the pages and the API. Requests are validated with Pydantic v2 before they reach a service layer, which talks to the database through SQLAlchemy 2 sessions. Alembic carries the schema migrations, passwords are hashed with Argon2id, and the same code runs on SQLite for a local install and PostgreSQL in deployment.</p>
+      <ol class="flow">
+        <li><b>Browser</b>Server-rendered pages, Arabic and English, real RTL</li>
+        <li><b>FastAPI app</b>Routes and request validation with Pydantic v2</li>
+        <li><b>Service layer</b>Forecasting, planning and approval rules in Python</li>
+        <li><b>Database</b>SQLAlchemy 2 sessions, Alembic migrations, SQLite or PostgreSQL</li>
+      </ol>
+    </section>
+    <section id="pipeline"><h2>Data processing pipeline</h2>
+      <p>An operations file arrives as CSV, XLSX or JSON, up to 200,000 rows. Before anything is analysed the import runs a quality report: row and column counts, missing cells, duplicates, and the detected type of every column. The report is shown to the user, and a file that fails it is not carried into the forecast.</p>
+      <p>That ordering matters. A forecast built on a file with a broken date column is a confident answer to the wrong question, and the report is what makes the difference visible before the numbers are trusted.</p>
+    </section>
+    <section id="forecasting"><h2>AI forecasting</h2>
+      <p>Five forecasting models are fitted on the history and scored on months they never saw. The model with the lowest error wins, and the application prints that error beside the forecast, with a low and a high value rather than one confident number.</p>
+      <p>No external model or paid API is involved: every forecast is fitted inside the application, which is why the product runs without a per-request cost and why the same numbers can be reproduced offline.</p>
+    </section>
+    <section id="inventory"><h2>Inventory optimisation</h2>
+      <p>The purchase plan maximises planned margin inside a real spend budget and a storage limit. When the optimiser stops short, it names the binding constraint: the budget, the storage, or a product's own shelf life.</p>
+      <p>Each line carries its planned spend, its planned margin and the arithmetic behind the reorder point, so a planner can disagree with the plan on its own terms instead of overriding a black box.</p>
+    </section>
+    <section id="rbac"><h2>Role-based access control</h2>
+      <p>Seven roles are enforced on the server, not hidden in the interface. A role decides which pages open, which decisions a person can approve, and which rows they can read at all, and a cross-tenant isolation test suite proves that one organisation cannot read another's records.</p>
+      <p>The approval record is part of the same model: a decision shows who accepted it, when, and under which role, which is what makes the trail worth keeping.</p>
+    </section>
+    <section id="testing"><h2>Testing and validation</h2>
+      <p>785 test functions run in CI on every push and pull request across Python 3.10, 3.11 and 3.12, with coverage measured on the same run. The suite covers the calculations behind the forecast and the plan, the permission matrix, the cross-tenant isolation rules and the API contract.</p>
+      <p>A change that breaks a calculation fails before it ships, which is the only reason a number printed by this product can be treated as a number.</p>
+    </section>
+    <section id="screens"><h2>The product screens</h2>
+      <p>Every screenshot below is the running product on a demo dataset, not a mockup.</p>
+      <div class="gallery">
+        <figure><img src="../assets/featured/hero.jpg" alt="Executive dashboard: nine KPI cards, each printing its definition, formula and source columns" width="1400" height="787" loading="lazy" decoding="async"><figcaption><b>Executive dashboard</b>Every figure prints its own formula and the columns it was counted from.</figcaption></figure>
+        <figure><img src="../assets/featured/arabic.jpg" alt="The same executive dashboard in Arabic with a right-to-left layout" width="1280" height="664" loading="lazy" decoding="async"><figcaption><b>Arabic interface</b>The same dashboard right-to-left, with the same formulas under every figure.</figcaption></figure>
+        <figure><img src="../assets/featured/import.jpg" alt="Import screen with a quality report: rows, columns, missing cells, duplicates and detected types" width="1400" height="875" loading="lazy" decoding="async"><figcaption><b>Import with a quality report</b>A file is checked before anything is analysed.</figcaption></figure>
+        <figure><img src="../assets/featured/planning.jpg" alt="Planning screen: five models scored on holdout months, the winning model, forecast ranges and reorder points" width="1400" height="875" loading="lazy" decoding="async"><figcaption><b>Forecast, then plan</b>Five models scored on months they never saw; the winner prints its error.</figcaption></figure>
+        <figure><img src="../assets/featured/decisions.jpg" alt="Decision screen: a purchase plan with planned margin, planned spend and the binding constraint, waiting for approval" width="1400" height="875" loading="lazy" decoding="async"><figcaption><b>Approvals, not opinions</b>The optimiser names the constraint, and nothing is ordered until a person accepts it.</figcaption></figure>
+      </div>
+    </section>
+    <section id="links"><h2>Live application and repository</h2>
+      <p>The application runs on Railway. The repository holds the code, the migrations and the test suite; it is the same code that serves the screenshots above.</p>
+      <div class="case-links">
+        <a class="btn btn-primary" href="https://dahema-intelligence-production.up.railway.app/" target="_blank" rel="noopener">Open the live product</a>
+        <a class="btn" href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE" target="_blank" rel="noopener">Repository</a>
+        <a class="btn" href="../index.html#contact">Get in touch</a>
+      </div>
+    </section>
   </article>
-  <div class="links">
-    <a class="btn btn-primary" href="https://dahema-intelligence-production.up.railway.app/" target="_blank" rel="noopener">Open the live product</a>
-    <a class="btn" href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE" target="_blank" rel="noopener">Repository</a>
-    <a class="btn" href="../index.html#contact">Get in touch</a>
-  </div>
+  <nav class="pager" aria-label="More work">
+    <a class="prev" href="../index.html#work"><span>All work</span>Ten analytical projects</a>
+    <a class="next" href="olist-advanced-analytics.html"><span>Next case study</span>Olist Marketplace Analytics</a>
+  </nav>
 </div></main>
 <footer><div class="wrap">Ibrahim Al-Maadawi · DA.HEMA — <a href="../index.html#contact">get in touch</a></div></footer>
 </body>

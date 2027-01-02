@@ -264,7 +264,8 @@ section.hero > .flow{
 .card-link-strong{color:var(--accent-ink); font-weight:600}
 
 /* case-study hero shot: keep it inside the fold */
-@media (min-width:721px){.shot{max-height:560px; object-fit:cover; object-position:top}}
+/* case-study hero keeps its intrinsic ratio so the image is never cropped or stretched */
+.shot{height:auto}
 
 /* ---------- certificates: grouped gallery of real documents -------------- */
 .cert-group{margin-top:34px}
