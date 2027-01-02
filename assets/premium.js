@@ -69,6 +69,7 @@
 
 /* pointer glow ------------------------------------------------------------ */
 (function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) return;
   if (!window.matchMedia || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
   var el = document.createElement("div");
