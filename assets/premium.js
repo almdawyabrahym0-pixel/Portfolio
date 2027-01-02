@@ -135,12 +135,26 @@
     var btn = job.querySelector(".job-toggle");
     var list = job.querySelector("ul");
     if (!btn || !list) return;
-    list.style.maxHeight = list.scrollHeight + "px";
+    // never cap the open height: a stale scrollHeight clipped the last bullet
+    list.style.maxHeight = "none";
     btn.addEventListener("click", function () {
       var open = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", String(!open));
-      job.classList.toggle("is-collapsed", open);
-      list.style.maxHeight = open ? "0px" : list.scrollHeight + "px";
+      if (open) {
+        list.style.maxHeight = list.scrollHeight + "px";
+        requestAnimationFrame(function () {
+          list.style.maxHeight = "0px";
+          job.classList.add("is-collapsed");
+        });
+      } else {
+        job.classList.remove("is-collapsed");
+        list.style.maxHeight = list.scrollHeight + "px";
+        list.addEventListener("transitionend", function done(e) {
+          if (e.propertyName !== "max-height") return;
+          list.removeEventListener("transitionend", done);
+          if (btn.getAttribute("aria-expanded") === "true") list.style.maxHeight = "none";
+        });
+      }
     });
   });
   var chips = Array.prototype.slice.call(document.querySelectorAll(".tl-year"));

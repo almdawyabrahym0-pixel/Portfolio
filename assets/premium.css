@@ -385,7 +385,7 @@ html[data-intro2] .dh-cursor{opacity:0 !important}
 .job-toggle svg{width:12px; height:12px; transition:transform .25s}
 .job.is-collapsed .job-toggle svg{transform:rotate(-90deg)}
 .job ul{overflow:hidden; transition:max-height .3s ease, opacity .25s ease, margin .25s}
-.job.is-collapsed ul{max-height:0 !important; opacity:0; margin:0}
+.job.is-collapsed ul{opacity:0; margin:0}
 .job.is-collapsed{padding-bottom:14px}
 .job.is-match{border-color:rgba(34,211,238,.5)}
 .job.is-faded{opacity:.35}
